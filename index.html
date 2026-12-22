@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Day-0 Teacher Blind Audition (24 Clips)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; background: #f8f9fa; color: #1f2328; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+  button { padding: 8px 14px; border-radius: 6px; border: 1px solid #d0d7de; background: #fff; cursor: pointer; font-weight: 600; }
+  .card { background: #fff; border: 1px solid #e1e4e8; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .meta { font-size: 12px; color: #57606a; margin-bottom: 6px; }
+  .text { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .track { background: #f6f8fa; border-radius: 8px; padding: 8px 10px; }
+  .label { font-size: 12px; margin-bottom: 4px; color: #24292f; }
+  audio { width: 100%; height: 34px; }
+  .hidden { display: none; }
+  .reveal { color: #0969da; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>Day-0 Teacher Blind Audition (24 Stratified Clips)</h1>
+  <div class="bar">
+    <span>Sample A / B are randomly shuffled per card. Judge naturalness, onset cleanliness, zh-en switching, and pace.</span>
+    <button onclick="document.querySelectorAll('.reveal').forEach(el => el.classList.toggle('hidden'))">Toggle Key</button>
+  </div>
+  
+        <div class="card">
+          <div class="meta">#1 · <strong>ultra_short</strong> · <code>us_09</code></div>
+          <div class="text">啊，</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.64s)</span></div>
+              <audio controls preload="none" src="audio/clip_01_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 41.0, 13.52s)</span></div>
+              <audio controls preload="none" src="audio/clip_01_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#2 · <strong>ultra_short</strong> · <code>us_06</code></div>
+          <div class="text">哦，</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 2.0, 0.8s)</span></div>
+              <audio controls preload="none" src="audio/clip_02_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.64s)</span></div>
+              <audio controls preload="none" src="audio/clip_02_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#3 · <strong>ultra_short</strong> · <code>us_18</code></div>
+          <div class="text">另外，</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 0.8s)</span></div>
+              <audio controls preload="none" src="audio/clip_03_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.64s)</span></div>
+              <audio controls preload="none" src="audio/clip_03_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#4 · <strong>ultra_short</strong> · <code>us_34</code></div>
+          <div class="text">先别急，</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 0.88s)</span></div>
+              <audio controls preload="none" src="audio/clip_04_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.96s)</span></div>
+              <audio controls preload="none" src="audio/clip_04_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#5 · <strong>conv_zh</strong> · <code>cz_49</code></div>
+          <div class="text">我先插好书签，下次打开接着听。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.88s)</span></div>
+              <audio controls preload="none" src="audio/clip_05_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.3846, 3.6s)</span></div>
+              <audio controls preload="none" src="audio/clip_05_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#6 · <strong>conv_zh</strong> · <code>cz_02</code></div>
+          <div class="text">我刚把这一页的重点帮你理好了。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.4s)</span></div>
+              <audio controls preload="none" src="audio/clip_06_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0714, 2.4s)</span></div>
+              <audio controls preload="none" src="audio/clip_06_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#7 · <strong>conv_zh</strong> · <code>cz_17</code></div>
+          <div class="text">这页底部的小字注释其实挺关键的。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 2.96s)</span></div>
+              <audio controls preload="none" src="audio/clip_07_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.72s)</span></div>
+              <audio controls preload="none" src="audio/clip_07_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#8 · <strong>conv_zh</strong> · <code>cz_34</code></div>
+          <div class="text">要不要对照英文原版也读给你听？</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 2.4s)</span></div>
+              <audio controls preload="none" src="audio/clip_08_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.4s)</span></div>
+              <audio controls preload="none" src="audio/clip_08_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#9 · <strong>brief_mix_raw</strong> · <code>bm_11_raw</code></div>
+          <div class="text">请在 LaTeX 模板中引用 Zhang et al. 的公式，注意 α 和 β 的下标格式。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.2353, 6.16s)</span></div>
+              <audio controls preload="none" src="audio/clip_09_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.4865, 6.72s)</span></div>
+              <audio controls preload="none" src="audio/clip_09_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#10 · <strong>brief_mix_raw</strong> · <code>bm_15_raw</code></div>
+          <div class="text">GitHub 仓库 https://github.com/OpenMOSS/MOSS-TTS-Nano 提供了完整的 ONNX 导出脚本。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.3455, 9.04s)</span></div>
+              <audio controls preload="none" src="audio/clip_10_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.2909, 16.32s)</span></div>
+              <audio controls preload="none" src="audio/clip_10_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#11 · <strong>brief_mix_raw</strong> · <code>bm_07_raw</code></div>
+          <div class="text">新版 SDK 把 TTFB 从 850ms 压到了 180ms，CPU 占用下降了 -12.4%。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0571, 8.48s)</span></div>
+              <audio controls preload="none" src="audio/clip_11_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.1143, 11.52s)</span></div>
+              <audio controls preload="none" src="audio/clip_11_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#12 · <strong>brief_mix_raw</strong> · <code>bm_13_raw</code></div>
+          <div class="text">这份 benchmark 覆盖了 10:30 到 18:45 的真实流量，峰值 QPS 达到 1,200。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0256, 7.44s)</span></div>
+              <audio controls preload="none" src="audio/clip_12_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0698, 7.2s)</span></div>
+              <audio controls preload="none" src="audio/clip_12_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#13 · <strong>brief_mix_norm</strong> · <code>bm_11_norm</code></div>
+          <div class="text">请在 lay tech 模板中引用 Zhang 等人的公式，注意阿尔法和贝塔的下标格式。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.2162, 6.16s)</span></div>
+              <audio controls preload="none" src="audio/clip_13_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.2162, 6.4s)</span></div>
+              <audio controls preload="none" src="audio/clip_13_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#14 · <strong>brief_mix_norm</strong> · <code>bm_04_norm</code></div>
+          <div class="text">团队把 cuda kernel 优化了一轮，R T X 四千零九十的显存占用从二十四 G B 降到了十八点五 G B。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.2609, 9.28s)</span></div>
+              <audio controls preload="none" src="audio/clip_14_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 9.92s)</span></div>
+              <audio controls preload="none" src="audio/clip_14_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#15 · <strong>brief_mix_norm</strong> · <code>bm_14_norm</code></div>
+          <div class="text">iPhone 十五 Pro 上跑 I N T 四量化比 F P 三十二快二点三倍，但要注意首字漂移。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0526, 6.88s)</span></div>
+              <audio controls preload="none" src="audio/clip_15_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0526, 6.8s)</span></div>
+              <audio controls preload="none" src="audio/clip_15_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#16 · <strong>brief_mix_norm</strong> · <code>bm_12_norm</code></div>
+          <div class="text">手机端要求 peak R S S 小于等于五百 M B，model size 小于等于三百 M B，同时 R T F 小于等于零点三零。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 9.6s)</span></div>
+              <audio controls preload="none" src="audio/clip_16_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 10.08s)</span></div>
+              <audio controls preload="none" src="audio/clip_16_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#17 · <strong>book_zh</strong> · <code>bz_10</code></div>
+          <div class="text">语言像一层极薄的冰面，承载着人类大部分日常交流，只有当我们试图精确说出悲伤或喜悦时，才听得见冰下暗流的裂响。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 11.68s)</span></div>
+              <audio controls preload="none" src="audio/clip_17_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.14, 15.68s)</span></div>
+              <audio controls preload="none" src="audio/clip_17_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#18 · <strong>book_zh</strong> · <code>bz_27</code></div>
+          <div class="text">一个社会对待弱者和少数人的方式，往往比它修筑的高楼和铺设的铁路更能说明它究竟走到了怎样的文明刻度上。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0417, 8.88s)</span></div>
+              <audio controls preload="none" src="audio/clip_18_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0417, 9.44s)</span></div>
+              <audio controls preload="none" src="audio/clip_18_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#19 · <strong>book_zh</strong> · <code>bz_07</code></div>
+          <div class="text">风从河谷尽头吹过来，带着一点潮湿的青草气息，远山在暮色里层层叠叠地淡下去，只剩下一条柔和而坚定的轮廓。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 13.12s)</span></div>
+              <audio controls preload="none" src="audio/clip_19_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 16.08s)</span></div>
+              <audio controls preload="none" src="audio/clip_19_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#20 · <strong>book_zh</strong> · <code>bz_24</code></div>
+          <div class="text">院子里的老槐树在五月开满了白花，微风一吹便簌簌落了一地，孩子们提着竹篮跑来跑去，空气里弥漫着清甜的香气。</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 11.44s)</span></div>
+              <audio controls preload="none" src="audio/clip_20_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 11.36s)</span></div>
+              <audio controls preload="none" src="audio/clip_20_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#21 · <strong>en</strong> · <code>en_01</code></div>
+          <div class="text">Good morning, which chapter would you like to read together today?</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 3.92s)</span></div>
+              <audio controls preload="none" src="audio/clip_21_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 3.36s)</span></div>
+              <audio controls preload="none" src="audio/clip_21_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#22 · <strong>en</strong> · <code>en_02</code></div>
+          <div class="text">That is a really sharp observation, let me unpack it step by step.</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 4.72s)</span></div>
+              <audio controls preload="none" src="audio/clip_22_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 4.8s)</span></div>
+              <audio controls preload="none" src="audio/clip_22_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#23 · <strong>en</strong> · <code>en_09</code></div>
+          <div class="text">According to the benchmark, first-token latency dropped by nearly forty percent after caching.</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 5.6s)</span></div>
+              <audio controls preload="none" src="audio/clip_23_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 6.8s)</span></div>
+              <audio controls preload="none" src="audio/clip_23_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="meta">#24 · <strong>en</strong> · <code>en_15</code></div>
+          <div class="text">Across the valley, thin ribbons of fog lingered above the cedar trees well past sunrise.</div>
+          <div class="tracks">
+            <div class="track">
+              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 5.92s)</span></div>
+              <audio controls preload="none" src="audio/clip_24_a.wav"></audio>
+            </div>
+            <div class="track">
+              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 7.6s)</span></div>
+              <audio controls preload="none" src="audio/clip_24_b.wav"></audio>
+            </div>
+            
+          </div>
+        </div>
+        
+</body>
+</html>
