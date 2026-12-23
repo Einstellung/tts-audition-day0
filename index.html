@@ -1,415 +1,806 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Day-0 Teacher Blind Audition (24 Clips)</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reading-Partner 候选音色试听包（对标 Meta Muse 自然感）</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; background: #f8f9fa; color: #1f2328; }
-  h1 { font-size: 22px; margin-bottom: 6px; }
-  .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
-  button { padding: 8px 14px; border-radius: 6px; border: 1px solid #d0d7de; background: #fff; cursor: pointer; font-weight: 600; }
-  .card { background: #fff; border: 1px solid #e1e4e8; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
-  .meta { font-size: 12px; color: #57606a; margin-bottom: 6px; }
-  .text { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
-  .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-  .track { background: #f6f8fa; border-radius: 8px; padding: 8px 10px; }
-  .label { font-size: 12px; margin-bottom: 4px; color: #24292f; }
-  audio { width: 100%; height: 34px; }
-  .hidden { display: none; }
-  .reveal { color: #0969da; font-weight: 600; }
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-2: #1f2430;
+    --border: #2a3140;
+    --text: #eef1f6;
+    --muted: #98a2b3;
+    --accent: #6aa9ff;
+    --green: #38bdf8;
+    --ok: #22c55e;
+    --ok-bg: rgba(34, 197, 94, 0.14);
+    --warn: #f59e0b;
+    --warn-bg: rgba(245, 158, 11, 0.14);
+    --bad: #ef4444;
+    --bad-bg: rgba(239, 68, 68, 0.14);
+    --pink: #fb7185;
+    --pink-bg: rgba(251, 113, 133, 0.16);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #f0f3f8;
+      --border: #dce2ec;
+      --text: #161b26;
+      --muted: #5c667a;
+      --accent: #1d6feb;
+      --ok: #15803d;
+      --ok-bg: rgba(22, 163, 74, 0.10);
+      --warn: #b45309;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --bad: #b91c1c;
+      --bad-bg: rgba(239, 68, 68, 0.10);
+      --pink: #be123c;
+      --pink-bg: rgba(244, 63, 94, 0.12);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+  header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .sub strong { color: var(--text); }
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+  button.chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  button.chip:hover { color: var(--text); border-color: var(--accent); }
+  button.chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stat { font-size: 12.5px; color: var(--muted); }
+  button.copy-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.copy-btn:hover { opacity: 0.92; }
+  button.reset-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 14px 12px 48px; }
+    .toolbar { position: static; box-shadow: none; padding: 10px 12px; }
+    button.chip, button.rate { min-height: 36px; }
+    audio { min-height: 44px; }
+  }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: border-color 0.15s ease;
+  }
+  .card.rated-love { border-color: var(--pink); }
+  .card.rated-maybe { border-color: var(--warn); }
+  .card.rated-drop { opacity: 0.52; }
+  .card.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cid {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .archetype { font-weight: 700; font-size: 15px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .b-human { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border-color: rgba(56, 189, 248, 0.25); }
+  .b-model { background: rgba(167, 139, 250, 0.15); color: #a78bfa; border-color: rgba(167, 139, 250, 0.28); }
+  .b-base { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+  .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .b-warn { background: var(--warn-bg); color: var(--warn); }
+  .b-gender { background: var(--surface-2); color: var(--muted); }
+  @media (prefers-color-scheme: light) {
+    .b-human { color: #0369a1; }
+    .b-model { color: #6d28d9; }
+  }
+  .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .meta span strong { color: var(--text); font-weight: 600; }
+  .review { font-size: 13px; color: var(--text); margin: 0; }
+  .caveat { font-size: 12px; color: var(--muted); margin: 0; }
+  audio { width: 100%; height: 36px; border-radius: 8px; }
+  .controls-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .rate-group { display: flex; gap: 5px; }
+  button.rate {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button.rate.active-love { background: var(--pink-bg); color: var(--pink); border-color: var(--pink); font-weight: 600; }
+  button.rate.active-maybe { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); font-weight: 600; }
+  button.rate.active-drop { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); font-weight: 600; }
+  input.note {
+    flex: 1;
+    min-width: 150px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  input.note:focus { outline: none; border-color: var(--accent); }
+  .section-title {
+    margin: 28px 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-desc { margin: -4px 0 12px; font-size: 12.5px; color: var(--muted); }
+  footer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  footer strong { color: var(--text); }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--text);
+    color: var(--bg);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; }
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 60;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    width: min(560px, 100%);
+  }
+  .modal textarea {
+    width: 100%;
+    height: 180px;
+    margin: 10px 0;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+  }
 </style>
 </head>
 <body>
-  <h1>Day-0 Teacher Blind Audition (24 Stratified Clips)</h1>
-  <div class="bar">
-    <span>Sample A / B are randomly shuffled per card. Judge naturalness, onset cleanliness, zh-en switching, and pace.</span>
-    <button onclick="document.querySelectorAll('.reveal').forEach(el => el.classList.toggle('hidden'))">Toggle Key</button>
+<div class="wrap">
+  <header>
+    <h1>Reading-Partner 候选音色试听包（12 选 1 方向筛选）</h1>
+    <p class="sub">
+      已全部统一响度至 <strong>-18.0 LUFS / -1.5 dBFS 峰值上限</strong>，支持与底部两段现有基线（MOSS <code>Lingyu</code> / VoxCPM2 <code>Serena</code>）等响度直听 A/B。
+      播放任意一条会自动暂停其他音频。标记结果保存在本地浏览器，点右侧<strong>「复制筛选结果」</strong>即可直接贴回对话。
+    </p>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters">
+      <button class="chip active" data-filter-track="all">全部 (12)</button>
+      <button class="chip" data-filter-track="human">真人单人语料库 (6)</button>
+      <button class="chip" data-filter-track="model">开源表现力模型 (6)</button>
+      <span class="sep"></span>
+      <button class="chip active" data-filter-gender="all">男女不限</button>
+      <button class="chip" data-filter-gender="m">男声</button>
+      <button class="chip" data-filter-gender="f">女声</button>
+      <span class="sep"></span>
+      <button class="chip active" data-filter-tag="all">全部风格</button>
+      <button class="chip" data-filter-tag="zhen">中英混读</button>
+      <button class="chip" data-filter-tag="casual">松弛闲聊</button>
+      <button class="chip" data-filter-tag="warm">温润陪伴</button>
+      <button class="chip" data-filter-tag="expressive">笑声/情绪</button>
+    </div>
+    <div class="actions">
+      <span class="stat" id="summaryStat">已标记: 0</span>
+      <button class="copy-btn" id="copyBtn">复制筛选结果</button>
+      <button class="reset-btn" id="resetBtn">清空标记</button>
+    </div>
   </div>
-  
-        <div class="card">
-          <div class="meta">#1 · <strong>ultra_short</strong> · <code>us_09</code></div>
-          <div class="text">啊，</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.64s)</span></div>
-              <audio controls preload="none" src="audio/clip_01_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 41.0, 13.52s)</span></div>
-              <audio controls preload="none" src="audio/clip_01_b.wav"></audio>
-            </div>
-            
+
+  <div class="grid" id="candidatesGrid"></div>
+
+  <div class="section-title">[当前基线对照] 等响度 A/B 参考</div>
+  <p class="section-desc">以下两段已拉到完全相同的 -18 LUFS，方便你直接听对比：摆脱「播音腔」与「甜软助手腔」的差别在哪里。</p>
+  <div class="grid" id="baselineGrid"></div>
+
+  <footer>
+    <strong>授权与下一步提示：</strong>
+    Track 1 中 <code>Emilia-ZH</code>（<code>#01–#06</code>）为真实人类播客单人切片，但上游协议为 <strong>CC BY-NC 4.0（仅研究/听感对标）</strong>；若你选中某类风格打算正式商用训练，最佳路径是按该声音原型在国内找 1 位配音/播客主定制 <strong>3～5 小时 48kHz/24-bit 干声母带并签署独立 AI 训练买断授权</strong>（市场参考：腰部主播商用买断约 ¥1–5 万，普通录音不含 AI 权）。
+    Track 2 中模型权重均为 <strong>Apache-2.0 / MIT</strong>（<code>#07–#12</code>，其中 <code>#12 LongCat-AudioDiT</code> 为 MIT、<code>#10 FireRedTTS-2</code> 官方含微调脚本），但其官方 Demo 的零样本参考音仍需自行替换为已授权母带后再商用合成。
+  </footer>
+</div>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <strong style="font-size:14px;">复制下面筛选结果发回对话：</strong>
+    <textarea id="modalText" readonly></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="copy-btn" id="modalSelectBtn">全选</button>
+      <button class="reset-btn" id="modalCloseBtn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CANDIDATES = [
+  {
+    id: "#01",
+    key: "c01",
+    track: "human",
+    trackLabel: "真人语料库",
+    gender: "m",
+    genderLabel: "男声",
+    tags: ["zhen", "casual", "warm"],
+    archetype: "温润近场男声 · 真实播客访谈",
+    src: "clips/c01_emilia_S00250_m_podcast_zhen.wav",
+    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S00250)",
+    license: "仅研究参考 (CC BY-NC 4.0)",
+    licenseKind: "warn",
+    hours: "单集≥8.8 min（跨集聚类可扩展）",
+    spec: "32kHz · 16.9s · SNR 42.3dB",
+    review: "最接近 Meta Muse 质感的一档：近场聊天、自然停顿呼吸、中英切换（anyway）毫无端着感，也没有播音腔。",
+    caveat: "隐约有轻微房间底噪；商用不可直接用该数据集，适合作为「找真人主播定制/选声」的黄金对标。"
+  },
+  {
+    id: "#02",
+    key: "c02",
+    track: "human",
+    trackLabel: "真人语料库",
+    gender: "m",
+    genderLabel: "男声",
+    tags: ["casual", "warm"],
+    archetype: "轻松松弛男声 · 好友聊天感",
+    src: "clips/c02_emilia_S02511_m_warm_chat.wav",
+    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S02511)",
+    license: "仅研究参考 (CC BY-NC 4.0)",
+    licenseKind: "warn",
+    hours: "单集约 7.9 min（需跨集聚类）",
+    spec: "32kHz · 11.9s · DNSMOS 3.52（最高）",
+    review: "朋友面对面聊天的松弛感极强，带一点轻幽默与自然语气起伏，听久了非常舒服。",
+    caveat: "同样为 Emilia NC 协议，适合用来锁定你喜欢的「松弛感」维度。"
+  },
+  {
+    id: "#03",
+    key: "c03",
+    track: "human",
+    trackLabel: "真人语料库",
+    gender: "f",
+    genderLabel: "女声",
+    tags: ["zhen", "warm"],
+    archetype: "知性清润女声 · 轻故事讲述",
+    src: "clips/c03_emilia_S00071_f_story_zhen.wav",
+    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S00071)",
+    license: "仅研究参考 (CC BY-NC 4.0)",
+    licenseKind: "warn",
+    hours: "单集约 7.5 min（需跨集聚类）",
+    spec: "32kHz · 11.3s · 底噪极净",
+    review: "完全没有 Serena 那种甜腻气声，吐字温润知性，「创业 DNA」中英切换非常自然，听起来很有书友感。",
+    caveat: "原音频偏小声，已做 -18 LUFS 归一化且无明显底噪抬升。"
+  },
+  {
+    id: "#04",
+    key: "c04",
+    track: "human",
+    trackLabel: "真人语料库",
+    gender: "f",
+    genderLabel: "女声",
+    tags: ["warm"],
+    archetype: "低沉沉稳女声 · 理性陪伴",
+    src: "clips/c04_emilia_S04730_f_low_warm.wav",
+    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S04730)",
+    license: "仅研究参考 (CC BY-NC 4.0)",
+    licenseKind: "warn",
+    hours: "单集级 ID（需跨集聚类）",
+    spec: "32kHz · 11.9s · SNR 55.5dB",
+    review: "音域偏中低（~182Hz），沉静、理性、干净，讲社科/经济类书籍特别压得住场。",
+    caveat: "语调偏克制讲读（比 #03 稍微书面一点），看看你偏好哪种女声松弛度。"
+  },
+  {
+    id: "#05",
+    key: "c05",
+    track: "human",
+    trackLabel: "真人语料库",
+    gender: "f",
+    genderLabel: "女声",
+    tags: ["casual", "warm"],
+    archetype: "自然干练中音女声 · 故事分享",
+    src: "clips/c05_emilia_S03341_f_natural_story.wav",
+    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S03341)",
+    license: "仅研究参考 (CC BY-NC 4.0)",
+    licenseKind: "warn",
+    hours: "单集级 ID（需跨集聚类）",
+    spec: "32kHz · 11.1s · SNR 50.6dB",
+    review: "干净利落的现代女生讲述感，不甜不端，像播客里逻辑清晰的嘉宾在讲一段亲身经历。",
+    caveat: "同样受 Emilia NC 协议约束。"
+  },
+  {
+    id: "#06",
+    key: "c06",
+    track: "human",
+    trackLabel: "真人语料库",
+    gender: "m",
+    genderLabel: "男声",
+    tags: ["warm"],
+    archetype: "低醇磁感男声 · 静谧陪伴",
+    src: "clips/c06_emilia_S00610_m_deep_intimate.wav",
+    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S00610)",
+    license: "仅研究参考 (CC BY-NC 4.0)",
+    licenseKind: "warn",
+    hours: "单集约 3.0 min（需跨集聚类）",
+    spec: "32kHz · 10.1s · SNR 72.9dB（最干净）",
+    review: "全场最干净的录音室级底噪，低沉有磁性，非常贴耳。",
+    caveat: "节奏略微偏慢、带一点沉思/对谈讲师感，不如 #01/#02 随性。"
+  },
+  {
+    id: "#07",
+    key: "c07",
+    track: "model",
+    trackLabel: "开源模型",
+    gender: "f",
+    genderLabel: "女声",
+    tags: ["zhen", "casual", "warm"],
+    archetype: "SoulX-Podcast · 松弛中低音播客主持",
+    src: "clips/c07_soulx_zh1_s1_host_zhen.wav",
+    source: "SoulX-Podcast-1.7B (podcast_zh1 S1)",
+    license: "权重商用友好 (Apache-2.0)",
+    licenseKind: "ok",
+    hours: "开源权重可微调当教师模型",
+    spec: "24kHz · 14.5s · F0 ~174Hz",
+    review: "目前中文开源里最接近 Sesame CSM / 小宇宙真人播客感：「嗯嗯」垫话与 callback/research/policy/breakdown 切换自然到惊人。",
+    caveat: "Demo 本身克隆自播客参考音，商用蒸馏须换成已授权参考音/母带。"
+  },
+  {
+    id: "#08",
+    key: "c08",
+    track: "model",
+    trackLabel: "开源模型",
+    gender: "f",
+    genderLabel: "女声",
+    tags: ["zhen", "warm"],
+    archetype: "MOSS-TTSD · 清透理性女声对谈",
+    src: "clips/c08_moss_ttsd_zh1_s2_f_zhen.wav",
+    source: "MOSS-TTSD-v1.0 (zh_1_moss S2)",
+    license: "权重商用友好 (Apache-2.0)",
+    licenseKind: "ok",
+    hours: "开源权重可微调当教师模型",
+    spec: "24kHz · 18.9s · F0 ~195Hz",
+    review: "与 SoulX 同台对比底噪更干净通透，既保留「就一方面的话…其实还是…」的口语逻辑感，又特别清晰耐听，非常贴合讲书伴读。",
+    caveat: "与 #07 的另一位对谈嘉宾不同，注意区分听感：这条偏清爽理性、少气声。"
+  },
+  {
+    id: "#09",
+    key: "c09",
+    track: "model",
+    trackLabel: "开源模型",
+    gender: "f",
+    genderLabel: "女声",
+    tags: ["casual"],
+    archetype: "SoulX-Podcast · 日常女生碎碎念",
+    src: "clips/c09_soulx_zh2_s1_f_casual.wav",
+    source: "SoulX-Podcast-1.7B (podcast_zh2 S1)",
+    license: "权重商用友好 (Apache-2.0)",
+    licenseKind: "ok",
+    hours: "开源权重可微调当教师模型",
+    spec: "24kHz · 13.5s · F0 ~200Hz",
+    review: "彻底去播音腔、去甜腻的年轻女生日常闲聊（「对对对…我就冲进去了」），活人感非常强。",
+    caveat: "语速略快偏随性，若用于长段讲书需适当放慢一点节奏。"
+  },
+  {
+    id: "#10",
+    key: "c10",
+    track: "model",
+    trackLabel: "开源模型",
+    gender: "f",
+    genderLabel: "女声",
+    tags: ["casual", "expressive"],
+    archetype: "FireRedTTS-2 · 活泼自然故事女声",
+    src: "clips/c10_fireredtts2_zh2_s2_f_story.wav",
+    source: "FireRedTTS2 (zero-shot zh_2 S2)",
+    license: "权重商用友好 (Apache-2.0)",
+    licenseKind: "ok",
+    hours: "含官方单人微调脚本与教程",
+    spec: "24kHz · 17.0s · F0 ~211Hz",
+    review: "停顿、犹豫词（呃…那个…）和音高起伏非常鲜活，声场分离度干净，而且模型仓库直接提供单人微调方案。",
+    caveat: "音调比 #07/#08 略高更活泼，听感偏讲故事/播客八卦。"
+  },
+  {
+    id: "#11",
+    key: "c11",
+    track: "model",
+    trackLabel: "开源模型",
+    gender: "m",
+    genderLabel: "男声",
+    tags: ["casual", "expressive", "warm"],
+    archetype: "SoulX-Podcast · 带真实笑声的温暖男声",
+    src: "clips/c11_soulx_nonverbal_m_laugh.wav",
+    source: "SoulX-Podcast-1.7B (nonverbal 男声)",
+    license: "权重商用友好 (Apache-2.0)",
+    licenseKind: "ok",
+    hours: "开源权重可微调当教师模型",
+    spec: "24kHz · 21.5s · F0 ~121Hz",
+    review: "表现力惊艳：自然轻哼、语气转折和结尾那段真实笑声（把老板都看傻了都）完全不像合成语音，非常接近 Muse 级活力。",
+    caveat: "0:09 处有半秒女声搭话「没错」；仅用于试听感受副语言表现力上限。"
+  },
+  {
+    id: "#12",
+    key: "c12",
+    track: "model",
+    trackLabel: "开源模型",
+    gender: "m",
+    genderLabel: "男声",
+    tags: ["warm", "expressive"],
+    archetype: "LongCat-AudioDiT · 安静松弛低醇男声",
+    src: "clips/c12_longcat_audiodit_emo5_m.wav",
+    source: "LongCat-AudioDiT-3.5B (emotional/5)",
+    license: "最宽松商用 (MIT)",
+    licenseKind: "ok",
+    hours: "MIT 权重，可做单人微调教师",
+    spec: "24kHz · 8.1s · F0 ~114Hz",
+    review: "极度松弛、温暖、贴耳的伴读感，开头那声轻哼和叹息非常真实，而且连台词都在说「好好读书」。",
+    caveat: "偏安静夜晚陪读氛围，如果想要白天更明快利落的感觉可以对比 #01/#02/#08。"
+  }
+];
+
+const BASELINES = [
+  {
+    id: "BASE-A",
+    archetype: "当前 MOSS-TTS-Nano · Lingyu（播音腔对照）",
+    src: "clips/base_moss_lingyu.wav",
+    source: "MOSS-TTS-Nano 内置 Lingyu",
+    spec: "48kHz · 27.3s · 已拉齐 -18 LUFS",
+    review: "你此前反馈偏播音/朗读腔、不够像 Muse 的对照基准。"
+  },
+  {
+    id: "BASE-B",
+    archetype: "当前蒸馏教师 · VoxCPM2 克隆 Serena（甜软气声对照）",
+    src: "clips/base_voxcpm2_serena.wav",
+    source: "VoxCPM2 + qwen3_1p7b_Serena ref",
+    spec: "48kHz · 9.4s · 已拉齐 -18 LUFS",
+    review: "已停在 76h 那批数据的现行音色，偏细软气声与助手腔，放在这里等响度直听差距。"
+  }
+];
+
+const STORE_KEY = "rp_voice_hunt_picks_v1";
+let state = { ratings: {}, notes: {}, filterTrack: "all", filterGender: "all", filterTag: "all" };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+  if (saved && typeof saved === "object") {
+    state.ratings = saved.ratings || {};
+    state.notes = saved.notes || {};
+  }
+} catch {}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ ratings: state.ratings, notes: state.notes }));
+  } catch {}
+  updateSummary();
+}
+
+function updateSummary() {
+  const love = [], maybe = [], drop = [];
+  for (const c of CANDIDATES) {
+    const r = state.ratings[c.id];
+    if (r === "love") love.push(c.id);
+    else if (r === "maybe") maybe.push(c.id);
+    else if (r === "drop") drop.push(c.id);
+  }
+  const el = document.getElementById("summaryStat");
+  const total = love.length + maybe.length + drop.length;
+  el.textContent = `已标记: ${total}/12（喜欢 ${love.length} · 备选 ${maybe.length} · 排除 ${drop.length}）`;
+}
+
+function bindAutoPause() {
+  document.querySelectorAll("audio").forEach((aud) => {
+    aud.addEventListener("play", () => {
+      document.querySelectorAll("audio").forEach((other) => {
+        if (other !== aud && !other.paused) other.pause();
+      });
+      document.querySelectorAll(".card").forEach((cd) => cd.classList.remove("playing"));
+      const card = aud.closest(".card");
+      if (card) card.classList.add("playing");
+    });
+    aud.addEventListener("pause", () => {
+      const card = aud.closest(".card");
+      if (card) card.classList.remove("playing");
+    });
+    aud.addEventListener("ended", () => {
+      const card = aud.closest(".card");
+      if (card) card.classList.remove("playing");
+    });
+  });
+}
+
+function renderCandidates() {
+  const grid = document.getElementById("candidatesGrid");
+  const list = CANDIDATES.filter((c) => {
+    if (state.filterTrack !== "all" && c.track !== state.filterTrack) return false;
+    if (state.filterGender !== "all" && c.gender !== state.filterGender) return false;
+    if (state.filterTag !== "all" && !c.tags.includes(state.filterTag)) return false;
+    return true;
+  });
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">当前筛选条件下没有匹配的候选音色，点「全部」查看。</div>`;
+    return;
+  }
+  grid.innerHTML = list.map((c) => {
+    const r = state.ratings[c.id] || "";
+    const note = (state.notes[c.id] || "").replace(/"/g, "&quot;");
+    const rateCls = r ? `rated-${r}` : "";
+    return `
+      <div class="card ${rateCls}" data-id="${c.id}">
+        <div class="card-head">
+          <div class="title-row">
+            <span class="cid">${c.id}</span>
+            <span class="archetype">${c.archetype}</span>
+          </div>
+          <div class="badges">
+            <span class="badge ${c.track === "human" ? "b-human" : "b-model"}">${c.trackLabel}</span>
+            <span class="badge b-gender">${c.genderLabel}</span>
+            <span class="badge ${c.licenseKind === "ok" ? "b-ok" : "b-warn"}">${c.license}</span>
           </div>
         </div>
-        
-        <div class="card">
-          <div class="meta">#2 · <strong>ultra_short</strong> · <code>us_06</code></div>
-          <div class="text">哦，</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 2.0, 0.8s)</span></div>
-              <audio controls preload="none" src="audio/clip_02_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.64s)</span></div>
-              <audio controls preload="none" src="audio/clip_02_b.wav"></audio>
-            </div>
-            
-          </div>
+        <div class="meta">
+          <span><strong>来源:</strong> ${c.source}</span>
+          <span><strong>可用度:</strong> ${c.hours}</span>
+          <span><strong>规格:</strong> ${c.spec}</span>
         </div>
-        
-        <div class="card">
-          <div class="meta">#3 · <strong>ultra_short</strong> · <code>us_18</code></div>
-          <div class="text">另外，</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 0.8s)</span></div>
-              <audio controls preload="none" src="audio/clip_03_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.64s)</span></div>
-              <audio controls preload="none" src="audio/clip_03_b.wav"></audio>
-            </div>
-            
+        <p class="review">${c.review}</p>
+        <p class="caveat">备注：${c.caveat}</p>
+        <audio controls preload="none" src="${c.src}"></audio>
+        <div class="controls-row">
+          <div class="rate-group">
+            <button class="rate ${r === "love" ? "active-love" : ""}" data-id="${c.id}" data-rate="love">❤️ 喜欢</button>
+            <button class="rate ${r === "maybe" ? "active-maybe" : ""}" data-id="${c.id}" data-rate="maybe">👍 备选</button>
+            <button class="rate ${r === "drop" ? "active-drop" : ""}" data-id="${c.id}" data-rate="drop">❌ 排除</button>
           </div>
+          <input class="note" data-note-id="${c.id}" type="text" placeholder="写一句听感笔记（可选）" value="${note}" />
         </div>
-        
-        <div class="card">
-          <div class="meta">#4 · <strong>ultra_short</strong> · <code>us_34</code></div>
-          <div class="text">先别急，</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 0.88s)</span></div>
-              <audio controls preload="none" src="audio/clip_04_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 0.96s)</span></div>
-              <audio controls preload="none" src="audio/clip_04_b.wav"></audio>
-            </div>
-            
-          </div>
+      </div>`;
+  }).join("");
+
+  grid.querySelectorAll("button.rate").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      const rate = btn.dataset.rate;
+      if (state.ratings[id] === rate) delete state.ratings[id];
+      else state.ratings[id] = rate;
+      saveState();
+      renderCandidates();
+    });
+  });
+  grid.querySelectorAll("input.note").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      const id = inp.dataset.noteId;
+      state.notes[id] = inp.value;
+      saveState();
+    });
+  });
+  bindAutoPause();
+}
+
+function renderBaselines() {
+  const grid = document.getElementById("baselineGrid");
+  grid.innerHTML = BASELINES.map((b) => `
+    <div class="card">
+      <div class="card-head">
+        <div class="title-row">
+          <span class="cid">${b.id}</span>
+          <span class="archetype">${b.archetype}</span>
         </div>
-        
-        <div class="card">
-          <div class="meta">#5 · <strong>conv_zh</strong> · <code>cz_49</code></div>
-          <div class="text">我先插好书签，下次打开接着听。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.88s)</span></div>
-              <audio controls preload="none" src="audio/clip_05_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.3846, 3.6s)</span></div>
-              <audio controls preload="none" src="audio/clip_05_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#6 · <strong>conv_zh</strong> · <code>cz_02</code></div>
-          <div class="text">我刚把这一页的重点帮你理好了。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.4s)</span></div>
-              <audio controls preload="none" src="audio/clip_06_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0714, 2.4s)</span></div>
-              <audio controls preload="none" src="audio/clip_06_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#7 · <strong>conv_zh</strong> · <code>cz_17</code></div>
-          <div class="text">这页底部的小字注释其实挺关键的。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 2.96s)</span></div>
-              <audio controls preload="none" src="audio/clip_07_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.72s)</span></div>
-              <audio controls preload="none" src="audio/clip_07_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#8 · <strong>conv_zh</strong> · <code>cz_34</code></div>
-          <div class="text">要不要对照英文原版也读给你听？</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 2.4s)</span></div>
-              <audio controls preload="none" src="audio/clip_08_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 2.4s)</span></div>
-              <audio controls preload="none" src="audio/clip_08_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#9 · <strong>brief_mix_raw</strong> · <code>bm_11_raw</code></div>
-          <div class="text">请在 LaTeX 模板中引用 Zhang et al. 的公式，注意 α 和 β 的下标格式。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.2353, 6.16s)</span></div>
-              <audio controls preload="none" src="audio/clip_09_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.4865, 6.72s)</span></div>
-              <audio controls preload="none" src="audio/clip_09_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#10 · <strong>brief_mix_raw</strong> · <code>bm_15_raw</code></div>
-          <div class="text">GitHub 仓库 https://github.com/OpenMOSS/MOSS-TTS-Nano 提供了完整的 ONNX 导出脚本。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.3455, 9.04s)</span></div>
-              <audio controls preload="none" src="audio/clip_10_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.2909, 16.32s)</span></div>
-              <audio controls preload="none" src="audio/clip_10_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#11 · <strong>brief_mix_raw</strong> · <code>bm_07_raw</code></div>
-          <div class="text">新版 SDK 把 TTFB 从 850ms 压到了 180ms，CPU 占用下降了 -12.4%。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0571, 8.48s)</span></div>
-              <audio controls preload="none" src="audio/clip_11_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.1143, 11.52s)</span></div>
-              <audio controls preload="none" src="audio/clip_11_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#12 · <strong>brief_mix_raw</strong> · <code>bm_13_raw</code></div>
-          <div class="text">这份 benchmark 覆盖了 10:30 到 18:45 的真实流量，峰值 QPS 达到 1,200。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0256, 7.44s)</span></div>
-              <audio controls preload="none" src="audio/clip_12_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0698, 7.2s)</span></div>
-              <audio controls preload="none" src="audio/clip_12_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#13 · <strong>brief_mix_norm</strong> · <code>bm_11_norm</code></div>
-          <div class="text">请在 lay tech 模板中引用 Zhang 等人的公式，注意阿尔法和贝塔的下标格式。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.2162, 6.16s)</span></div>
-              <audio controls preload="none" src="audio/clip_13_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.2162, 6.4s)</span></div>
-              <audio controls preload="none" src="audio/clip_13_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#14 · <strong>brief_mix_norm</strong> · <code>bm_04_norm</code></div>
-          <div class="text">团队把 cuda kernel 优化了一轮，R T X 四千零九十的显存占用从二十四 G B 降到了十八点五 G B。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.2609, 9.28s)</span></div>
-              <audio controls preload="none" src="audio/clip_14_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 9.92s)</span></div>
-              <audio controls preload="none" src="audio/clip_14_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#15 · <strong>brief_mix_norm</strong> · <code>bm_14_norm</code></div>
-          <div class="text">iPhone 十五 Pro 上跑 I N T 四量化比 F P 三十二快二点三倍，但要注意首字漂移。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0526, 6.88s)</span></div>
-              <audio controls preload="none" src="audio/clip_15_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0526, 6.8s)</span></div>
-              <audio controls preload="none" src="audio/clip_15_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#16 · <strong>brief_mix_norm</strong> · <code>bm_12_norm</code></div>
-          <div class="text">手机端要求 peak R S S 小于等于五百 M B，model size 小于等于三百 M B，同时 R T F 小于等于零点三零。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 9.6s)</span></div>
-              <audio controls preload="none" src="audio/clip_16_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 10.08s)</span></div>
-              <audio controls preload="none" src="audio/clip_16_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#17 · <strong>book_zh</strong> · <code>bz_10</code></div>
-          <div class="text">语言像一层极薄的冰面，承载着人类大部分日常交流，只有当我们试图精确说出悲伤或喜悦时，才听得见冰下暗流的裂响。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 11.68s)</span></div>
-              <audio controls preload="none" src="audio/clip_17_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.14, 15.68s)</span></div>
-              <audio controls preload="none" src="audio/clip_17_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#18 · <strong>book_zh</strong> · <code>bz_27</code></div>
-          <div class="text">一个社会对待弱者和少数人的方式，往往比它修筑的高楼和铺设的铁路更能说明它究竟走到了怎样的文明刻度上。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0417, 8.88s)</span></div>
-              <audio controls preload="none" src="audio/clip_18_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0417, 9.44s)</span></div>
-              <audio controls preload="none" src="audio/clip_18_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#19 · <strong>book_zh</strong> · <code>bz_07</code></div>
-          <div class="text">风从河谷尽头吹过来，带着一点潮湿的青草气息，远山在暮色里层层叠叠地淡下去，只剩下一条柔和而坚定的轮廓。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 13.12s)</span></div>
-              <audio controls preload="none" src="audio/clip_19_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 16.08s)</span></div>
-              <audio controls preload="none" src="audio/clip_19_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#20 · <strong>book_zh</strong> · <code>bz_24</code></div>
-          <div class="text">院子里的老槐树在五月开满了白花，微风一吹便簌簌落了一地，孩子们提着竹篮跑来跑去，空气里弥漫着清甜的香气。</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 11.44s)</span></div>
-              <audio controls preload="none" src="audio/clip_20_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 11.36s)</span></div>
-              <audio controls preload="none" src="audio/clip_20_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#21 · <strong>en</strong> · <code>en_01</code></div>
-          <div class="text">Good morning, which chapter would you like to read together today?</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 3.92s)</span></div>
-              <audio controls preload="none" src="audio/clip_21_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 3.36s)</span></div>
-              <audio controls preload="none" src="audio/clip_21_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#22 · <strong>en</strong> · <code>en_02</code></div>
-          <div class="text">That is a really sharp observation, let me unpack it step by step.</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 4.72s)</span></div>
-              <audio controls preload="none" src="audio/clip_22_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 4.8s)</span></div>
-              <audio controls preload="none" src="audio/clip_22_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#23 · <strong>en</strong> · <code>en_09</code></div>
-          <div class="text">According to the benchmark, first-token latency dropped by nearly forty percent after caching.</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 5.6s)</span></div>
-              <audio controls preload="none" src="audio/clip_23_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 6.8s)</span></div>
-              <audio controls preload="none" src="audio/clip_23_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
-        <div class="card">
-          <div class="meta">#24 · <strong>en</strong> · <code>en_15</code></div>
-          <div class="text">Across the valley, thin ribbons of fog lingered above the cedar trees well past sunrise.</div>
-          <div class="tracks">
-            <div class="track">
-              <div class="label">Sample A <span class="reveal hidden">→ VoxCPM2 (48kHz) (CER 0.0, 5.92s)</span></div>
-              <audio controls preload="none" src="audio/clip_24_a.wav"></audio>
-            </div>
-            <div class="track">
-              <div class="label">Sample B <span class="reveal hidden">→ Qwen3-TTS-1.7B Serena (24kHz) (CER 0.0, 7.6s)</span></div>
-              <audio controls preload="none" src="audio/clip_24_b.wav"></audio>
-            </div>
-            
-          </div>
-        </div>
-        
+        <span class="badge b-base">基线对照</span>
+      </div>
+      <div class="meta">
+        <span><strong>来源:</strong> ${b.source}</span>
+        <span><strong>规格:</strong> ${b.spec}</span>
+      </div>
+      <p class="review" style="color:var(--muted);">${b.review}</p>
+      <audio controls preload="none" src="${b.src}"></audio>
+    </div>
+  `).join("");
+}
+
+function buildSummaryText() {
+  const fmt = (c) => {
+    const n = (state.notes[c.id] || "").trim();
+    return `- ${c.id} ${c.archetype} (${c.source})${n ? ` — 笔记: ${n}` : ""}`;
+  };
+  const loves = CANDIDATES.filter((c) => state.ratings[c.id] === "love");
+  const maybes = CANDIDATES.filter((c) => state.ratings[c.id] === "maybe");
+  const drops = CANDIDATES.filter((c) => state.ratings[c.id] === "drop");
+  const notedOnly = CANDIDATES.filter((c) => !state.ratings[c.id] && (state.notes[c.id] || "").trim());
+  const lines = ["我的音色筛选结果："];
+  if (loves.length) lines.push("\n[喜欢]\n" + loves.map(fmt).join("\n"));
+  if (maybes.length) lines.push("\n[备选]\n" + maybes.map(fmt).join("\n"));
+  if (drops.length) lines.push("\n[排除]\n" + drops.map((c) => c.id).join(", "));
+  if (notedOnly.length) lines.push("\n[其他笔记]\n" + notedOnly.map(fmt).join("\n"));
+  if (lines.length === 1) lines.push("（还没标记任何候选）");
+  return lines.join("\n");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+document.querySelectorAll("[data-filter-track]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter-track]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.filterTrack = btn.dataset.filterTrack;
+    renderCandidates();
+  });
+});
+document.querySelectorAll("[data-filter-gender]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter-gender]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.filterGender = btn.dataset.filterGender;
+    renderCandidates();
+  });
+});
+document.querySelectorAll("[data-filter-tag]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter-tag]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.filterTag = btn.dataset.filterTag;
+    renderCandidates();
+  });
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const text = buildSummaryText();
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("筛选结果已复制到剪贴板");
+  } catch {
+    document.getElementById("modalText").value = text;
+    document.getElementById("modalBg").classList.add("open");
+  }
+});
+document.getElementById("modalSelectBtn").addEventListener("click", () => {
+  const ta = document.getElementById("modalText");
+  ta.select();
+  document.execCommand("copy");
+  showToast("已全选并尝试复制");
+});
+document.getElementById("modalCloseBtn").addEventListener("click", () => {
+  document.getElementById("modalBg").classList.remove("open");
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("确定清空所有已保存的音色标记和笔记吗？")) return;
+  state.ratings = {};
+  state.notes = {};
+  saveState();
+  renderCandidates();
+});
+
+renderCandidates();
+renderBaselines();
+bindAutoPause();
+updateSummary();
+</script>
 </body>
 </html>
