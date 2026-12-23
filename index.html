@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Reading-Partner 候选音色试听包（对标 Meta Muse 自然感）</title>
+<title>Reading-Partner 女声专项试听包 · 第二轮（清澈轻柔 / 保护欲方向）</title>
 <style>
   :root {
     --bg: #0f1115;
@@ -12,8 +12,7 @@
     --border: #2a3140;
     --text: #eef1f6;
     --muted: #98a2b3;
-    --accent: #6aa9ff;
-    --green: #38bdf8;
+    --accent: #e879a8;
     --ok: #22c55e;
     --ok-bg: rgba(34, 197, 94, 0.14);
     --warn: #f59e0b;
@@ -25,13 +24,13 @@
   }
   @media (prefers-color-scheme: light) {
     :root {
-      --bg: #f5f7fa;
+      --bg: #faf7f9;
       --surface: #ffffff;
-      --surface-2: #f0f3f8;
-      --border: #dce2ec;
-      --text: #161b26;
-      --muted: #5c667a;
-      --accent: #1d6feb;
+      --surface-2: #f4eff3;
+      --border: #e5dce2;
+      --text: #1c1620;
+      --muted: #665b68;
+      --accent: #c23c77;
       --ok: #15803d;
       --ok-bg: rgba(22, 163, 74, 0.10);
       --warn: #b45309;
@@ -58,7 +57,7 @@
     padding: 18px 20px;
     margin-bottom: 16px;
   }
-  h1 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { margin: 0 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
   .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
   .sub strong { color: var(--text); }
   .toolbar {
@@ -108,7 +107,6 @@
     font-weight: 600;
     cursor: pointer;
   }
-  button.copy-btn:hover { opacity: 0.92; }
   button.reset-btn {
     border: 1px solid var(--border);
     background: transparent;
@@ -126,6 +124,7 @@
   @media (max-width: 720px) {
     .wrap { padding: 14px 12px 48px; }
     .toolbar { position: static; box-shadow: none; padding: 10px 12px; }
+    .sep { display: none; }
     button.chip, button.rate { min-height: 36px; }
     audio { min-height: 44px; }
   }
@@ -170,28 +169,21 @@
     font-weight: 600;
     border: 1px solid transparent;
   }
-  .b-human { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border-color: rgba(56, 189, 248, 0.25); }
-  .b-model { background: rgba(167, 139, 250, 0.15); color: #a78bfa; border-color: rgba(167, 139, 250, 0.28); }
+  .b-human { background: rgba(244, 114, 182, 0.16); color: #f472b6; border-color: rgba(244, 114, 182, 0.30); }
+  .b-model { background: rgba(167, 139, 250, 0.16); color: #a78bfa; border-color: rgba(167, 139, 250, 0.28); }
   .b-base { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
   .b-ok { background: var(--ok-bg); color: var(--ok); }
   .b-warn { background: var(--warn-bg); color: var(--warn); }
-  .b-gender { background: var(--surface-2); color: var(--muted); }
   @media (prefers-color-scheme: light) {
-    .b-human { color: #0369a1; }
+    .b-human { color: #be185d; }
     .b-model { color: #6d28d9; }
   }
   .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
   .meta span strong { color: var(--text); font-weight: 600; }
   .review { font-size: 13px; color: var(--text); margin: 0; }
   .caveat { font-size: 12px; color: var(--muted); margin: 0; }
-  audio { width: 100%; height: 36px; border-radius: 8px; }
-  .controls-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 2px;
-  }
+  audio { width: 100%; height: 38px; border-radius: 8px; }
+  .controls-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
   .rate-group { display: flex; gap: 5px; }
   button.rate {
     border: 1px solid var(--border);
@@ -207,23 +199,16 @@
   button.rate.active-drop { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); font-weight: 600; }
   input.note {
     flex: 1;
-    min-width: 150px;
+    min-width: 140px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 7px;
-    padding: 5px 9px;
+    padding: 6px 9px;
     font-size: 12px;
   }
   input.note:focus { outline: none; border-color: var(--accent); }
-  .section-title {
-    margin: 28px 0 10px;
-    font-size: 16px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .section-title { margin: 28px 0 10px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .section-desc { margin: -4px 0 12px; font-size: 12.5px; color: var(--muted); }
   footer {
     margin-top: 28px;
@@ -236,81 +221,49 @@
   }
   footer strong { color: var(--text); }
   .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--text);
-    color: var(--bg);
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 50;
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--text); color: var(--bg);
+    padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50;
   }
   .toast.show { opacity: 1; }
   .modal-bg {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 60;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+    z-index: 60; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-bg.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    width: min(560px, 100%);
-  }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; width: min(560px, 100%); }
   .modal textarea {
-    width: 100%;
-    height: 180px;
-    margin: 10px 0;
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    font-family: ui-monospace, monospace;
-    font-size: 12px;
+    width: 100%; height: 180px; margin: 10px 0; background: var(--surface-2);
+    color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+    font-family: ui-monospace, monospace; font-size: 12px;
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Reading-Partner 候选音色试听包（12 选 1 方向筛选）</h1>
+    <h1>Reading-Partner 女声专项试听包 · 第二轮（清澈轻柔 / 保护欲方向）</h1>
     <p class="sub">
-      已全部统一响度至 <strong>-18.0 LUFS / -1.5 dBFS 峰值上限</strong>，支持与底部两段现有基线（MOSS <code>Lingyu</code> / VoxCPM2 <code>Serena</code>）等响度直听 A/B。
-      播放任意一条会自动暂停其他音频。标记结果保存在本地浏览器，点右侧<strong>「复制筛选结果」</strong>即可直接贴回对话。
+      <strong>100% 纯女声（零男声、零老练播客腔、零夹嗓发嗲、零播音腔）</strong>，已全部统一至 <strong>-18.0 LUFS / -1.5 dBFS</strong> 等响度并开启按需加载。
+      先挑出最戳中你感觉的 2～3 个编号，点<strong>「复制筛选结果」</strong>贴回对话，我们立刻围绕你选的声线做原创单音色深化。
     </p>
   </header>
 
   <div class="toolbar">
     <div class="filters">
-      <button class="chip active" data-filter-track="all">全部 (12)</button>
-      <button class="chip" data-filter-track="human">真人单人语料库 (6)</button>
-      <button class="chip" data-filter-track="model">开源表现力模型 (6)</button>
-      <span class="sep"></span>
-      <button class="chip active" data-filter-gender="all">男女不限</button>
-      <button class="chip" data-filter-gender="m">男声</button>
-      <button class="chip" data-filter-gender="f">女声</button>
+      <button class="chip active" data-filter-track="all">全部女声 (11)</button>
+      <button class="chip" data-filter-track="human">真人柔声样本 (5)</button>
+      <button class="chip" data-filter-track="model">开源模型柔声 (6)</button>
       <span class="sep"></span>
       <button class="chip active" data-filter-tag="all">全部风格</button>
-      <button class="chip" data-filter-tag="zhen">中英混读</button>
-      <button class="chip" data-filter-tag="casual">松弛闲聊</button>
-      <button class="chip" data-filter-tag="warm">温润陪伴</button>
-      <button class="chip" data-filter-tag="expressive">笑声/情绪</button>
+      <button class="chip" data-filter-tag="fragile">轻柔易碎</button>
+      <button class="chip" data-filter-tag="clear">清澈青涩</button>
+      <button class="chip" data-filter-tag="whisper">深夜贴耳</button>
+      <button class="chip" data-filter-tag="long">适合长听书</button>
     </div>
     <div class="actions">
-      <span class="stat" id="summaryStat">已标记: 0</span>
+      <span class="stat" id="summaryStat">已标记: 0/11</span>
       <button class="copy-btn" id="copyBtn">复制筛选结果</button>
       <button class="reset-btn" id="resetBtn">清空标记</button>
     </div>
@@ -318,14 +271,15 @@
 
   <div class="grid" id="candidatesGrid"></div>
 
-  <div class="section-title">[当前基线对照] 等响度 A/B 参考</div>
-  <p class="section-desc">以下两段已拉到完全相同的 -18 LUFS，方便你直接听对比：摆脱「播音腔」与「甜软助手腔」的差别在哪里。</p>
+  <div class="section-title">[旧基线对照] 等响度 A/B 参考</div>
+  <p class="section-desc">同样拉齐至 -18.0 LUFS，方便直接听对比：旧的播音腔与甜软气声基准在这里。</p>
   <div class="grid" id="baselineGrid"></div>
 
   <footer>
-    <strong>授权与下一步提示：</strong>
-    Track 1 中 <code>Emilia-ZH</code>（<code>#01–#06</code>）为真实人类播客单人切片，但上游协议为 <strong>CC BY-NC 4.0（仅研究/听感对标）</strong>；若你选中某类风格打算正式商用训练，最佳路径是按该声音原型在国内找 1 位配音/播客主定制 <strong>3～5 小时 48kHz/24-bit 干声母带并签署独立 AI 训练买断授权</strong>（市场参考：腰部主播商用买断约 ¥1–5 万，普通录音不含 AI 权）。
-    Track 2 中模型权重均为 <strong>Apache-2.0 / MIT</strong>（<code>#07–#12</code>，其中 <code>#12 LongCat-AudioDiT</code> 为 MIT、<code>#10 FireRedTTS-2</code> 官方含微调脚本），但其官方 Demo 的零样本参考音仍需自行替换为已授权母带后再商用合成。
+    <strong>授权提示：</strong>
+    本轮 <strong>4 条 48kHz 真人棚录样本（<code>#01–#04</code>，来自 <code>ATH-MaaS/CSEMOTIONS</code>）协议为 Apache-2.0</strong>；
+    <code>#06–#09</code>（<code>LongCat-AudioDiT</code>）权重为 <strong>MIT</strong>、<code>#10</code>（<code>VoxCPM2</code>）与 <code>#11</code>（<code>CosyVoice3</code>）权重为 <strong>Apache-2.0</strong>（注：开源模型 Demo 的零样本参考音仍需核对原说话人授权）。
+    <code>#05</code>（<code>Emilia-ZH</code>）为 <strong>CC BY-NC 4.0</strong>，仅作风格对标参考。
   </footer>
 </div>
 
@@ -345,243 +299,181 @@
 const CANDIDATES = [
   {
     id: "#01",
-    key: "c01",
     track: "human",
-    trackLabel: "真人语料库",
-    gender: "m",
-    genderLabel: "男声",
-    tags: ["zhen", "casual", "warm"],
-    archetype: "温润近场男声 · 真实播客访谈",
-    src: "clips/c01_emilia_S00250_m_podcast_zhen.wav",
-    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S00250)",
-    license: "仅研究参考 (CC BY-NC 4.0)",
-    licenseKind: "warn",
-    hours: "单集≥8.8 min（跨集聚类可扩展）",
-    spec: "32kHz · 16.9s · SNR 42.3dB",
-    review: "最接近 Meta Muse 质感的一档：近场聊天、自然停顿呼吸、中英切换（anyway）毫无端着感，也没有播音腔。",
-    caveat: "隐约有轻微房间底噪；商用不可直接用该数据集，适合作为「找真人主播定制/选声」的黄金对标。"
+    trackLabel: "真人柔声",
+    tags: ["fragile", "clear", "whisper"],
+    archetype: "轻声脆弱 · 安静贴耳保护欲",
+    src: "clips/f01_csemo_f004_sad.wav",
+    source: "ATH-MaaS/CSEMOTIONS (female004 · sad)",
+    license: "Apache-2.0",
+    licenseKind: "ok",
+    spec: "48kHz 真人棚录 · 16.0s · F0 ~225Hz",
+    review: "本轮保护欲最强的一条：极安静、克制、真诚地轻声倾诉，带淡淡的心疼感，完全不哭腔、不夹嗓、不播音。",
+    caveat: "原录音极轻（-39dB），已拉齐至 -18 LUFS；听一下底噪是否足够干净、是否偏轻。"
   },
   {
     id: "#02",
-    key: "c02",
     track: "human",
-    trackLabel: "真人语料库",
-    gender: "m",
-    genderLabel: "男声",
-    tags: ["casual", "warm"],
-    archetype: "轻松松弛男声 · 好友聊天感",
-    src: "clips/c02_emilia_S02511_m_warm_chat.wav",
-    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S02511)",
-    license: "仅研究参考 (CC BY-NC 4.0)",
-    licenseKind: "warn",
-    hours: "单集约 7.9 min（需跨集聚类）",
-    spec: "32kHz · 11.9s · DNSMOS 3.52（最高）",
-    review: "朋友面对面聊天的松弛感极强，带一点轻幽默与自然语气起伏，听久了非常舒服。",
-    caveat: "同样为 Emilia NC 协议，适合用来锁定你喜欢的「松弛感」维度。"
+    trackLabel: "真人柔声",
+    tags: ["clear", "fragile", "whisper", "long"],
+    archetype: "清澈诗意 · 柔和易碎独白",
+    src: "clips/f02_csemo_f005_sad.wav",
+    source: "ATH-MaaS/CSEMOTIONS (female005 · sad)",
+    license: "Apache-2.0",
+    licenseKind: "ok",
+    spec: "48kHz 真人棚录 · 22.1s · F0 ~236Hz",
+    review: "一整段 22 秒无中断独白，音色非常清透年轻，轻柔脆弱感与长时间听书耐听度平衡得最好。",
+    caveat: "几乎零缺点；台词偏文学抒情，可以想象一下她平时轻松陪读的语调。"
   },
   {
     id: "#03",
-    key: "c03",
     track: "human",
-    trackLabel: "真人语料库",
-    gender: "f",
-    genderLabel: "女声",
-    tags: ["zhen", "warm"],
-    archetype: "知性清润女声 · 轻故事讲述",
-    src: "clips/c03_emilia_S00071_f_story_zhen.wav",
-    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S00071)",
-    license: "仅研究参考 (CC BY-NC 4.0)",
-    licenseKind: "warn",
-    hours: "单集约 7.5 min（需跨集聚类）",
-    spec: "32kHz · 11.3s · 底噪极净",
-    review: "完全没有 Serena 那种甜腻气声，吐字温润知性，「创业 DNA」中英切换非常自然，听起来很有书友感。",
-    caveat: "原音频偏小声，已做 -18 LUFS 归一化且无明显底噪抬升。"
+    trackLabel: "真人柔声",
+    tags: ["fragile", "whisper"],
+    archetype: "温柔软糯 · 深夜心事倾诉",
+    src: "clips/f03_csemo_f002_sad.wav",
+    source: "ATH-MaaS/CSEMOTIONS (female002 · sad)",
+    license: "Apache-2.0",
+    licenseKind: "ok",
+    spec: "48kHz 真人棚录 · 16.9s · F0 ~215Hz",
+    review: "比 #01/#02 稍微温润圆融一点，依然年轻轻柔，底噪极干净，带一点让人想轻轻安慰她的柔软感。",
+    caveat: "原声偏小声，已无损提升响度。"
   },
   {
     id: "#04",
-    key: "c04",
     track: "human",
-    trackLabel: "真人语料库",
-    gender: "f",
-    genderLabel: "女声",
-    tags: ["warm"],
-    archetype: "低沉沉稳女声 · 理性陪伴",
-    src: "clips/c04_emilia_S04730_f_low_warm.wav",
-    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S04730)",
-    license: "仅研究参考 (CC BY-NC 4.0)",
-    licenseKind: "warn",
-    hours: "单集级 ID（需跨集聚类）",
-    spec: "32kHz · 11.9s · SNR 55.5dB",
-    review: "音域偏中低（~182Hz），沉静、理性、干净，讲社科/经济类书籍特别压得住场。",
-    caveat: "语调偏克制讲读（比 #03 稍微书面一点），看看你偏好哪种女声松弛度。"
+    trackLabel: "真人柔声",
+    tags: ["clear", "long"],
+    archetype: "纯净宁静 · 清澈年轻日常",
+    src: "clips/f04_csemo_f001_neu.wav",
+    source: "ATH-MaaS/CSEMOTIONS (female001 · neutral)",
+    license: "Apache-2.0",
+    licenseKind: "ok",
+    spec: "48kHz 真人棚录 · 16.6s · F0 ~247Hz",
+    review: "没有悲伤情绪时的常态声线：清澈、干净、安静不刺耳，零主播油滑感，很适合连续听 30 分钟长书。",
+    caveat: "不如 #01–#03 那么脆弱柔软，偏清纯宁静。"
   },
   {
     id: "#05",
-    key: "c05",
     track: "human",
-    trackLabel: "真人语料库",
-    gender: "f",
-    genderLabel: "女声",
-    tags: ["casual", "warm"],
-    archetype: "自然干练中音女声 · 故事分享",
-    src: "clips/c05_emilia_S03341_f_natural_story.wav",
-    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S03341)",
-    license: "仅研究参考 (CC BY-NC 4.0)",
+    trackLabel: "真人柔声",
+    tags: ["clear", "long"],
+    archetype: "真实青涩 · 略带羞怯书友感",
+    src: "clips/f05_emilia_s08777_shy_memoir.wav",
+    source: "Closed-TTS/Emilia-ZH (ZH_B00024_S08777)",
+    license: "仅参考 (CC BY-NC 4.0)",
     licenseKind: "warn",
-    hours: "单集级 ID（需跨集聚类）",
-    spec: "32kHz · 11.1s · SNR 50.6dB",
-    review: "干净利落的现代女生讲述感，不甜不端，像播客里逻辑清晰的嘉宾在讲一段亲身经历。",
-    caveat: "同样受 Emilia NC 协议约束。"
+    spec: "32kHz 真人 · 23.8s · F0 ~225Hz",
+    review: "最不“演”的一条真实第一人称朗读：声音年轻清澈、带一点认真又有点腼腆的青涩感，含自然英语字母穿插。",
+    caveat: "Emilia 上游为非商用协议，仅用于确定你是否喜欢这种青涩真诚感。"
   },
   {
     id: "#06",
-    key: "c06",
-    track: "human",
-    trackLabel: "真人语料库",
-    gender: "m",
-    genderLabel: "男声",
-    tags: ["warm"],
-    archetype: "低醇磁感男声 · 静谧陪伴",
-    src: "clips/c06_emilia_S00610_m_deep_intimate.wav",
-    source: "Closed-TTS/Emilia-ZH (ZH_B00000_S00610)",
-    license: "仅研究参考 (CC BY-NC 4.0)",
-    licenseKind: "warn",
-    hours: "单集约 3.0 min（需跨集聚类）",
-    spec: "32kHz · 10.1s · SNR 72.9dB（最干净）",
-    review: "全场最干净的录音室级底噪，低沉有磁性，非常贴耳。",
-    caveat: "节奏略微偏慢、带一点沉思/对谈讲师感，不如 #01/#02 随性。"
+    track: "model",
+    trackLabel: "开源模型",
+    tags: ["fragile", "whisper", "long"],
+    archetype: "轻柔细腻 · 羞怯温柔女声参考",
+    src: "clips/f06_longcat_prompt8_tender.wav",
+    source: "LongCat-AudioDiT (emo prompt/8)",
+    license: "MIT 权重（参考音需核权）",
+    licenseKind: "ok",
+    spec: "48kHz 棚录级 · 10.5s",
+    review: "非常软、轻盈、带一丝害羞与细腻呼吸感的年轻女声，零夹嗓零播音腔，听起来很舒服贴耳。",
+    caveat: "这是 Demo 对应的参考原音，真正合成输出对比请听 #08。"
   },
   {
     id: "#07",
-    key: "c07",
     track: "model",
     trackLabel: "开源模型",
-    gender: "f",
-    genderLabel: "女声",
-    tags: ["zhen", "casual", "warm"],
-    archetype: "SoulX-Podcast · 松弛中低音播客主持",
-    src: "clips/c07_soulx_zh1_s1_host_zhen.wav",
-    source: "SoulX-Podcast-1.7B (podcast_zh1 S1)",
-    license: "权重商用友好 (Apache-2.0)",
+    tags: ["clear", "long"],
+    archetype: "清透真诚 · 软糯少女感参考",
+    src: "clips/f07_longcat_prompt3_clear.wav",
+    source: "LongCat-AudioDiT (emo prompt/3)",
+    license: "MIT 权重（参考音需核权）",
     licenseKind: "ok",
-    hours: "开源权重可微调当教师模型",
-    spec: "24kHz · 14.5s · F0 ~174Hz",
-    review: "目前中文开源里最接近 Sesame CSM / 小宇宙真人播客感：「嗯嗯」垫话与 callback/research/policy/breakdown 切换自然到惊人。",
-    caveat: "Demo 本身克隆自播客参考音，商用蒸馏须换成已授权参考音/母带。"
+    spec: "48kHz 棚录级 · 9.4s",
+    review: "像真实邻家女生轻声聊愿望，清澈、干净、真诚、不腻，完全没有油滑的主播味。",
+    caveat: "实际模型合成输出对比请听 #09。"
   },
   {
     id: "#08",
-    key: "c08",
     track: "model",
     trackLabel: "开源模型",
-    gender: "f",
-    genderLabel: "女声",
-    tags: ["zhen", "warm"],
-    archetype: "MOSS-TTSD · 清透理性女声对谈",
-    src: "clips/c08_moss_ttsd_zh1_s2_f_zhen.wav",
-    source: "MOSS-TTSD-v1.0 (zh_1_moss S2)",
-    license: "权重商用友好 (Apache-2.0)",
+    tags: ["fragile", "whisper", "long"],
+    archetype: "LongCat 实测输出 · 温柔贴耳伴读",
+    src: "clips/f08_longcat_gentle8_tts.wav",
+    source: "LongCat-AudioDiT (Gentle #9 输出)",
+    license: "MIT 权重",
     licenseKind: "ok",
-    hours: "开源权重可微调当教师模型",
-    spec: "24kHz · 18.9s · F0 ~195Hz",
-    review: "与 SoulX 同台对比底噪更干净通透，既保留「就一方面的话…其实还是…」的口语逻辑感，又特别清晰耐听，非常贴合讲书伴读。",
-    caveat: "与 #07 的另一位对谈嘉宾不同，注意区分听感：这条偏清爽理性、少气声。"
+    spec: "24kHz TTS 输出 · 16.3s",
+    review: "真正由开源 MIT 模型生成的 16 秒温柔长句：慢节奏、柔尾音、毫无金属电音感，轻柔贴耳。",
+    caveat: "对比 #06 原音高频稍微柔一点（24kHz 合成），但自然度已相当能打。"
   },
   {
     id: "#09",
-    key: "c09",
     track: "model",
     trackLabel: "开源模型",
-    gender: "f",
-    genderLabel: "女声",
-    tags: ["casual"],
-    archetype: "SoulX-Podcast · 日常女生碎碎念",
-    src: "clips/c09_soulx_zh2_s1_f_casual.wav",
-    source: "SoulX-Podcast-1.7B (podcast_zh2 S1)",
-    license: "权重商用友好 (Apache-2.0)",
+    tags: ["clear", "long"],
+    archetype: "LongCat 实测输出 · 清爽温柔女声",
+    src: "clips/f09_longcat_gentle3_tts.wav",
+    source: "LongCat-AudioDiT (Gentle #7 输出)",
+    license: "MIT 权重",
     licenseKind: "ok",
-    hours: "开源权重可微调当教师模型",
-    spec: "24kHz · 13.5s · F0 ~200Hz",
-    review: "彻底去播音腔、去甜腻的年轻女生日常闲聊（「对对对…我就冲进去了」），活人感非常强。",
-    caveat: "语速略快偏随性，若用于长段讲书需适当放慢一点节奏。"
+    spec: "24kHz TTS 输出 · 8.7s",
+    review: "由 #07 参考音驱动的真实合成输出，清澈轻柔、温和自然，完全没有播音腔。",
+    caveat: "台词偏日常介绍（「社区服务中心」），重点听音色干净度和轻柔度。"
   },
   {
     id: "#10",
-    key: "c10",
     track: "model",
     trackLabel: "开源模型",
-    gender: "f",
-    genderLabel: "女声",
-    tags: ["casual", "expressive"],
-    archetype: "FireRedTTS-2 · 活泼自然故事女声",
-    src: "clips/c10_fireredtts2_zh2_s2_f_story.wav",
-    source: "FireRedTTS2 (zero-shot zh_2 S2)",
-    license: "权重商用友好 (Apache-2.0)",
+    tags: ["clear", "whisper"],
+    archetype: "清澈微撩 · 柔和陪伴感女声",
+    src: "clips/f10_voxcpm2_sc_prompt1.wav",
+    source: "VoxCPM2 (style_control prompt1)",
+    license: "Apache-2.0 权重（参考音需核权）",
     licenseKind: "ok",
-    hours: "含官方单人微调脚本与教程",
-    spec: "24kHz · 17.0s · F0 ~211Hz",
-    review: "停顿、犹豫词（呃…那个…）和音高起伏非常鲜活，声场分离度干净，而且模型仓库直接提供单人微调方案。",
-    caveat: "音调比 #07/#08 略高更活泼，听感偏讲故事/播客八卦。"
+    spec: "24kHz · 5.9s",
+    review: "「别心急，我们还有很多很多时间」——清晰柔软、有近场陪伴感，不喘不刺耳。",
+    caveat: "偏轻熟温柔/微带游戏角色感，青涩脆弱度不如 #01/#02/#06。"
   },
   {
     id: "#11",
-    key: "c11",
     track: "model",
     trackLabel: "开源模型",
-    gender: "m",
-    genderLabel: "男声",
-    tags: ["casual", "expressive", "warm"],
-    archetype: "SoulX-Podcast · 带真实笑声的温暖男声",
-    src: "clips/c11_soulx_nonverbal_m_laugh.wav",
-    source: "SoulX-Podcast-1.7B (nonverbal 男声)",
-    license: "权重商用友好 (Apache-2.0)",
+    tags: ["fragile", "clear"],
+    archetype: "CosyVoice3 实测输出 · 真诚脆弱英文",
+    src: "clips/f11_cosy3_sad_en.wav",
+    source: "Fun-CosyVoice3 (emotion sad EN)",
+    license: "Apache-2.0 权重",
     licenseKind: "ok",
-    hours: "开源权重可微调当教师模型",
-    spec: "24kHz · 21.5s · F0 ~121Hz",
-    review: "表现力惊艳：自然轻哼、语气转折和结尾那段真实笑声（把老板都看傻了都）完全不像合成语音，非常接近 Muse 级活力。",
-    caveat: "0:09 处有半秒女声搭话「没错」；仅用于试听感受副语言表现力上限。"
-  },
-  {
-    id: "#12",
-    key: "c12",
-    track: "model",
-    trackLabel: "开源模型",
-    gender: "m",
-    genderLabel: "男声",
-    tags: ["warm", "expressive"],
-    archetype: "LongCat-AudioDiT · 安静松弛低醇男声",
-    src: "clips/c12_longcat_audiodit_emo5_m.wav",
-    source: "LongCat-AudioDiT-3.5B (emotional/5)",
-    license: "最宽松商用 (MIT)",
-    licenseKind: "ok",
-    hours: "MIT 权重，可做单人微调教师",
-    spec: "24kHz · 8.1s · F0 ~114Hz",
-    review: "极度松弛、温暖、贴耳的伴读感，开头那声轻哼和叹息非常真实，而且连台词都在说「好好读书」。",
-    caveat: "偏安静夜晚陪读氛围，如果想要白天更明快利落的感觉可以对比 #01/#02/#08。"
+    spec: "24kHz TTS 输出 · 8.1s · 英文",
+    review: "英文侧对照：非常真诚、安静、略带无助脆弱感的年轻女声，没有戏剧化哭腔，很戳保护欲。",
+    caveat: "纯英文样音，用来判断英文伴读/混读时你喜欢的柔弱度。"
   }
 ];
 
 const BASELINES = [
   {
     id: "BASE-A",
-    archetype: "当前 MOSS-TTS-Nano · Lingyu（播音腔对照）",
+    archetype: "旧基线 · MOSS-TTS-Nano Lingyu（播音腔）",
     src: "clips/base_moss_lingyu.wav",
     source: "MOSS-TTS-Nano 内置 Lingyu",
-    spec: "48kHz · 27.3s · 已拉齐 -18 LUFS",
-    review: "你此前反馈偏播音/朗读腔、不够像 Muse 的对照基准。"
+    spec: "48kHz · 27.3s · -18.0 LUFS",
+    review: "偏播音/朗读腔对照。"
   },
   {
     id: "BASE-B",
-    archetype: "当前蒸馏教师 · VoxCPM2 克隆 Serena（甜软气声对照）",
+    archetype: "旧基线 · VoxCPM2 克隆 Serena（甜软气声）",
     src: "clips/base_voxcpm2_serena.wav",
-    source: "VoxCPM2 + qwen3_1p7b_Serena ref",
-    spec: "48kHz · 9.4s · 已拉齐 -18 LUFS",
-    review: "已停在 76h 那批数据的现行音色，偏细软气声与助手腔，放在这里等响度直听差距。"
+    source: "VoxCPM2 + Serena ref",
+    spec: "48kHz · 9.4s · -18.0 LUFS",
+    review: "现行 76h 数据的甜软气声助手腔对照。"
   }
 ];
 
-const STORE_KEY = "rp_voice_hunt_picks_v1";
-let state = { ratings: {}, notes: {}, filterTrack: "all", filterGender: "all", filterTag: "all" };
+const STORE_KEY = "rp_voice_hunt_r2_v1";
+let state = { ratings: {}, notes: {}, filterTrack: "all", filterTag: "all" };
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
   if (saved && typeof saved === "object") {
@@ -591,9 +483,7 @@ try {
 } catch {}
 
 function saveState() {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ ratings: state.ratings, notes: state.notes }));
-  } catch {}
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ ratings: state.ratings, notes: state.notes })); } catch {}
   updateSummary();
 }
 
@@ -605,29 +495,20 @@ function updateSummary() {
     else if (r === "maybe") maybe.push(c.id);
     else if (r === "drop") drop.push(c.id);
   }
-  const el = document.getElementById("summaryStat");
   const total = love.length + maybe.length + drop.length;
-  el.textContent = `已标记: ${total}/12（喜欢 ${love.length} · 备选 ${maybe.length} · 排除 ${drop.length}）`;
+  document.getElementById("summaryStat").textContent = `已标记: ${total}/11（喜欢 ${love.length} · 备选 ${maybe.length} · 排除 ${drop.length}）`;
 }
 
 function bindAutoPause() {
   document.querySelectorAll("audio").forEach((aud) => {
     aud.addEventListener("play", () => {
-      document.querySelectorAll("audio").forEach((other) => {
-        if (other !== aud && !other.paused) other.pause();
-      });
+      document.querySelectorAll("audio").forEach((other) => { if (other !== aud && !other.paused) other.pause(); });
       document.querySelectorAll(".card").forEach((cd) => cd.classList.remove("playing"));
       const card = aud.closest(".card");
       if (card) card.classList.add("playing");
     });
-    aud.addEventListener("pause", () => {
-      const card = aud.closest(".card");
-      if (card) card.classList.remove("playing");
-    });
-    aud.addEventListener("ended", () => {
-      const card = aud.closest(".card");
-      if (card) card.classList.remove("playing");
-    });
+    aud.addEventListener("pause", () => aud.closest(".card")?.classList.remove("playing"));
+    aud.addEventListener("ended", () => aud.closest(".card")?.classList.remove("playing"));
   });
 }
 
@@ -635,20 +516,18 @@ function renderCandidates() {
   const grid = document.getElementById("candidatesGrid");
   const list = CANDIDATES.filter((c) => {
     if (state.filterTrack !== "all" && c.track !== state.filterTrack) return false;
-    if (state.filterGender !== "all" && c.gender !== state.filterGender) return false;
     if (state.filterTag !== "all" && !c.tags.includes(state.filterTag)) return false;
     return true;
   });
-  if (list.length === 0) {
-    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">当前筛选条件下没有匹配的候选音色，点「全部」查看。</div>`;
+  if (!list.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">当前筛选下没有匹配项，点「全部女声」查看。</div>`;
     return;
   }
   grid.innerHTML = list.map((c) => {
     const r = state.ratings[c.id] || "";
     const note = (state.notes[c.id] || "").replace(/"/g, "&quot;");
-    const rateCls = r ? `rated-${r}` : "";
     return `
-      <div class="card ${rateCls}" data-id="${c.id}">
+      <div class="card ${r ? `rated-${r}` : ""}" data-id="${c.id}">
         <div class="card-head">
           <div class="title-row">
             <span class="cid">${c.id}</span>
@@ -656,13 +535,11 @@ function renderCandidates() {
           </div>
           <div class="badges">
             <span class="badge ${c.track === "human" ? "b-human" : "b-model"}">${c.trackLabel}</span>
-            <span class="badge b-gender">${c.genderLabel}</span>
             <span class="badge ${c.licenseKind === "ok" ? "b-ok" : "b-warn"}">${c.license}</span>
           </div>
         </div>
         <div class="meta">
           <span><strong>来源:</strong> ${c.source}</span>
-          <span><strong>可用度:</strong> ${c.hours}</span>
           <span><strong>规格:</strong> ${c.spec}</span>
         </div>
         <p class="review">${c.review}</p>
@@ -681,43 +558,29 @@ function renderCandidates() {
 
   grid.querySelectorAll("button.rate").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const id = btn.dataset.id;
-      const rate = btn.dataset.rate;
+      const { id, rate } = btn.dataset;
       if (state.ratings[id] === rate) delete state.ratings[id];
       else state.ratings[id] = rate;
-      saveState();
-      renderCandidates();
+      saveState(); renderCandidates();
     });
   });
   grid.querySelectorAll("input.note").forEach((inp) => {
-    inp.addEventListener("input", () => {
-      const id = inp.dataset.noteId;
-      state.notes[id] = inp.value;
-      saveState();
-    });
+    inp.addEventListener("input", () => { state.notes[inp.dataset.noteId] = inp.value; saveState(); });
   });
   bindAutoPause();
 }
 
 function renderBaselines() {
-  const grid = document.getElementById("baselineGrid");
-  grid.innerHTML = BASELINES.map((b) => `
+  document.getElementById("baselineGrid").innerHTML = BASELINES.map((b) => `
     <div class="card">
       <div class="card-head">
-        <div class="title-row">
-          <span class="cid">${b.id}</span>
-          <span class="archetype">${b.archetype}</span>
-        </div>
-        <span class="badge b-base">基线对照</span>
+        <div class="title-row"><span class="cid">${b.id}</span><span class="archetype">${b.archetype}</span></div>
+        <span class="badge b-base">旧基线</span>
       </div>
-      <div class="meta">
-        <span><strong>来源:</strong> ${b.source}</span>
-        <span><strong>规格:</strong> ${b.spec}</span>
-      </div>
+      <div class="meta"><span><strong>来源:</strong> ${b.source}</span><span><strong>规格:</strong> ${b.spec}</span></div>
       <p class="review" style="color:var(--muted);">${b.review}</p>
       <audio controls preload="none" src="${b.src}"></audio>
-    </div>
-  `).join("");
+    </div>`).join("");
 }
 
 function buildSummaryText() {
@@ -729,7 +592,7 @@ function buildSummaryText() {
   const maybes = CANDIDATES.filter((c) => state.ratings[c.id] === "maybe");
   const drops = CANDIDATES.filter((c) => state.ratings[c.id] === "drop");
   const notedOnly = CANDIDATES.filter((c) => !state.ratings[c.id] && (state.notes[c.id] || "").trim());
-  const lines = ["我的音色筛选结果："];
+  const lines = ["第二轮纯女声筛选结果："];
   if (loves.length) lines.push("\n[喜欢]\n" + loves.map(fmt).join("\n"));
   if (maybes.length) lines.push("\n[备选]\n" + maybes.map(fmt).join("\n"));
   if (drops.length) lines.push("\n[排除]\n" + drops.map((c) => c.id).join(", "));
@@ -739,68 +602,37 @@ function buildSummaryText() {
 }
 
 function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 1800);
 }
 
 document.querySelectorAll("[data-filter-track]").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-filter-track]").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.filterTrack = btn.dataset.filterTrack;
-    renderCandidates();
-  });
-});
-document.querySelectorAll("[data-filter-gender]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-filter-gender]").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.filterGender = btn.dataset.filterGender;
-    renderCandidates();
+    btn.classList.add("active"); state.filterTrack = btn.dataset.filterTrack; renderCandidates();
   });
 });
 document.querySelectorAll("[data-filter-tag]").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-filter-tag]").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.filterTag = btn.dataset.filterTag;
-    renderCandidates();
+    btn.classList.add("active"); state.filterTag = btn.dataset.filterTag; renderCandidates();
   });
 });
-
 document.getElementById("copyBtn").addEventListener("click", async () => {
   const text = buildSummaryText();
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast("筛选结果已复制到剪贴板");
-  } catch {
-    document.getElementById("modalText").value = text;
-    document.getElementById("modalBg").classList.add("open");
-  }
+  try { await navigator.clipboard.writeText(text); showToast("筛选结果已复制到剪贴板"); }
+  catch { document.getElementById("modalText").value = text; document.getElementById("modalBg").classList.add("open"); }
 });
 document.getElementById("modalSelectBtn").addEventListener("click", () => {
-  const ta = document.getElementById("modalText");
-  ta.select();
-  document.execCommand("copy");
-  showToast("已全选并尝试复制");
+  const ta = document.getElementById("modalText"); ta.select(); document.execCommand("copy"); showToast("已全选并尝试复制");
 });
-document.getElementById("modalCloseBtn").addEventListener("click", () => {
-  document.getElementById("modalBg").classList.remove("open");
-});
+document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("确定清空所有已保存的音色标记和笔记吗？")) return;
-  state.ratings = {};
-  state.notes = {};
-  saveState();
-  renderCandidates();
+  if (!confirm("确定清空第二轮所有标记和笔记吗？")) return;
+  state.ratings = {}; state.notes = {}; saveState(); renderCandidates();
 });
 
-renderCandidates();
-renderBaselines();
-bindAutoPause();
-updateSummary();
+renderCandidates(); renderBaselines(); bindAutoPause(); updateSummary();
 </script>
 </body>
 </html>
