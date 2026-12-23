@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Reading-Partner 女声专项试听包 · 第二轮（清澈轻柔 / 保护欲方向）</title>
+<title>Reading-Partner 定标试听包 · 第三轮（#02 深度验收 + 湾湾小何风格原创）</title>
 <style>
   :root {
     --bg: #0f1115;
@@ -12,7 +12,7 @@
     --border: #2a3140;
     --text: #eef1f6;
     --muted: #98a2b3;
-    --accent: #e879a8;
+    --accent: #ec7ba7;
     --ok: #22c55e;
     --ok-bg: rgba(34, 197, 94, 0.14);
     --warn: #f59e0b;
@@ -21,6 +21,9 @@
     --bad-bg: rgba(239, 68, 68, 0.14);
     --pink: #fb7185;
     --pink-bg: rgba(251, 113, 133, 0.16);
+    --ga: #38bdf8;
+    --gb: #a78bfa;
+    --gc: #f472b6;
   }
   @media (prefers-color-scheme: light) {
     :root {
@@ -39,6 +42,9 @@
       --bad-bg: rgba(239, 68, 68, 0.10);
       --pink: #be123c;
       --pink-bg: rgba(244, 63, 94, 0.12);
+      --ga: #0369a1;
+      --gb: #6d28d9;
+      --gc: #be185d;
     }
   }
   * { box-sizing: border-box; }
@@ -61,168 +67,88 @@
   .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
   .sub strong { color: var(--text); }
   .toolbar {
-    position: sticky;
-    top: 10px;
-    z-index: 20;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-    align-items: center;
-    justify-content: space-between;
+    position: sticky; top: 10px; z-index: 20;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   }
   .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
   button.chip {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--muted);
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    cursor: pointer;
-    transition: all 0.12s ease;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
   }
-  button.chip:hover { color: var(--text); border-color: var(--accent); }
-  button.chip.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-    font-weight: 600;
-  }
+  button.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .stat { font-size: 12.5px; color: var(--muted); }
   button.copy-btn {
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #fff;
-    padding: 6px 13px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+    padding: 6px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   button.reset-btn {
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    cursor: pointer;
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-    gap: 14px;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 14px; }
   @media (max-width: 720px) {
     .wrap { padding: 14px 12px 48px; }
     .toolbar { position: static; box-shadow: none; padding: 10px 12px; }
-    .sep { display: none; }
     button.chip, button.rate { min-height: 36px; }
     audio { min-height: 44px; }
   }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 15px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    transition: border-color 0.15s ease;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 8px;
   }
   .card.rated-love { border-color: var(--pink); }
   .card.rated-maybe { border-color: var(--warn); }
   .card.rated-drop { opacity: 0.52; }
   .card.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .cid {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 13px;
+    padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
   }
   .archetype { font-weight: 700; font-size: 15px; }
   .badges { display: flex; flex-wrap: wrap; gap: 5px; }
-  .badge {
-    font-size: 11px;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-weight: 600;
-    border: 1px solid transparent;
-  }
-  .b-human { background: rgba(244, 114, 182, 0.16); color: #f472b6; border-color: rgba(244, 114, 182, 0.30); }
-  .b-model { background: rgba(167, 139, 250, 0.16); color: #a78bfa; border-color: rgba(167, 139, 250, 0.28); }
-  .b-base { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+  .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
+  .b-a { background: rgba(56, 189, 248, 0.15); color: var(--ga); }
+  .b-b { background: rgba(167, 139, 250, 0.16); color: var(--gb); }
+  .b-c { background: rgba(244, 114, 182, 0.16); color: var(--gc); }
   .b-ok { background: var(--ok-bg); color: var(--ok); }
-  .b-warn { background: var(--warn-bg); color: var(--warn); }
-  @media (prefers-color-scheme: light) {
-    .b-human { color: #be185d; }
-    .b-model { color: #6d28d9; }
-  }
+  .b-base { background: var(--surface-2); color: var(--muted); }
   .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
-  .meta span strong { color: var(--text); font-weight: 600; }
+  .meta strong { color: var(--text); }
+  .quote {
+    margin: 0; font-size: 12.5px; color: var(--muted);
+    background: var(--surface-2); border-radius: 8px; padding: 7px 10px;
+  }
   .review { font-size: 13px; color: var(--text); margin: 0; }
-  .caveat { font-size: 12px; color: var(--muted); margin: 0; }
   audio { width: 100%; height: 38px; border-radius: 8px; }
   .controls-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
   .rate-group { display: flex; gap: 5px; }
   button.rate {
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--muted);
-    padding: 4px 9px;
-    border-radius: 7px;
-    font-size: 12px;
-    cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    padding: 4px 9px; border-radius: 7px; font-size: 12px; cursor: pointer;
   }
   button.rate.active-love { background: var(--pink-bg); color: var(--pink); border-color: var(--pink); font-weight: 600; }
   button.rate.active-maybe { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); font-weight: 600; }
   button.rate.active-drop { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); font-weight: 600; }
   input.note {
-    flex: 1;
-    min-width: 140px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 7px;
-    padding: 6px 9px;
-    font-size: 12px;
+    flex: 1; min-width: 140px; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 7px; padding: 6px 9px; font-size: 12px;
   }
-  input.note:focus { outline: none; border-color: var(--accent); }
-  .section-title { margin: 28px 0 10px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .section-title { margin: 28px 0 10px; font-size: 16px; font-weight: 700; }
   .section-desc { margin: -4px 0 12px; font-size: 12.5px; color: var(--muted); }
   footer {
-    margin-top: 28px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 12.5px;
-    color: var(--muted);
+    margin-top: 28px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; font-size: 12.5px; color: var(--muted);
   }
   footer strong { color: var(--text); }
   .toast {
-    position: fixed; bottom: 20px; right: 20px;
-    background: var(--text); color: var(--bg);
+    position: fixed; bottom: 20px; right: 20px; background: var(--text); color: var(--bg);
     padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
     opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50;
   }
@@ -243,27 +169,22 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Reading-Partner 女声专项试听包 · 第二轮（清澈轻柔 / 保护欲方向）</h1>
+    <h1>Reading-Partner 定标试听包 · 第三轮（#02 深度验收 + 湾湾小何风格原创）</h1>
     <p class="sub">
-      <strong>100% 纯女声（零男声、零老练播客腔、零夹嗓发嗲、零播音腔）</strong>，已全部统一至 <strong>-18.0 LUFS / -1.5 dBFS</strong> 等响度并开启按需加载。
-      先挑出最戳中你感觉的 2～3 个编号，点<strong>「复制筛选结果」</strong>贴回对话，我们立刻围绕你选的声线做原创单音色深化。
+      <strong>全部 12 段均为 48kHz、Apache-2.0 可商用、100% 纯女声</strong>，已拉齐至 <strong>-18.0 LUFS</strong> 等响度。
+      直接对比：<strong>A 组</strong>看 <code>#02</code> 本人多情绪原声，<strong>B 组</strong>听 <code>#02</code> 进 App 念真实台词，<strong>C 组</strong>听原创可商用「湾湾小何」风格台湾腔女声（零版权风险）。
     </p>
   </header>
 
   <div class="toolbar">
     <div class="filters">
-      <button class="chip active" data-filter-track="all">全部女声 (11)</button>
-      <button class="chip" data-filter-track="human">真人柔声样本 (5)</button>
-      <button class="chip" data-filter-track="model">开源模型柔声 (6)</button>
-      <span class="sep"></span>
-      <button class="chip active" data-filter-tag="all">全部风格</button>
-      <button class="chip" data-filter-tag="fragile">轻柔易碎</button>
-      <button class="chip" data-filter-tag="clear">清澈青涩</button>
-      <button class="chip" data-filter-tag="whisper">深夜贴耳</button>
-      <button class="chip" data-filter-tag="long">适合长听书</button>
+      <button class="chip active" data-filter="all">全部 (12)</button>
+      <button class="chip" data-filter="a">A组 · #02 原声多情绪 (4)</button>
+      <button class="chip" data-filter="b">B组 · #02 实测念App台词 (4)</button>
+      <button class="chip" data-filter="c">C组 · 湾湾小何风格原创 (4)</button>
     </div>
     <div class="actions">
-      <span class="stat" id="summaryStat">已标记: 0/11</span>
+      <span class="stat" id="summaryStat">已标记: 0/12</span>
       <button class="copy-btn" id="copyBtn">复制筛选结果</button>
       <button class="reset-btn" id="resetBtn">清空标记</button>
     </div>
@@ -272,14 +193,13 @@
   <div class="grid" id="candidatesGrid"></div>
 
   <div class="section-title">[旧基线对照] 等响度 A/B 参考</div>
-  <p class="section-desc">同样拉齐至 -18.0 LUFS，方便直接听对比：旧的播音腔与甜软气声基准在这里。</p>
+  <p class="section-desc">同样 -18.0 LUFS，方便直接感受和过去方案的差距。</p>
   <div class="grid" id="baselineGrid"></div>
 
   <footer>
-    <strong>授权提示：</strong>
-    本轮 <strong>4 条 48kHz 真人棚录样本（<code>#01–#04</code>，来自 <code>ATH-MaaS/CSEMOTIONS</code>）协议为 Apache-2.0</strong>；
-    <code>#06–#09</code>（<code>LongCat-AudioDiT</code>）权重为 <strong>MIT</strong>、<code>#10</code>（<code>VoxCPM2</code>）与 <code>#11</code>（<code>CosyVoice3</code>）权重为 <strong>Apache-2.0</strong>（注：开源模型 Demo 的零样本参考音仍需核对原说话人授权）。
-    <code>#05</code>（<code>Emilia-ZH</code>）为 <strong>CC BY-NC 4.0</strong>，仅作风格对标参考。
+    <strong>这一轮意味着什么：</strong>
+    <code>#02 (CSEMOTIONS female005)</code> 一人就拥有 <strong>409 句 48kHz Apache-2.0 棚录多情绪干声</strong>（约 75 分钟），可直接作为单人微调教师与 Decoder 微调母带；
+    而 <strong>C 组 4 条</strong>是 <code>VoxCPM2</code>（Apache-2.0）纯靠自然语言提示词设计的<strong>原创声音</strong>，不涉及豆包「湾湾小何」的任何版权风险。你拍板最喜欢的 1～2 条，我们就锁定唯一王牌音色！
   </footer>
 </div>
 
@@ -298,195 +218,119 @@
 <script>
 const CANDIDATES = [
   {
-    id: "#01",
-    track: "human",
-    trackLabel: "真人柔声",
-    tags: ["fragile", "clear", "whisper"],
-    archetype: "轻声脆弱 · 安静贴耳保护欲",
-    src: "clips/f01_csemo_f004_sad.wav",
-    source: "ATH-MaaS/CSEMOTIONS (female004 · sad)",
-    license: "Apache-2.0",
-    licenseKind: "ok",
-    spec: "48kHz 真人棚录 · 16.0s · F0 ~225Hz",
-    review: "本轮保护欲最强的一条：极安静、克制、真诚地轻声倾诉，带淡淡的心疼感，完全不哭腔、不夹嗓、不播音。",
-    caveat: "原录音极轻（-39dB），已拉齐至 -18 LUFS；听一下底噪是否足够干净、是否偏轻。"
+    id: "A1", group: "a", groupLabel: "A组 · #02原声",
+    archetype: "#02 常态 Neutral（48kHz 棚录原声）",
+    src: "clips/a01_f005_neutral.wav",
+    spec: "48kHz · 真人原声 · 11.4s",
+    quote: "山间的小路蜿蜒曲折，两旁是茂密的竹林，风吹过时发出沙沙的声音。",
+    review: "非常清澈、干净、温柔、零播音腔，用来做 B 组的参考母带效果极稳。"
   },
   {
-    id: "#02",
-    track: "human",
-    trackLabel: "真人柔声",
-    tags: ["clear", "fragile", "whisper", "long"],
-    archetype: "清澈诗意 · 柔和易碎独白",
-    src: "clips/f02_csemo_f005_sad.wav",
-    source: "ATH-MaaS/CSEMOTIONS (female005 · sad)",
-    license: "Apache-2.0",
-    licenseKind: "ok",
-    spec: "48kHz 真人棚录 · 22.1s · F0 ~236Hz",
-    review: "一整段 22 秒无中断独白，音色非常清透年轻，轻柔脆弱感与长时间听书耐听度平衡得最好。",
-    caveat: "几乎零缺点；台词偏文学抒情，可以想象一下她平时轻松陪读的语调。"
+    id: "A2", group: "a", groupLabel: "A组 · #02原声",
+    archetype: "#02 俏皮 Playfulness（48kHz 棚录原声）",
+    src: "clips/a02_f005_playful.wav",
+    spec: "48kHz · 真人原声 · 13.0s",
+    quote: "闺蜜劝我“智者不入爱河”，结果自己半夜为爱写小作文——河没入，倒是眼泪流成护城河了！",
+    review: "离开悲伤独白后依然灵动自然，像熟人吐槽聊天，完全不端着。"
   },
   {
-    id: "#03",
-    track: "human",
-    trackLabel: "真人柔声",
-    tags: ["fragile", "whisper"],
-    archetype: "温柔软糯 · 深夜心事倾诉",
-    src: "clips/f03_csemo_f002_sad.wav",
-    source: "ATH-MaaS/CSEMOTIONS (female002 · sad)",
-    license: "Apache-2.0",
-    licenseKind: "ok",
-    spec: "48kHz 真人棚录 · 16.9s · F0 ~215Hz",
-    review: "比 #01/#02 稍微温润圆融一点，依然年轻轻柔，底噪极干净，带一点让人想轻轻安慰她的柔软感。",
-    caveat: "原声偏小声，已无损提升响度。"
+    id: "A3", group: "a", groupLabel: "A组 · #02原声",
+    archetype: "#02 温和开心 Happy（48kHz 棚录原声）",
+    src: "clips/a03_f005_happy.wav",
+    spec: "48kHz · 真人原声 · 10.6s",
+    quote: "在公园的长椅上，静静地享受一杯咖啡，观察周围的人们，心中充满了宁静与快乐的感受！",
+    review: "暖暖的微笑感，没有亢奋短视频腔。"
   },
   {
-    id: "#04",
-    track: "human",
-    trackLabel: "真人柔声",
-    tags: ["clear", "long"],
-    archetype: "纯净宁静 · 清澈年轻日常",
-    src: "clips/f04_csemo_f001_neu.wav",
-    source: "ATH-MaaS/CSEMOTIONS (female001 · neutral)",
-    license: "Apache-2.0",
-    licenseKind: "ok",
-    spec: "48kHz 真人棚录 · 16.6s · F0 ~247Hz",
-    review: "没有悲伤情绪时的常态声线：清澈、干净、安静不刺耳，零主播油滑感，很适合连续听 30 分钟长书。",
-    caveat: "不如 #01–#03 那么脆弱柔软，偏清纯宁静。"
+    id: "A4", group: "a", groupLabel: "A组 · #02原声",
+    archetype: "#02 悲伤轻柔 Sad（上轮你喜欢的 #02）",
+    src: "clips/a04_f005_sad.wav",
+    spec: "48kHz · 真人原声 · 22.1s",
+    quote: "我的心，像一座废弃的旧城，曾经繁华，如今荒芜……",
+    review: "保留原片方便跟上面 3 种常态情绪直听对比。"
   },
   {
-    id: "#05",
-    track: "human",
-    trackLabel: "真人柔声",
-    tags: ["clear", "long"],
-    archetype: "真实青涩 · 略带羞怯书友感",
-    src: "clips/f05_emilia_s08777_shy_memoir.wav",
-    source: "Closed-TTS/Emilia-ZH (ZH_B00024_S08777)",
-    license: "仅参考 (CC BY-NC 4.0)",
-    licenseKind: "warn",
-    spec: "32kHz 真人 · 23.8s · F0 ~225Hz",
-    review: "最不“演”的一条真实第一人称朗读：声音年轻清澈、带一点认真又有点腼腆的青涩感，含自然英语字母穿插。",
-    caveat: "Emilia 上游为非商用协议，仅用于确定你是否喜欢这种青涩真诚感。"
+    id: "B1", group: "b", groupLabel: "B组 · #02实测",
+    archetype: "#02 伴读聊天（Neutral 母带直克）",
+    src: "clips/b01_f005_chat_neu.wav",
+    spec: "48kHz · VoxCPM2 Ultimate Cloning",
+    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
+    review: "高度还原 #02 的清透与细腻，进 App 陪读聊天的真实感很强。"
   },
   {
-    id: "#06",
-    track: "model",
-    trackLabel: "开源模型",
-    tags: ["fragile", "whisper", "long"],
-    archetype: "轻柔细腻 · 羞怯温柔女声参考",
-    src: "clips/f06_longcat_prompt8_tender.wav",
-    source: "LongCat-AudioDiT (emo prompt/8)",
-    license: "MIT 权重（参考音需核权）",
-    licenseKind: "ok",
-    spec: "48kHz 棚录级 · 10.5s",
-    review: "非常软、轻盈、带一丝害羞与细腻呼吸感的年轻女声，零夹嗓零播音腔，听起来很舒服贴耳。",
-    caveat: "这是 Demo 对应的参考原音，真正合成输出对比请听 #08。"
+    id: "B2", group: "b", groupLabel: "B组 · #02实测",
+    archetype: "#02 柔声伴读聊天（Sad 底色 + 温柔聊天控制）",
+    src: "clips/b02_f005_chat_soft.wav",
+    spec: "48kHz · VoxCPM2 Controllable Cloning",
+    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
+    review: "重点听这条！既有 #02 那份轻柔保护欲，又完全不悲伤，松弛贴耳、几乎零气虚。"
   },
   {
-    id: "#07",
-    track: "model",
-    trackLabel: "开源模型",
-    tags: ["clear", "long"],
-    archetype: "清透真诚 · 软糯少女感参考",
-    src: "clips/f07_longcat_prompt3_clear.wav",
-    source: "LongCat-AudioDiT (emo prompt/3)",
-    license: "MIT 权重（参考音需核权）",
-    licenseKind: "ok",
-    spec: "48kHz 棚录级 · 9.4s",
-    review: "像真实邻家女生轻声聊愿望，清澈、干净、真诚、不腻，完全没有油滑的主播味。",
-    caveat: "实际模型合成输出对比请听 #09。"
+    id: "B3", group: "b", groupLabel: "B组 · #02实测",
+    archetype: "#02 沉浸讲书（Neutral 母带直克）",
+    src: "clips/b03_f005_book_neu.wav",
+    spec: "48kHz · VoxCPM2 Ultimate Cloning",
+    quote: "很多时候，我们以为自己在做理性选择，其实早就在情绪落下的那一秒做出了决定。后来所有的分析和理由，不过是在帮那个瞬间找一个体面的解释。",
+    review: "听一下连续 19 秒讲书段落是不是依然耐听不累。"
   },
   {
-    id: "#08",
-    track: "model",
-    trackLabel: "开源模型",
-    tags: ["fragile", "whisper", "long"],
-    archetype: "LongCat 实测输出 · 温柔贴耳伴读",
-    src: "clips/f08_longcat_gentle8_tts.wav",
-    source: "LongCat-AudioDiT (Gentle #9 输出)",
-    license: "MIT 权重",
-    licenseKind: "ok",
-    spec: "24kHz TTS 输出 · 16.3s",
-    review: "真正由开源 MIT 模型生成的 16 秒温柔长句：慢节奏、柔尾音、毫无金属电音感，轻柔贴耳。",
-    caveat: "对比 #06 原音高频稍微柔一点（24kHz 合成），但自然度已相当能打。"
+    id: "B4", group: "b", groupLabel: "B组 · #02实测",
+    archetype: "#02 中英混读（flow）",
+    src: "clips/b04_f005_zhen_neu.wav",
+    spec: "48kHz · VoxCPM2 Ultimate Cloning",
+    quote: "这一章里作者反复提到一个叫 flow 的状态，其实不是让你硬逼自己专注，而是当你刚好找到那个节奏的时候，时间自己就慢下来了。",
+    review: "英文词 flow 衔接非常自然，没有生硬卡顿。"
   },
   {
-    id: "#09",
-    track: "model",
-    trackLabel: "开源模型",
-    tags: ["clear", "long"],
-    archetype: "LongCat 实测输出 · 清爽温柔女声",
-    src: "clips/f09_longcat_gentle3_tts.wav",
-    source: "LongCat-AudioDiT (Gentle #7 输出)",
-    license: "MIT 权重",
-    licenseKind: "ok",
-    spec: "24kHz TTS 输出 · 8.7s",
-    review: "由 #07 参考音驱动的真实合成输出，清澈轻柔、温和自然，完全没有播音腔。",
-    caveat: "台词偏日常介绍（「社区服务中心」），重点听音色干净度和轻柔度。"
+    id: "C1", group: "c", groupLabel: "C组 · 湾湾小何风",
+    archetype: "原创台湾腔 · 软糯亲切伴读聊天",
+    src: "clips/c01_vd_tw_chat.wav",
+    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
+    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
+    review: "重点听这条！清甜软糯、自然台湾腔尾音、贴心好友感，零播音腔且完全原创可商用。"
   },
   {
-    id: "#10",
-    track: "model",
-    trackLabel: "开源模型",
-    tags: ["clear", "whisper"],
-    archetype: "清澈微撩 · 柔和陪伴感女声",
-    src: "clips/f10_voxcpm2_sc_prompt1.wav",
-    source: "VoxCPM2 (style_control prompt1)",
-    license: "Apache-2.0 权重（参考音需核权）",
-    licenseKind: "ok",
-    spec: "24kHz · 5.9s",
-    review: "「别心急，我们还有很多很多时间」——清晰柔软、有近场陪伴感，不喘不刺耳。",
-    caveat: "偏轻熟温柔/微带游戏角色感，青涩脆弱度不如 #01/#02/#06。"
+    id: "C2", group: "c", groupLabel: "C组 · 湾湾小何风",
+    archetype: "原创台湾腔 · 青涩轻柔保护欲版",
+    src: "clips/c02_vd_tw_delicate.wav",
+    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
+    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
+    review: "把 #02 的轻柔易碎感 + 台湾腔软糯尾音融在一起的一条，非常贴耳！"
   },
   {
-    id: "#11",
-    track: "model",
-    trackLabel: "开源模型",
-    tags: ["fragile", "clear"],
-    archetype: "CosyVoice3 实测输出 · 真诚脆弱英文",
-    src: "clips/f11_cosy3_sad_en.wav",
-    source: "Fun-CosyVoice3 (emotion sad EN)",
-    license: "Apache-2.0 权重",
-    licenseKind: "ok",
-    spec: "24kHz TTS 输出 · 8.1s · 英文",
-    review: "英文侧对照：非常真诚、安静、略带无助脆弱感的年轻女声，没有戏剧化哭腔，很戳保护欲。",
-    caveat: "纯英文样音，用来判断英文伴读/混读时你喜欢的柔弱度。"
+    id: "C3", group: "c", groupLabel: "C组 · 湾湾小何风",
+    archetype: "原创台湾腔 · 讲书讲述感",
+    src: "clips/c03_vd_tw_book.wav",
+    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
+    quote: "很多时候，我们以为自己在做理性选择，其实早就在情绪落下的那一秒做出了决定。后来所有的分析和理由，不过是在帮那个瞬间找一个体面的解释。",
+    review: "清澈平稳的轻台湾腔讲书，语调自然有起伏，听长段也不累。"
+  },
+  {
+    id: "C4", group: "c", groupLabel: "C组 · 湾湾小何风",
+    archetype: "原创台湾腔 · 中英混读（flow）",
+    src: "clips/c04_vd_tw_zhen.wav",
+    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
+    quote: "这一章里作者反复提到一个叫 flow 的状态，其实不是让你硬逼自己专注，而是当你刚好找到那个节奏的时候，时间自己就慢下来了。",
+    review: "英文提示词捏出的台湾腔女声，flow 读音自然、尾音温柔柔和。"
   }
 ];
 
 const BASELINES = [
-  {
-    id: "BASE-A",
-    archetype: "旧基线 · MOSS-TTS-Nano Lingyu（播音腔）",
-    src: "clips/base_moss_lingyu.wav",
-    source: "MOSS-TTS-Nano 内置 Lingyu",
-    spec: "48kHz · 27.3s · -18.0 LUFS",
-    review: "偏播音/朗读腔对照。"
-  },
-  {
-    id: "BASE-B",
-    archetype: "旧基线 · VoxCPM2 克隆 Serena（甜软气声）",
-    src: "clips/base_voxcpm2_serena.wav",
-    source: "VoxCPM2 + Serena ref",
-    spec: "48kHz · 9.4s · -18.0 LUFS",
-    review: "现行 76h 数据的甜软气声助手腔对照。"
-  }
+  { id: "BASE-A", archetype: "旧基线 · MOSS Lingyu（播音腔）", src: "clips/base_moss_lingyu.wav", spec: "48kHz · 27.3s · -18.0 LUFS", review: "早期偏播音/朗读腔对照。" },
+  { id: "BASE-B", archetype: "旧基线 · VoxCPM2 克隆 Serena（气声助手）", src: "clips/base_voxcpm2_serena.wav", spec: "48kHz · 9.4s · -18.0 LUFS", review: "停在 76h 那批数据的现行音色对照。" }
 ];
 
-const STORE_KEY = "rp_voice_hunt_r2_v1";
-let state = { ratings: {}, notes: {}, filterTrack: "all", filterTag: "all" };
+const STORE_KEY = "rp_voice_hunt_r3_v1";
+let state = { ratings: {}, notes: {}, filter: "all" };
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-  if (saved && typeof saved === "object") {
-    state.ratings = saved.ratings || {};
-    state.notes = saved.notes || {};
-  }
+  if (saved && typeof saved === "object") { state.ratings = saved.ratings || {}; state.notes = saved.notes || {}; }
 } catch {}
 
 function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify({ ratings: state.ratings, notes: state.notes })); } catch {}
   updateSummary();
 }
-
 function updateSummary() {
   const love = [], maybe = [], drop = [];
   for (const c of CANDIDATES) {
@@ -495,55 +339,37 @@ function updateSummary() {
     else if (r === "maybe") maybe.push(c.id);
     else if (r === "drop") drop.push(c.id);
   }
-  const total = love.length + maybe.length + drop.length;
-  document.getElementById("summaryStat").textContent = `已标记: ${total}/11（喜欢 ${love.length} · 备选 ${maybe.length} · 排除 ${drop.length}）`;
+  document.getElementById("summaryStat").textContent = `已标记: ${love.length+maybe.length+drop.length}/12（喜欢 ${love.length} · 备选 ${maybe.length} · 排除 ${drop.length}）`;
 }
-
 function bindAutoPause() {
   document.querySelectorAll("audio").forEach((aud) => {
     aud.addEventListener("play", () => {
-      document.querySelectorAll("audio").forEach((other) => { if (other !== aud && !other.paused) other.pause(); });
+      document.querySelectorAll("audio").forEach((o) => { if (o !== aud && !o.paused) o.pause(); });
       document.querySelectorAll(".card").forEach((cd) => cd.classList.remove("playing"));
-      const card = aud.closest(".card");
-      if (card) card.classList.add("playing");
+      aud.closest(".card")?.classList.add("playing");
     });
     aud.addEventListener("pause", () => aud.closest(".card")?.classList.remove("playing"));
     aud.addEventListener("ended", () => aud.closest(".card")?.classList.remove("playing"));
   });
 }
-
 function renderCandidates() {
   const grid = document.getElementById("candidatesGrid");
-  const list = CANDIDATES.filter((c) => {
-    if (state.filterTrack !== "all" && c.track !== state.filterTrack) return false;
-    if (state.filterTag !== "all" && !c.tags.includes(state.filterTag)) return false;
-    return true;
-  });
-  if (!list.length) {
-    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">当前筛选下没有匹配项，点「全部女声」查看。</div>`;
-    return;
-  }
+  const list = CANDIDATES.filter((c) => state.filter === "all" || c.group === state.filter);
   grid.innerHTML = list.map((c) => {
     const r = state.ratings[c.id] || "";
     const note = (state.notes[c.id] || "").replace(/"/g, "&quot;");
     return `
       <div class="card ${r ? `rated-${r}` : ""}" data-id="${c.id}">
         <div class="card-head">
-          <div class="title-row">
-            <span class="cid">${c.id}</span>
-            <span class="archetype">${c.archetype}</span>
-          </div>
+          <div class="title-row"><span class="cid">${c.id}</span><span class="archetype">${c.archetype}</span></div>
           <div class="badges">
-            <span class="badge ${c.track === "human" ? "b-human" : "b-model"}">${c.trackLabel}</span>
-            <span class="badge ${c.licenseKind === "ok" ? "b-ok" : "b-warn"}">${c.license}</span>
+            <span class="badge b-${c.group}">${c.groupLabel}</span>
+            <span class="badge b-ok">Apache-2.0</span>
           </div>
         </div>
-        <div class="meta">
-          <span><strong>来源:</strong> ${c.source}</span>
-          <span><strong>规格:</strong> ${c.spec}</span>
-        </div>
+        <div class="meta"><span><strong>规格:</strong> ${c.spec}</span></div>
+        <p class="quote">${c.quote}</p>
         <p class="review">${c.review}</p>
-        <p class="caveat">备注：${c.caveat}</p>
         <audio controls preload="none" src="${c.src}"></audio>
         <div class="controls-row">
           <div class="rate-group">
@@ -555,21 +381,16 @@ function renderCandidates() {
         </div>
       </div>`;
   }).join("");
-
-  grid.querySelectorAll("button.rate").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const { id, rate } = btn.dataset;
-      if (state.ratings[id] === rate) delete state.ratings[id];
-      else state.ratings[id] = rate;
-      saveState(); renderCandidates();
-    });
-  });
-  grid.querySelectorAll("input.note").forEach((inp) => {
-    inp.addEventListener("input", () => { state.notes[inp.dataset.noteId] = inp.value; saveState(); });
-  });
+  grid.querySelectorAll("button.rate").forEach((btn) => btn.addEventListener("click", () => {
+    const { id, rate } = btn.dataset;
+    if (state.ratings[id] === rate) delete state.ratings[id]; else state.ratings[id] = rate;
+    saveState(); renderCandidates();
+  }));
+  grid.querySelectorAll("input.note").forEach((inp) => inp.addEventListener("input", () => {
+    state.notes[inp.dataset.noteId] = inp.value; saveState();
+  }));
   bindAutoPause();
 }
-
 function renderBaselines() {
   document.getElementById("baselineGrid").innerHTML = BASELINES.map((b) => `
     <div class="card">
@@ -577,47 +398,36 @@ function renderBaselines() {
         <div class="title-row"><span class="cid">${b.id}</span><span class="archetype">${b.archetype}</span></div>
         <span class="badge b-base">旧基线</span>
       </div>
-      <div class="meta"><span><strong>来源:</strong> ${b.source}</span><span><strong>规格:</strong> ${b.spec}</span></div>
+      <div class="meta"><span><strong>规格:</strong> ${b.spec}</span></div>
       <p class="review" style="color:var(--muted);">${b.review}</p>
       <audio controls preload="none" src="${b.src}"></audio>
     </div>`).join("");
 }
-
 function buildSummaryText() {
   const fmt = (c) => {
     const n = (state.notes[c.id] || "").trim();
-    return `- ${c.id} ${c.archetype} (${c.source})${n ? ` — 笔记: ${n}` : ""}`;
+    return `- ${c.id} ${c.archetype}${n ? ` — 笔记: ${n}` : ""}`;
   };
   const loves = CANDIDATES.filter((c) => state.ratings[c.id] === "love");
   const maybes = CANDIDATES.filter((c) => state.ratings[c.id] === "maybe");
   const drops = CANDIDATES.filter((c) => state.ratings[c.id] === "drop");
-  const notedOnly = CANDIDATES.filter((c) => !state.ratings[c.id] && (state.notes[c.id] || "").trim());
-  const lines = ["第二轮纯女声筛选结果："];
+  const noted = CANDIDATES.filter((c) => !state.ratings[c.id] && (state.notes[c.id] || "").trim());
+  const lines = ["第三轮定标筛选结果："];
   if (loves.length) lines.push("\n[喜欢]\n" + loves.map(fmt).join("\n"));
   if (maybes.length) lines.push("\n[备选]\n" + maybes.map(fmt).join("\n"));
   if (drops.length) lines.push("\n[排除]\n" + drops.map((c) => c.id).join(", "));
-  if (notedOnly.length) lines.push("\n[其他笔记]\n" + notedOnly.map(fmt).join("\n"));
+  if (noted.length) lines.push("\n[其他笔记]\n" + noted.map(fmt).join("\n"));
   if (lines.length === 1) lines.push("（还没标记任何候选）");
   return lines.join("\n");
 }
-
 function showToast(msg) {
   const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 1800);
 }
-
-document.querySelectorAll("[data-filter-track]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-filter-track]").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active"); state.filterTrack = btn.dataset.filterTrack; renderCandidates();
-  });
-});
-document.querySelectorAll("[data-filter-tag]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-filter-tag]").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active"); state.filterTag = btn.dataset.filterTag; renderCandidates();
-  });
-});
+document.querySelectorAll("[data-filter]").forEach((btn) => btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active"); state.filter = btn.dataset.filter; renderCandidates();
+}));
 document.getElementById("copyBtn").addEventListener("click", async () => {
   const text = buildSummaryText();
   try { await navigator.clipboard.writeText(text); showToast("筛选结果已复制到剪贴板"); }
@@ -628,10 +438,9 @@ document.getElementById("modalSelectBtn").addEventListener("click", () => {
 });
 document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("确定清空第二轮所有标记和笔记吗？")) return;
+  if (!confirm("确定清空第三轮所有标记和笔记吗？")) return;
   state.ratings = {}; state.notes = {}; saveState(); renderCandidates();
 });
-
 renderCandidates(); renderBaselines(); bindAutoPause(); updateSummary();
 </script>
 </body>
