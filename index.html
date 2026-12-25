@@ -3,48 +3,52 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Reading-Partner 定标试听包 · 第三轮（#02 深度验收 + 湾湾小何风格原创）</title>
+<title>Reading-Partner 第五轮 · IndexTTS-2.5 vs Fish Audio Drama 3 天花板盲测（桌面耳机版）</title>
 <style>
   :root {
-    --bg: #0f1115;
-    --surface: #171a21;
-    --surface-2: #1f2430;
-    --border: #2a3140;
+    --bg: #0e1015;
+    --surface: #161922;
+    --surface-2: #1f2431;
+    --border: #2c3344;
     --text: #eef1f6;
     --muted: #98a2b3;
-    --accent: #ec7ba7;
+    --accent: #e59b7c;
     --ok: #22c55e;
     --ok-bg: rgba(34, 197, 94, 0.14);
+    --pink: #fb7185;
+    --pink-bg: rgba(251, 113, 133, 0.16);
     --warn: #f59e0b;
     --warn-bg: rgba(245, 158, 11, 0.14);
     --bad: #ef4444;
     --bad-bg: rgba(239, 68, 68, 0.14);
-    --pink: #fb7185;
-    --pink-bg: rgba(251, 113, 133, 0.16);
-    --ga: #38bdf8;
-    --gb: #a78bfa;
-    --gc: #f472b6;
+    --idx: #38bdf8;
+    --idx-bg: rgba(56, 189, 248, 0.14);
+    --d3: #c084fc;
+    --d3-bg: rgba(192, 132, 252, 0.15);
+    --studio: #f59e0b;
   }
   @media (prefers-color-scheme: light) {
     :root {
-      --bg: #faf7f9;
+      --bg: #f8f5f2;
       --surface: #ffffff;
-      --surface-2: #f4eff3;
-      --border: #e5dce2;
-      --text: #1c1620;
-      --muted: #665b68;
-      --accent: #c23c77;
+      --surface-2: #f3eee9;
+      --border: #e1d8cf;
+      --text: #1f1a17;
+      --muted: #6c6159;
+      --accent: #b85c38;
       --ok: #15803d;
       --ok-bg: rgba(22, 163, 74, 0.10);
+      --pink: #be123c;
+      --pink-bg: rgba(244, 63, 94, 0.12);
       --warn: #b45309;
       --warn-bg: rgba(245, 158, 11, 0.12);
       --bad: #b91c1c;
       --bad-bg: rgba(239, 68, 68, 0.10);
-      --pink: #be123c;
-      --pink-bg: rgba(244, 63, 94, 0.12);
-      --ga: #0369a1;
-      --gb: #6d28d9;
-      --gc: #be185d;
+      --idx: #0369a1;
+      --idx-bg: rgba(3, 105, 161, 0.10);
+      --d3: #7e22ce;
+      --d3-bg: rgba(126, 34, 206, 0.10);
+      --studio: #b45309;
     }
   }
   * { box-sizing: border-box; }
@@ -55,31 +59,34 @@
     color: var(--text);
     line-height: 1.5;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 64px; }
   header {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 22px; margin-bottom: 16px;
   }
-  h1 { margin: 0 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
   .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
   .sub strong { color: var(--text); }
+  .callout {
+    margin-top: 12px; padding: 10px 13px; border-radius: 10px;
+    background: var(--surface-2); border-left: 3px solid var(--accent);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
   .toolbar {
     position: sticky; top: 10px; z-index: 20;
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     padding: 12px 14px; margin-bottom: 18px;
     display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   }
-  .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
   button.chip {
     border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
-    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
   }
   button.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .stat { font-size: 12.5px; color: var(--muted); }
   button.copy-btn {
     border: 1px solid var(--accent); background: var(--accent); color: #fff;
@@ -89,44 +96,49 @@
     border: 1px solid var(--border); background: transparent; color: var(--muted);
     padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
   }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 14px; }
-  @media (max-width: 720px) {
-    .wrap { padding: 14px 12px 48px; }
-    .toolbar { position: static; box-shadow: none; padding: 10px 12px; }
-    button.chip, button.rate { min-height: 36px; }
-    audio { min-height: 44px; }
-  }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .section-title { margin: 28px 0 8px; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .section-desc { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(510px, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
     padding: 15px 16px; display: flex; flex-direction: column; gap: 8px;
   }
-  .card.rated-love { border-color: var(--pink); }
+  .card.winner { border-color: rgba(192, 132, 252, 0.6); }
+  .card.defect { border-color: rgba(239, 68, 68, 0.55); }
+  .card.rated-love { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink) inset; }
   .card.rated-maybe { border-color: var(--warn); }
   .card.rated-drop { opacity: 0.52; }
   .card.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
   .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .cid {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 13px;
-    padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12.5px;
+    padding: 2px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
   }
-  .archetype { font-weight: 700; font-size: 15px; }
+  .archetype { font-weight: 700; font-size: 14.5px; }
   .badges { display: flex; flex-wrap: wrap; gap: 5px; }
   .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
-  .b-a { background: rgba(56, 189, 248, 0.15); color: var(--ga); }
-  .b-b { background: rgba(167, 139, 250, 0.16); color: var(--gb); }
-  .b-c { background: rgba(244, 114, 182, 0.16); color: var(--gc); }
+  .b-idx { background: var(--idx-bg); color: var(--idx); }
+  .b-d3 { background: var(--d3-bg); color: var(--d3); }
   .b-ok { background: var(--ok-bg); color: var(--ok); }
-  .b-base { background: var(--surface-2); color: var(--muted); }
+  .b-warn { background: var(--warn-bg); color: var(--warn); }
+  .b-bad { background: var(--bad-bg); color: var(--bad); }
+  .b-ref { background: var(--surface-2); color: var(--muted); }
   .meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
-  .meta strong { color: var(--text); }
   .quote {
-    margin: 0; font-size: 12.5px; color: var(--muted);
+    margin: 0; font-size: 12.2px; color: var(--muted);
     background: var(--surface-2); border-radius: 8px; padding: 7px 10px;
   }
-  .review { font-size: 13px; color: var(--text); margin: 0; }
+  .review { font-size: 12.8px; color: var(--text); margin: 0; }
   audio { width: 100%; height: 38px; border-radius: 8px; }
+  .ab-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 640px) { .ab-pair { grid-template-columns: 1fr; } }
+  .ab-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .ab-label { font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
   .controls-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
   .rate-group { display: flex; gap: 5px; }
   button.rate {
@@ -137,16 +149,13 @@
   button.rate.active-maybe { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); font-weight: 600; }
   button.rate.active-drop { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); font-weight: 600; }
   input.note {
-    flex: 1; min-width: 140px; background: var(--surface-2); border: 1px solid var(--border);
-    color: var(--text); border-radius: 7px; padding: 6px 9px; font-size: 12px;
+    flex: 1; min-width: 150px; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 7px; padding: 5px 9px; font-size: 12px;
   }
-  .section-title { margin: 28px 0 10px; font-size: 16px; font-weight: 700; }
-  .section-desc { margin: -4px 0 12px; font-size: 12.5px; color: var(--muted); }
   footer {
     margin-top: 28px; background: var(--surface); border: 1px solid var(--border);
     border-radius: 12px; padding: 14px 16px; font-size: 12.5px; color: var(--muted);
   }
-  footer strong { color: var(--text); }
   .toast {
     position: fixed; bottom: 20px; right: 20px; background: var(--text); color: var(--bg);
     padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
@@ -169,37 +178,52 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Reading-Partner 定标试听包 · 第三轮（#02 深度验收 + 湾湾小何风格原创）</h1>
+    <h1>第五轮 · IndexTTS-2.5 vs Fish Audio Drama 3 天花板盲测（桌面耳机版）</h1>
     <p class="sub">
-      <strong>全部 12 段均为 48kHz、Apache-2.0 可商用、100% 纯女声</strong>，已拉齐至 <strong>-18.0 LUFS</strong> 等响度。
-      直接对比：<strong>A 组</strong>看 <code>#02</code> 本人多情绪原声，<strong>B 组</strong>听 <code>#02</code> 进 App 念真实台词，<strong>C 组</strong>听原创可商用「湾湾小何」风格台湾腔女声（零版权风险）。
+      全部音频（除 16kHz MP3 官方英文预览外）已用 <strong>ffmpeg 两遍 loudnorm 统一拉齐至 -18.0 LUFS / -1.5 dBFS（44.1kHz PCM WAV）</strong>。
+      所有 <code>IndexTTS-2.5</code> 与 <code>Drama 3</code> 候选均为<strong>零 BGM 纯干声</strong>，参考音色全部来自第 4 轮原创 <code>VoxCPM2</code>（Apache-2.0）。
     </p>
+    <div class="callout">
+      <strong>实耳盲听总评：</strong>
+      ① <strong>B 站原片响度真相</strong>：实测原始响度高达 <code>-9.76 LUFS / +0.89 dBTP</code>（比正常人声响 +8.2 dB 且叠满弦乐/萨克斯 BGM），拉齐音量后差距骤降。<br/>
+      ② <strong><code>Drama 3</code> 35B MoE FP8 全面胜出</strong>：8/8 条零错词、零卡顿、44.1kHz 极净棚录底噪，且<strong>100% 演活所有英文与中文导演标签</strong>（<code>[sighs]</code> / <code>[choking up softly]</code> / <code>[soft chuckle]</code> / <code>[强忍哽咽]</code> 无一条念出标签字面！）。首选 <strong><code>d3_03</code>（V04 午夜丝绒 + 英文标签）</strong>与 <strong><code>d3_01</code>（V02 易碎微沙 + 英文标签）</strong>。<br/>
+      ③ <strong><code>IndexTTS-2.5</code></strong>：体积小、速度快（单条 20-30s），最佳 <strong><code>idx_03</code></strong> 哽咽呼吸感非常真诚，但受限于 22.05kHz 轻微发雾，且 <code>idx_04</code> 出现 5 秒空白+漏句+结巴（已红框标记）。
+    </div>
   </header>
 
   <div class="toolbar">
     <div class="filters">
-      <button class="chip active" data-filter="all">全部 (12)</button>
-      <button class="chip" data-filter="a">A组 · #02 原声多情绪 (4)</button>
-      <button class="chip" data-filter="b">B组 · #02 实测念App台词 (4)</button>
-      <button class="chip" data-filter="c">C组 · 湾湾小何风格原创 (4)</button>
+      <button class="chip active" data-filter="all">全部候选 (17)</button>
+      <button class="chip" data-filter="drama3">Drama 3 (8)</button>
+      <button class="chip" data-filter="indextts">IndexTTS-2.5 (9)</button>
+      <button class="chip" data-filter="winner">实耳推荐 (5)</button>
     </div>
     <div class="actions">
-      <span class="stat" id="summaryStat">已标记: 0/12</span>
+      <span class="stat" id="summaryStat">已标记: 0/17</span>
       <button class="copy-btn" id="copyBtn">复制筛选结果</button>
       <button class="reset-btn" id="resetBtn">清空标记</button>
     </div>
   </div>
 
-  <div class="grid" id="candidatesGrid"></div>
+  <div class="section-title">1. [A/B 参照基线] 原片与第 4 轮参考声线</div>
+  <p class="section-desc">前两段严格标明 <strong>研究对照 · 非商用</strong>（仅耳机耳感参照，绝不用于训练或克隆）；后三段为第 4 轮原创 <code>VoxCPM2</code> 参考音色母带。</p>
+  <div class="grid" id="refGrid"></div>
 
-  <div class="section-title">[旧基线对照] 等响度 A/B 参考</div>
-  <p class="section-desc">同样 -18.0 LUFS，方便直接感受和过去方案的差距。</p>
-  <div class="grid" id="baselineGrid"></div>
+  <div class="section-title">2. [暖棚后期 A/B] 零 BGM「Warm Studio Chain」干湿直切</div>
+  <p class="section-desc">滤镜链：<code>highpass 65Hz → 180Hz +2dB 暖厚 → 3.2kHz -1.2dB 去鼻刺 → 6.8kHz -1.5dB 柔齿音 → 2:1 轻压 → 18ms/0.06 微空间 → loudnorm -18 LUFS</code>。实耳复核零金属梳状回声。</p>
+  <div class="grid" id="studioGrid"></div>
+
+  <div class="section-title">3. [核心天花板对决] 同文案 <code>TEXT_BILI</code> 逐字对比</div>
+  <p class="section-desc">与 B 站 <code>BV1RAUSzPEwX</code> 逐字一致的告别独白，对比 <code>Fish Audio Drama 3</code>（MIT）与 <code>IndexTTS-2.5</code>（Apache-2.0）。</p>
+  <div class="grid" id="biliGrid"></div>
+
+  <div class="section-title">4. [文学段 &amp; 日常伴读段] 跨场景表现</div>
+  <p class="section-desc">验证 <code>TEXT_LIT</code> 与 <code>TEXT_CHAT</code> 在两个新引擎上的表现，重点听 <code>d3_07</code> 在 0:04 的 <code>[soft chuckle]</code> 轻笑呼吸感。</p>
+  <div class="grid" id="sceneGrid"></div>
 
   <footer>
-    <strong>这一轮意味着什么：</strong>
-    <code>#02 (CSEMOTIONS female005)</code> 一人就拥有 <strong>409 句 48kHz Apache-2.0 棚录多情绪干声</strong>（约 75 分钟），可直接作为单人微调教师与 Decoder 微调母带；
-    而 <strong>C 组 4 条</strong>是 <code>VoxCPM2</code>（Apache-2.0）纯靠自然语言提示词设计的<strong>原创声音</strong>，不涉及豆包「湾湾小何」的任何版权风险。你拍板最喜欢的 1～2 条，我们就锁定唯一王牌音色！
+    <strong>说明：</strong>本页仅保存在本地供桌面耳机直听，未推送到 GitHub Pages。
+    版权分层：<code>IndexTTS-2.5</code>（Apache-2.0）/ <code>Fish Audio Drama 3</code>（参考第 4 轮原创 <code>VoxCPM2</code> 母带）/ <code>VoxCPM2</code>（Apache-2.0）；B 站 <code>BV1RAUSzPEwX</code> 与 Muse <code>Saxophone</code> 仅作研究耳感参照，禁止入库或商用。
   </footer>
 </div>
 
@@ -216,115 +240,212 @@
 </div>
 
 <script>
-const CANDIDATES = [
+const TEXT_BILI = "达先生，我知天高任鸟飞，也知话说三遍淡如水，所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。";
+const TEXT_LIT = "其实有些告别从来不需要大声说出来。走到路口的时候，风轻轻吹过，我忽然明白，往后山高路远，我们大概不会再遇见了……但还是希望你，以后都能过得好一点。";
+const TEXT_CHAT = "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。";
+
+const REFS = [
   {
-    id: "A1", group: "a", groupLabel: "A组 · #02原声",
-    archetype: "#02 常态 Neutral（48kHz 棚录原声）",
-    src: "clips/a01_f005_neutral.wav",
-    spec: "48kHz · 真人原声 · 11.4s",
-    quote: "山间的小路蜿蜒曲折，两旁是茂密的竹林，风吹过时发出沙沙的声音。",
-    review: "非常清澈、干净、温柔、零播音腔，用来做 B 组的参考母带效果极稳。"
+    id: "REF-BILI", badge: "研究对照 · 非商用", badgeCls: "b-warn",
+    archetype: "B 站 BV1RAUSzPEwX 原片（Mellow Saxophone）",
+    src: "clips/ref_bili_mellow_saxophone.wav",
+    spec: "27.6s · 已拉齐 -18.0 LUFS（原始 -9.76 LUFS / +0.89 dBTP）",
+    review: "拉齐音量后听感骤变：原片自带明显混响 + 满铺萨克斯/弦乐 BGM；其核心魅力在于克制慢速与微沙易碎感。"
   },
   {
-    id: "A2", group: "a", groupLabel: "A组 · #02原声",
-    archetype: "#02 俏皮 Playfulness（48kHz 棚录原声）",
-    src: "clips/a02_f005_playful.wav",
-    spec: "48kHz · 真人原声 · 13.0s",
-    quote: "闺蜜劝我“智者不入爱河”，结果自己半夜为爱写小作文——河没入，倒是眼泪流成护城河了！",
-    review: "离开悲伤独白后依然灵动自然，像熟人吐槽聊天，完全不端着。"
+    id: "REF-MUSE", badge: "研究对照 · 非商用", badgeCls: "b-warn",
+    archetype: "Muse 官方 Saxophone 英文干声预览",
+    src: "clips/ref_muse_saxophone_en.mp3",
+    spec: "16kHz MP3 · 官方无 BGM 干声",
+    review: "剥掉 B 站催泪 BGM 滤镜后的真实底子音色对照。"
   },
   {
-    id: "A3", group: "a", groupLabel: "A组 · #02原声",
-    archetype: "#02 温和开心 Happy（48kHz 棚录原声）",
-    src: "clips/a03_f005_happy.wav",
-    spec: "48kHz · 真人原声 · 10.6s",
-    quote: "在公园的长椅上，静静地享受一杯咖啡，观察周围的人们，心中充满了宁静与快乐的感受！",
-    review: "暖暖的微笑感，没有亢奋短视频腔。"
+    id: "REF-V02", badge: "R4 原创 · Apache-2.0", badgeCls: "b-ok",
+    archetype: "第 4 轮 V02（克制易碎微沙 · 母带）",
+    src: "clips/ref_r4_v02.wav",
+    spec: "48kHz WAV · -18.0 LUFS · TEXT_LIT",
+    review: "本轮 V02 组（idx_01~04/09, d3_01/02/08）的参考声纹母带。"
   },
   {
-    id: "A4", group: "a", groupLabel: "A组 · #02原声",
-    archetype: "#02 悲伤轻柔 Sad（上轮你喜欢的 #02）",
-    src: "clips/a04_f005_sad.wav",
-    spec: "48kHz · 真人原声 · 22.1s",
-    quote: "我的心，像一座废弃的旧城，曾经繁华，如今荒芜……",
-    review: "保留原片方便跟上面 3 种常态情绪直听对比。"
+    id: "REF-V04", badge: "R4 原创 · Apache-2.0", badgeCls: "b-ok",
+    archetype: "第 4 轮 V04（午夜萨克斯低中音 · 母带）",
+    src: "clips/ref_r4_v04.wav",
+    spec: "48kHz WAV · -18.0 LUFS · TEXT_LIT",
+    review: "本轮 V04 组（idx_05/06, d3_03/04/06）的参考声纹母带。"
   },
   {
-    id: "B1", group: "b", groupLabel: "B组 · #02实测",
-    archetype: "#02 伴读聊天（Neutral 母带直克）",
-    src: "clips/b01_f005_chat_neu.wav",
-    spec: "48kHz · VoxCPM2 Ultimate Cloning",
-    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
-    review: "高度还原 #02 的清透与细腻，进 App 陪读聊天的真实感很强。"
-  },
-  {
-    id: "B2", group: "b", groupLabel: "B组 · #02实测",
-    archetype: "#02 柔声伴读聊天（Sad 底色 + 温柔聊天控制）",
-    src: "clips/b02_f005_chat_soft.wav",
-    spec: "48kHz · VoxCPM2 Controllable Cloning",
-    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
-    review: "重点听这条！既有 #02 那份轻柔保护欲，又完全不悲伤，松弛贴耳、几乎零气虚。"
-  },
-  {
-    id: "B3", group: "b", groupLabel: "B组 · #02实测",
-    archetype: "#02 沉浸讲书（Neutral 母带直克）",
-    src: "clips/b03_f005_book_neu.wav",
-    spec: "48kHz · VoxCPM2 Ultimate Cloning",
-    quote: "很多时候，我们以为自己在做理性选择，其实早就在情绪落下的那一秒做出了决定。后来所有的分析和理由，不过是在帮那个瞬间找一个体面的解释。",
-    review: "听一下连续 19 秒讲书段落是不是依然耐听不累。"
-  },
-  {
-    id: "B4", group: "b", groupLabel: "B组 · #02实测",
-    archetype: "#02 中英混读（flow）",
-    src: "clips/b04_f005_zhen_neu.wav",
-    spec: "48kHz · VoxCPM2 Ultimate Cloning",
-    quote: "这一章里作者反复提到一个叫 flow 的状态，其实不是让你硬逼自己专注，而是当你刚好找到那个节奏的时候，时间自己就慢下来了。",
-    review: "英文词 flow 衔接非常自然，没有生硬卡顿。"
-  },
-  {
-    id: "C1", group: "c", groupLabel: "C组 · 湾湾小何风",
-    archetype: "原创台湾腔 · 软糯亲切伴读聊天",
-    src: "clips/c01_vd_tw_chat.wav",
-    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
-    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
-    review: "重点听这条！清甜软糯、自然台湾腔尾音、贴心好友感，零播音腔且完全原创可商用。"
-  },
-  {
-    id: "C2", group: "c", groupLabel: "C组 · 湾湾小何风",
-    archetype: "原创台湾腔 · 青涩轻柔保护欲版",
-    src: "clips/c02_vd_tw_delicate.wav",
-    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
-    quote: "嗯，你刚才停在那一页的时候我也在想这件事……其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。",
-    review: "把 #02 的轻柔易碎感 + 台湾腔软糯尾音融在一起的一条，非常贴耳！"
-  },
-  {
-    id: "C3", group: "c", groupLabel: "C组 · 湾湾小何风",
-    archetype: "原创台湾腔 · 讲书讲述感",
-    src: "clips/c03_vd_tw_book.wav",
-    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
-    quote: "很多时候，我们以为自己在做理性选择，其实早就在情绪落下的那一秒做出了决定。后来所有的分析和理由，不过是在帮那个瞬间找一个体面的解释。",
-    review: "清澈平稳的轻台湾腔讲书，语调自然有起伏，听长段也不累。"
-  },
-  {
-    id: "C4", group: "c", groupLabel: "C组 · 湾湾小何风",
-    archetype: "原创台湾腔 · 中英混读（flow）",
-    src: "clips/c04_vd_tw_zhen.wav",
-    spec: "48kHz · 原创 Voice Design (Apache-2.0)",
-    quote: "这一章里作者反复提到一个叫 flow 的状态，其实不是让你硬逼自己专注，而是当你刚好找到那个节奏的时候，时间自己就慢下来了。",
-    review: "英文提示词捏出的台湾腔女声，flow 读音自然、尾音温柔柔和。"
+    id: "REF-V06", badge: "R4 原创 · Apache-2.0", badgeCls: "b-ok",
+    archetype: "第 4 轮 V06（日常伴读 · 0:11 轻笑母带）",
+    src: "clips/ref_r4_v06.wav",
+    spec: "48kHz WAV · -18.0 LUFS · TEXT_CHAT",
+    review: "本轮 V06 伴读组（idx_08, d3_07）的参考声纹母带。"
   }
 ];
 
-const BASELINES = [
-  { id: "BASE-A", archetype: "旧基线 · MOSS Lingyu（播音腔）", src: "clips/base_moss_lingyu.wav", spec: "48kHz · 27.3s · -18.0 LUFS", review: "早期偏播音/朗读腔对照。" },
-  { id: "BASE-B", archetype: "旧基线 · VoxCPM2 克隆 Serena（气声助手）", src: "clips/base_voxcpm2_serena.wav", spec: "48kHz · 9.4s · -18.0 LUFS", review: "停在 76h 那批数据的现行音色对照。" }
+const STUDIO_PAIRS = [
+  {
+    title: "★ Drama 3 冠军：d3_03（V04 + 英文导演标签）",
+    badge: "零 BGM · 零金属回声", badgeCls: "b-ok",
+    drySrc: "clips/d3_03_bili_v04_directed.wav",
+    wetSrc: "clips/polished_d3_03_bili_v04_directed.wav",
+    note: "暖棚版 180Hz 丝绒厚润感明显上升、高频齿音更柔和，0:06 与 0:21 的轻叹极贴耳，无任何 BGM 或金属梳状伪影。"
+  },
+  {
+    title: "★ IndexTTS-2.5 冠军：idx_03（V02 + 情绪文本）",
+    badge: "零 BGM · 零金属回声", badgeCls: "b-ok",
+    drySrc: "clips/idx_03_bili_v02_emotext.wav",
+    wetSrc: "clips/polished_idx_03_bili_v02_emotext.wav",
+    note: "暖棚版有效收柔了 22.05kHz 的轻微发脆/齿音，保留“难免哽咽”处真诚的颤音与呼吸感。"
+  }
 ];
 
-const STORE_KEY = "rp_voice_hunt_r3_v1";
+const CANDIDATES = [
+  // --- TEXT_BILI: Drama 3 ---
+  {
+    id: "D3-03", section: "bili", engine: "drama3", winner: true,
+    archetype: "★ 本轮总冠军 · V04 午夜丝绒 + 英文导演标签",
+    src: "clips/d3_03_bili_v04_directed.wav",
+    spec: "30.7s · 44.1kHz · temp=1.0 top_p=0.9 · RTF 3.26x",
+    tagInfo: "EN tags: [sighs] [pause] [choking up softly] [sighs softly] [warmly]",
+    review: "深醇午夜 V04 音色叠加 0:06 / 0:21 两声极具电影感的轻叹，停顿如真人广播剧演员；零错词、零卡顿、标签 100% 演绎未念字面。"
+  },
+  {
+    id: "D3-04", section: "bili", engine: "drama3", winner: true,
+    archetype: "★ V04 午夜丝绒 + 中文导演标签",
+    src: "clips/d3_04_bili_v04_zh_directed.wav",
+    spec: "30.7s · 44.1kHz · temp=1.0 top_p=0.9",
+    tagInfo: "ZH tags: [轻叹一口气] [短暂停顿] [强忍哽咽] [轻轻叹气] [克制温柔]",
+    review: "证实中文导演标签同样 100% 生效且不念字面！比 D3-03 略轻柔克制一点点，情绪非常细腻贴耳。"
+  },
+  {
+    id: "D3-01", section: "bili", engine: "drama3", winner: true,
+    archetype: "★ V02 易碎微沙 + 英文导演标签",
+    src: "clips/d3_01_bili_v02_directed.wav",
+    spec: "29.6s · 44.1kHz · temp=1.0 top_p=0.9 · RTF 5.76x(首条含编译)",
+    tagInfo: "EN tags: [sighs] [pause] [choking up softly] [sighs softly] [warmly]",
+    review: "脆弱微沙感最贴近原片精神！0:06 轻叹、“难免哽咽”处克制颤音、收尾“我都祝福你”温厚安稳，零瑕疵。"
+  },
+  {
+    id: "D3-08", section: "bili", engine: "drama3", winner: false,
+    archetype: "V02 易碎微沙 + 英文标签（稳态 temp=0.85）",
+    src: "clips/d3_08_bili_v02_directed_t085.wav",
+    spec: "30.5s · 44.1kHz · temp=0.85 top_p=0.88 · RTF 3.04x",
+    tagInfo: "EN tags · 低温采样对照",
+    review: "比 D3-01 更稳更平滑、失控风险更低，但微弱的颤动感略收敛；适合长篇稳定性参考。"
+  },
+  {
+    id: "D3-02", section: "bili", engine: "drama3", winner: false,
+    archetype: "V02 易碎微沙 · 无导演标签（对照组）",
+    src: "clips/d3_02_bili_v02_plain.wav",
+    spec: "25.6s · 44.1kHz · temp=1.0 · 纯文本无标签",
+    tagInfo: "无标签对照",
+    review: "干净平稳的文学朗读，但明显比 D3-01/03 少了呼吸叹息和哽咽张力——直接证明导演标签带来的情绪飞跃。"
+  },
+  {
+    id: "D3-05", section: "bili", engine: "drama3", winner: false,
+    archetype: "无参考音色（默认女声）+ 英文标签",
+    src: "clips/d3_05_bili_noref_directed.wav",
+    spec: "28.5s · 44.1kHz · noref · EN tags",
+    tagInfo: "零参考对照",
+    review: "偏年轻清亮、略带播音腔，说明 V02/V04 母带确实给音色注入了“萨克斯微沙低中音”的灵魂；叹气演绎依然自然。"
+  },
+  // --- TEXT_BILI: IndexTTS-2.5 ---
+  {
+    id: "IDX-03", section: "bili", engine: "indextts", winner: true,
+    archetype: "★ IndexTTS-2.5 最佳 · V02 + 情绪文本驱动",
+    src: "clips/idx_03_bili_v02_emotext.wav",
+    spec: "25.0s · 22.05kHz 升采样 44.1kHz · emotext",
+    tagInfo: "原始 -18.25 LUFS / -0.73 dBTP",
+    review: "“难免哽咽”前后有非常真实的颤音与克制呼吸，零漏词零结巴；唯一短板是 22.05kHz 带宽带来轻微气雾柔软感。"
+  },
+  {
+    id: "IDX-05", section: "bili", engine: "indextts", winner: false,
+    archetype: "V04 午夜丝绒 + 情绪向量",
+    src: "clips/idx_05_bili_v04_emovec.wav",
+    spec: "22.6s · 22.05kHz 升采样 44.1kHz · emovec",
+    tagInfo: "IndexTTS-2.5 第 2 名",
+    review: "深醇 V04 底色叠加明显悲伤颤音节拍，感染力很强，但整体语速比 Drama 3 快不少。"
+  },
+  {
+    id: "IDX-06", section: "bili", engine: "indextts", winner: false,
+    archetype: "V04 午夜丝绒 + 双音频情绪解耦（f005 sad）",
+    src: "clips/idx_06_bili_v04_emoaudio_f005sad.wav",
+    spec: "22.8s · 22.05kHz 升采样 44.1kHz · emo_audio",
+    tagInfo: "干净无结巴",
+    review: "双音频解耦成功：零结巴，0:19 处有一声克制自然叹气，整体偏安静内敛。"
+  },
+  {
+    id: "IDX-09", section: "bili", engine: "indextts", winner: false,
+    archetype: "V02 + 慢速拉伸（duration_factor=1.18）",
+    src: "clips/idx_09_bili_v02_slow.wav",
+    spec: "24.1s · 22.05kHz 升采样 44.1kHz · slow 1.18x",
+    tagInfo: "语速对照",
+    review: "比 IDX-02 从容平稳，但情绪颤抖感不如 IDX-03 / IDX-05。"
+  },
+  {
+    id: "IDX-01", section: "bili", engine: "indextts", winner: false,
+    archetype: "V02 基准复刻（无额外情绪）",
+    src: "clips/idx_01_bili_v02_base.wav",
+    spec: "22.4s · 22.05kHz 升采样 44.1kHz · base",
+    tagInfo: "基准对照",
+    review: "干净标准的 V02 声纹复刻，情绪较克制平淡。"
+  },
+  {
+    id: "IDX-02", section: "bili", engine: "indextts", winner: false,
+    archetype: "V02 + 情绪向量",
+    src: "clips/idx_02_bili_v02_emovec.wav",
+    spec: "20.0s · 22.05kHz 升采样 44.1kHz · emovec",
+    tagInfo: "偏急偏闷",
+    review: "语速偏赶、声音偏闷，悲伤张力弱于 IDX-03 与 IDX-05。"
+  },
+  {
+    id: "IDX-04", section: "bili", engine: "indextts", winner: false, defect: true,
+    archetype: "⚠ 缺陷样本 · V02 + 双音频情绪解耦（f005 sad）",
+    src: "clips/idx_04_bili_v02_emoaudio_f005sad.wav",
+    spec: "29.2s · 缺陷保留供对比排查",
+    tagInfo: "缺陷: 0:11–0:16 空白 + 漏句 + 结巴",
+    review: "实耳检出严重缺陷：0:11–0:16 出现 5 秒空白，漏掉“只是这一生冗长”，句尾出现“我……不……都都都祝福你”结巴。"
+  },
+  // --- TEXT_LIT & TEXT_CHAT ---
+  {
+    id: "D3-06", section: "scene", engine: "drama3", winner: false,
+    archetype: "文学段 · V04 + 英文导演标签",
+    src: "clips/d3_06_lit_v04_directed.wav",
+    spec: "20.8s · 44.1kHz · TEXT_LIT · RTF 3.29x",
+    tagInfo: "对比 REF-V04（R4 原版）",
+    review: "0:08–0:09 的轻叹极其自然，音色比原版 R4 V04 更有戏剧层次与贴耳呼吸感。"
+  },
+  {
+    id: "IDX-07", section: "scene", engine: "indextts", winner: false,
+    archetype: "文学段 · V02 + 情绪向量",
+    src: "clips/idx_07_lit_v02_emovec.wav",
+    spec: "14.7s · 22.05kHz 升采样 44.1kHz · TEXT_LIT",
+    tagInfo: "对比 REF-V02（R4 原版）",
+    review: "顺畅带一丝轻愁，但声场细腻度与停顿留白明显不如 D3-06 与 R4 原生 48kHz。"
+  },
+  {
+    id: "D3-07", section: "scene", engine: "drama3", winner: true,
+    archetype: "★ 伴读段 · V06 + [soft chuckle] 轻笑标签",
+    src: "clips/d3_07_chat_v06_directed.wav",
+    spec: "14.6s · 44.1kHz · TEXT_CHAT · 原始 -29.31 LUFS 已拉齐",
+    tagInfo: "EN tags: [soft chuckle] [warmly]",
+    review: "惊艳！0:04–0:05 的轻笑与 0:11 处的带笑气口非常像真人朋友在书桌旁聊天，零机械感。"
+  },
+  {
+    id: "IDX-08", section: "scene", engine: "indextts", winner: false,
+    archetype: "伴读段 · V06 温暖聊天",
+    src: "clips/idx_08_chat_v06_warm.wav",
+    spec: "10.3s · 22.05kHz 升采样 44.1kHz · TEXT_CHAT · 原始 -27.80 LUFS 已拉齐",
+    tagInfo: "对比 REF-V06 / D3-07",
+    review: "比 V06 原版和 D3-07 偏快偏平，缺少那种松弛微笑呼吸感。"
+  }
+];
+
+const STORE_KEY = "rp_voice_hunt_r5_v1";
 let state = { ratings: {}, notes: {}, filter: "all" };
 try {
-  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-  if (saved && typeof saved === "object") { state.ratings = saved.ratings || {}; state.notes = saved.notes || {}; }
+  const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+  if (s && typeof s === "object") { state.ratings = s.ratings || {}; state.notes = s.notes || {}; }
 } catch {}
 
 function saveState() {
@@ -332,14 +453,10 @@ function saveState() {
   updateSummary();
 }
 function updateSummary() {
-  const love = [], maybe = [], drop = [];
-  for (const c of CANDIDATES) {
-    const r = state.ratings[c.id];
-    if (r === "love") love.push(c.id);
-    else if (r === "maybe") maybe.push(c.id);
-    else if (r === "drop") drop.push(c.id);
-  }
-  document.getElementById("summaryStat").textContent = `已标记: ${love.length+maybe.length+drop.length}/12（喜欢 ${love.length} · 备选 ${maybe.length} · 排除 ${drop.length}）`;
+  const love = CANDIDATES.filter((c) => state.ratings[c.id] === "love").length;
+  const maybe = CANDIDATES.filter((c) => state.ratings[c.id] === "maybe").length;
+  const drop = CANDIDATES.filter((c) => state.ratings[c.id] === "drop").length;
+  document.getElementById("summaryStat").textContent = `已标记: ${love+maybe+drop}/${CANDIDATES.length}（喜欢 ${love} · 备选 ${maybe} · 排除 ${drop}）`;
 }
 function bindAutoPause() {
   document.querySelectorAll("audio").forEach((aud) => {
@@ -352,67 +469,95 @@ function bindAutoPause() {
     aud.addEventListener("ended", () => aud.closest(".card")?.classList.remove("playing"));
   });
 }
-function renderCandidates() {
-  const grid = document.getElementById("candidatesGrid");
-  const list = CANDIDATES.filter((c) => state.filter === "all" || c.group === state.filter);
-  grid.innerHTML = list.map((c) => {
-    const r = state.ratings[c.id] || "";
-    const note = (state.notes[c.id] || "").replace(/"/g, "&quot;");
-    return `
-      <div class="card ${r ? `rated-${r}` : ""}" data-id="${c.id}">
-        <div class="card-head">
-          <div class="title-row"><span class="cid">${c.id}</span><span class="archetype">${c.archetype}</span></div>
-          <div class="badges">
-            <span class="badge b-${c.group}">${c.groupLabel}</span>
-            <span class="badge b-ok">Apache-2.0</span>
-          </div>
+function renderRefs() {
+  document.getElementById("refGrid").innerHTML = REFS.map((b) => `
+    <div class="card">
+      <div class="card-head">
+        <div class="title-row"><span class="cid">${b.id}</span><span class="archetype">${b.archetype}</span></div>
+        <span class="badge ${b.badgeCls}">${b.badge}</span>
+      </div>
+      <div class="meta"><span><strong>规格:</strong> ${b.spec}</span></div>
+      <p class="review" style="color:var(--muted);">${b.review}</p>
+      <audio controls preload="metadata" src="${b.src}"></audio>
+    </div>`).join("");
+}
+function renderStudio() {
+  document.getElementById("studioGrid").innerHTML = STUDIO_PAIRS.map((p) => `
+    <div class="card winner">
+      <div class="card-head">
+        <span class="archetype">${p.title}</span>
+        <span class="badge ${p.badgeCls}">${p.badge}</span>
+      </div>
+      <div class="ab-pair">
+        <div class="ab-box">
+          <div class="ab-label"><span>A · 干声直出（-18 LUFS）</span></div>
+          <audio controls preload="metadata" src="${p.drySrc}"></audio>
         </div>
-        <div class="meta"><span><strong>规格:</strong> ${c.spec}</span></div>
-        <p class="quote">${c.quote}</p>
-        <p class="review">${c.review}</p>
-        <audio controls preload="none" src="${c.src}"></audio>
-        <div class="controls-row">
-          <div class="rate-group">
-            <button class="rate ${r === "love" ? "active-love" : ""}" data-id="${c.id}" data-rate="love">❤️ 喜欢</button>
-            <button class="rate ${r === "maybe" ? "active-maybe" : ""}" data-id="${c.id}" data-rate="maybe">👍 备选</button>
-            <button class="rate ${r === "drop" ? "active-drop" : ""}" data-id="${c.id}" data-rate="drop">❌ 排除</button>
-          </div>
-          <input class="note" data-note-id="${c.id}" type="text" placeholder="写一句听感笔记（可选）" value="${note}" />
+        <div class="ab-box">
+          <div class="ab-label"><span>B · 暖棚后期（零 BGM）</span></div>
+          <audio controls preload="metadata" src="${p.wetSrc}"></audio>
         </div>
-      </div>`;
-  }).join("");
-  grid.querySelectorAll("button.rate").forEach((btn) => btn.addEventListener("click", () => {
+      </div>
+      <p class="review" style="color:var(--muted);">${p.note}</p>
+    </div>`).join("");
+}
+function cardHtml(c) {
+  const r = state.ratings[c.id] || "";
+  const note = (state.notes[c.id] || "").replace(/"/g, "&quot;");
+  const engBadge = c.engine === "drama3"
+    ? '<span class="badge b-d3">Drama 3 · 35B MoE</span>'
+    : '<span class="badge b-idx">IndexTTS-2.5 · Apache-2.0</span>';
+  const statusBadge = c.defect
+    ? '<span class="badge b-bad">实耳检出缺陷</span>'
+    : (c.winner ? '<span class="badge b-ok">实耳推荐</span>' : "");
+  const quote = c.section === "bili" ? TEXT_BILI : (c.id.startsWith("D3-06") || c.id.startsWith("IDX-07") ? TEXT_LIT : TEXT_CHAT);
+  return `
+    <div class="card ${c.defect ? "defect" : (c.winner ? "winner" : "")} ${r ? `rated-${r}` : ""}">
+      <div class="card-head">
+        <div class="title-row"><span class="cid">${c.id}</span><span class="archetype">${c.archetype}</span></div>
+        <div class="badges">${engBadge}${statusBadge}</div>
+      </div>
+      <div class="meta"><span>${c.spec}</span><span>${c.tagInfo}</span></div>
+      <p class="quote">${quote}</p>
+      <p class="review">${c.review}</p>
+      <audio controls preload="metadata" src="${c.src}"></audio>
+      <div class="controls-row">
+        <div class="rate-group">
+          <button class="rate ${r === "love" ? "active-love" : ""}" data-id="${c.id}" data-rate="love">❤️ 喜欢</button>
+          <button class="rate ${r === "maybe" ? "active-maybe" : ""}" data-id="${c.id}" data-rate="maybe">👍 备选</button>
+          <button class="rate ${r === "drop" ? "active-drop" : ""}" data-id="${c.id}" data-rate="drop">❌ 排除</button>
+        </div>
+        <input class="note" data-note-id="${c.id}" type="text" placeholder="写一句耳机听感笔记" value="${note}" />
+      </div>
+    </div>`;
+}
+function matchFilter(c) {
+  if (state.filter === "all") return true;
+  if (state.filter === "winner") return !!c.winner;
+  return c.engine === state.filter;
+}
+function renderLists() {
+  const biliEl = document.getElementById("biliGrid");
+  const sceneEl = document.getElementById("sceneGrid");
+  biliEl.innerHTML = CANDIDATES.filter((c) => c.section === "bili" && matchFilter(c)).map(cardHtml).join("") || '<p class="section-desc">当前筛选下无条目</p>';
+  sceneEl.innerHTML = CANDIDATES.filter((c) => c.section === "scene" && matchFilter(c)).map(cardHtml).join("") || '<p class="section-desc">当前筛选下无条目</p>';
+  document.querySelectorAll("button.rate").forEach((btn) => btn.addEventListener("click", () => {
     const { id, rate } = btn.dataset;
     if (state.ratings[id] === rate) delete state.ratings[id]; else state.ratings[id] = rate;
-    saveState(); renderCandidates();
+    saveState(); renderLists();
   }));
-  grid.querySelectorAll("input.note").forEach((inp) => inp.addEventListener("input", () => {
+  document.querySelectorAll("input.note").forEach((inp) => inp.addEventListener("input", () => {
     state.notes[inp.dataset.noteId] = inp.value; saveState();
   }));
   bindAutoPause();
 }
-function renderBaselines() {
-  document.getElementById("baselineGrid").innerHTML = BASELINES.map((b) => `
-    <div class="card">
-      <div class="card-head">
-        <div class="title-row"><span class="cid">${b.id}</span><span class="archetype">${b.archetype}</span></div>
-        <span class="badge b-base">旧基线</span>
-      </div>
-      <div class="meta"><span><strong>规格:</strong> ${b.spec}</span></div>
-      <p class="review" style="color:var(--muted);">${b.review}</p>
-      <audio controls preload="none" src="${b.src}"></audio>
-    </div>`).join("");
-}
-function buildSummaryText() {
-  const fmt = (c) => {
-    const n = (state.notes[c.id] || "").trim();
-    return `- ${c.id} ${c.archetype}${n ? ` — 笔记: ${n}` : ""}`;
-  };
+function buildSummary() {
+  const fmt = (c) => `- ${c.id} (${c.engine}) ${c.archetype}${(state.notes[c.id]||"").trim() ? ` — 笔记: ${state.notes[c.id].trim()}` : ""}`;
   const loves = CANDIDATES.filter((c) => state.ratings[c.id] === "love");
   const maybes = CANDIDATES.filter((c) => state.ratings[c.id] === "maybe");
   const drops = CANDIDATES.filter((c) => state.ratings[c.id] === "drop");
-  const noted = CANDIDATES.filter((c) => !state.ratings[c.id] && (state.notes[c.id] || "").trim());
-  const lines = ["第三轮定标筛选结果："];
+  const noted = CANDIDATES.filter((c) => !state.ratings[c.id] && (state.notes[c.id]||"").trim());
+  const lines = ["第五轮 IndexTTS-2.5 vs Drama 3 天花板盲测筛选结果："];
   if (loves.length) lines.push("\n[喜欢]\n" + loves.map(fmt).join("\n"));
   if (maybes.length) lines.push("\n[备选]\n" + maybes.map(fmt).join("\n"));
   if (drops.length) lines.push("\n[排除]\n" + drops.map((c) => c.id).join(", "));
@@ -420,28 +565,20 @@ function buildSummaryText() {
   if (lines.length === 1) lines.push("（还没标记任何候选）");
   return lines.join("\n");
 }
-function showToast(msg) {
-  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
-}
+function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
 document.querySelectorAll("[data-filter]").forEach((btn) => btn.addEventListener("click", () => {
   document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active"); state.filter = btn.dataset.filter; renderCandidates();
+  btn.classList.add("active"); state.filter = btn.dataset.filter; renderLists();
 }));
 document.getElementById("copyBtn").addEventListener("click", async () => {
-  const text = buildSummaryText();
+  const text = buildSummary();
   try { await navigator.clipboard.writeText(text); showToast("筛选结果已复制到剪贴板"); }
   catch { document.getElementById("modalText").value = text; document.getElementById("modalBg").classList.add("open"); }
 });
-document.getElementById("modalSelectBtn").addEventListener("click", () => {
-  const ta = document.getElementById("modalText"); ta.select(); document.execCommand("copy"); showToast("已全选并尝试复制");
-});
+document.getElementById("modalSelectBtn").addEventListener("click", () => { const ta = document.getElementById("modalText"); ta.select(); document.execCommand("copy"); showToast("已全选并尝试复制"); });
 document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
-document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("确定清空第三轮所有标记和笔记吗？")) return;
-  state.ratings = {}; state.notes = {}; saveState(); renderCandidates();
-});
-renderCandidates(); renderBaselines(); bindAutoPause(); updateSummary();
+document.getElementById("resetBtn").addEventListener("click", () => { if (!confirm("确定清空第五轮所有标记吗？")) return; state.ratings = {}; state.notes = {}; saveState(); renderLists(); });
+renderRefs(); renderStudio(); renderLists(); updateSummary();
 </script>
 </body>
 </html>
