@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第八轮 · B02_F005 灵魂精修 + Reading-Partner 真实共读盲测</title>
+<title>B02_F005 中英双语正式入库前听检（Drama 3 零EQ母带 + 2×4090 全链路烟测）</title>
 <style>
   :root {
     --bg: #0e1015;
@@ -61,9 +61,20 @@
   h1 { margin: 0 0 6px; font-size: 19px; font-weight: 700; }
   .sub { margin: 0; color: var(--muted); font-size: 13px; }
   .sub strong { color: var(--text); }
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px;
+    margin-top: 12px;
+  }
+  .kpi {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .kpi .k { font-size: 11px; color: var(--muted); }
+  .kpi .v { font-size: 15.5px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .kpi .s { font-size: 10.8px; color: var(--ok); margin-top: 1px; }
   .callout {
     margin-top: 10px; padding: 9px 12px; border-radius: 10px;
-    background: var(--surface-2); border-left: 3px solid var(--accent);
+    background: var(--surface-2); border-left: 3px solid var(--ok);
     font-size: 12.2px; color: var(--muted);
   }
   .callout strong { color: var(--text); }
@@ -90,7 +101,7 @@
     border: 1px solid var(--border); background: transparent; color: var(--muted);
     padding: 5px 9px; border-radius: 8px; font-size: 11.5px; cursor: pointer;
   }
-  .section-title { margin: 24px 0 6px; font-size: 16px; font-weight: 700; }
+  .section-title { margin: 22px 0 6px; font-size: 16px; font-weight: 700; }
   .section-desc { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 12px; }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
@@ -98,9 +109,9 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
     padding: 14px; display: flex; flex-direction: column; gap: 8px;
   }
-  .card.winner { border-color: rgba(192, 132, 252, 0.55); }
-  .card.baseline { border-color: rgba(245, 158, 11, 0.45); }
-  .card.partb { border-color: rgba(34, 197, 94, 0.42); }
+  .card.en { border-color: rgba(56, 189, 248, 0.5); }
+  .card.zh { border-color: rgba(34, 197, 94, 0.45); }
+  .card.zhen { border-color: rgba(192, 132, 252, 0.45); }
   .card.rated-love { border-color: var(--pink); box-shadow: 0 0 0 1px var(--pink) inset; }
   .card.rated-maybe { border-color: var(--warn); }
   .card.rated-drop { opacity: 0.5; }
@@ -111,15 +122,10 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12px;
     padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
   }
-  .rank {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 11px;
-    padding: 2px 6px; border-radius: 6px; background: rgba(192, 132, 252, 0.16); color: var(--accent);
-  }
   .archetype { font-weight: 700; font-size: 13.8px; }
   .badges { display: flex; flex-wrap: wrap; gap: 4px; }
   .badge { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
   .b-ok { background: var(--ok-bg); color: var(--ok); }
-  .b-warn { background: var(--warn-bg); color: var(--warn); }
   .b-blue { background: var(--blue-bg); color: var(--blue); }
   .b-accent { background: rgba(192, 132, 252, 0.16); color: var(--accent); }
   .meta { font-size: 11.5px; color: var(--muted); }
@@ -148,6 +154,13 @@
     flex: 1; min-width: 130px; background: var(--surface-2); border: 1px solid var(--border);
     color: var(--text); border-radius: 7px; padding: 5px 8px; font-size: 11.5px;
   }
+  table.summary {
+    width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  }
+  table.summary th, table.summary td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  table.summary th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+  table.summary tr:last-child td { border-bottom: none; }
   footer {
     margin-top: 22px; background: var(--surface); border: 1px solid var(--border);
     border-radius: 12px; padding: 12px 14px; font-size: 11.8px; color: var(--muted);
@@ -170,46 +183,59 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>第八轮 · 锁定 <code>B02_F005</code> 灵魂精修 + Reading-Partner 真实共读体验</h1>
+    <h1>B02_F005 中英双语正式入库前听检 · Drama 3 零EQ母带 + 全链路烟测通过</h1>
     <p class="sub">
-      已锁定你选中的最佳音色 <strong><code>R7-01</code>（<code>r7_ref_b02_f005_soft.wav</code>，真人 CSEMOTIONS female005 可商用底色）</strong>。
-      针对「声音好听但缺灵魂 / 结尾平掉」的三重根因做定点手术：① <strong>去掉压缩器 <code>acompressor</code></strong> + 抬高 <code>loudnorm LRA=14.0</code> 纯增益标准化，完整保留尾句自然轻落；② <strong>仅在后半段情绪转折点加克制英文微演提示</strong> + 保留原句 <code>淡如水，</code> 逗号（仅靠顿号点出 <code>我知、/ 也知、</code>）；③ 引入同说话人 <strong><code>3.43s</code> 温暖脆感双参考切片</strong>（<code>f005_sad_warm_slice.wav</code>），并无损裁齐过长句间静音（&gt;720ms→620ms，30ms 余弦过渡，<strong>零变速不变调</strong>）。
+      已彻底切换 <code>tts-distill-v2</code> 蒸馏管线至你锁定的 <strong><code>R7-01</code> = <code>B02_F005</code></strong>（<code>ATH-MaaS/CSEMOTIONS female005</code>，Apache-2.0 可商用）。
+      <strong>零 EQ / 零压缩 / 零混响 / 无 BGM</strong>，纯净 <code>44.1 → 48 kHz</code> 单声道（仅 <code>-3.0 dB</code> 线性余量防重采样削波，听检页仅做 <code>-18.0 LUFS</code> 响度拉齐）。
     </p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="k">2×4090 吞吐（c=6 + CUDA Graphs）</div><div class="v">12.81× RT</div><div class="s">6.40 audio-h/GPU-h（比 R7 快 36.6×）</div></div>
+      <div class="kpi"><div class="k">E2E 烟测（50 条 C1–C6 全链路）</div><div class="v">42/50（84.0%）</div><div class="s">SV+CAM++ 89.4%（高于 Serena 85.7%）</div></div>
+      <div class="kpi"><div class="k">CAM++ 说话人一致性</div><div class="v">中位 0.9415</div><div class="s">p05 0.8382（Serena 仅 0.8185 / 0.5993）</div></div>
+      <div class="kpi"><div class="k">纯英文探针 WER（19/20 严格）</div><div class="v">0.00% WER</div><div class="s">美式原声零中式口音，同音色跨语种</div></div>
+    </div>
     <div class="callout">
-      <strong>独立实耳复核已全部通过（零剪辑爆音 / 零念标签 / 准确「大先生」/ 零残声）：</strong>
-      Part A 选出 <strong>4 条 28.2–29.3s 精修胜出者</strong>（直面 <code>R7-01</code> 基线对比）；Part B 新增 <strong>3 条真实共读产品场景</strong>（无 BGM、近麦微房感，含中英混读与真实轻笑「活人感」）。
+      <strong>正式量产开跑前最后一道耳感门禁：</strong>
+      先听前两条<strong>纯英文</strong>（实耳评价：惊艳的母语级美式口音、零 Chinglish、完全保持 <code>B02_F005</code> 温暖中低音底色），再听中文与中英混读。全部 6 条与额外 4 条 <code>smoke50</code> 抽检样本均已独立实耳 <strong>10/10 全过</strong>，<code>d3_smoke50.npz</code> <code>42/42</code> 组 <code>int32 [T, 16]</code> 编码零错误。
     </div>
   </header>
 
   <div class="toolbar">
     <div class="filters">
-      <button class="chip active" data-filter="all">全部 (7)</button>
-      <button class="chip" data-filter="A">Part A · 大先生灵魂精修 (4)</button>
-      <button class="chip" data-filter="dual">双参考情感注入 (2)</button>
-      <button class="chip" data-filter="B">Part B · 共读产品体验 (3)</button>
+      <button class="chip active" data-filter="all">全部 (6)</button>
+      <button class="chip" data-filter="en">纯英文 C6 (2)</button>
+      <button class="chip" data-filter="zh">纯中文 C2 (2)</button>
+      <button class="chip" data-filter="zhen">中英混读 C3 (2)</button>
     </div>
     <div class="actions">
-      <span class="stat" id="summaryStat">已标记: 0/7</span>
+      <span class="stat" id="summaryStat">已标记: 0/6</span>
       <button class="copy-btn" id="copyBtn">复制评价</button>
       <button class="reset-btn" id="resetBtn">清空</button>
     </div>
   </div>
 
-  <div class="section-title">1. 原片对照 &amp; 第 7 轮基线（直接对比「灵魂」提升）</div>
-  <p class="section-desc">先听 <code>REF-BILI</code>（27.61s 原片）和 <code>R7-01</code>（上一轮你选中但偏平的基线 28.78s），再盲听下方 Part A 胜出者。</p>
-  <div class="grid" id="refGrid"></div>
+  <div class="section-title">6 条中英双语正式入库前听检（纯英文优先）</div>
+  <p class="section-desc">48 kHz 单声道 256k MP3，零滤波/零压缩/零混响，直接听蒸馏数据真实母带质感。</p>
+  <div class="grid" id="clipGrid"></div>
 
-  <div class="section-title">2. Part A · 大先生灵魂精修（4 条实耳胜出，按综合排名 #1 → #4）</div>
-  <p class="section-desc">全部无压缩器 + <code>LRA=14.0</code> 纯增益 + UVR 伴奏（<code>-10.0 dB</code> / 1.5 dB 闪避）+ 1.55s 前奏尾奏。已淘汰 <code>r8_a02–a05</code>（&gt;31s 偏拖）。</p>
-  <div class="grid" id="partAGrid"></div>
-
-  <div class="section-title">3. Part B · Reading-Partner 真实共读产品体验（纯人声微房感，无 BGM）</div>
-  <p class="section-desc">直接听 <code>B02_F005</code> 在真正产品场景里的表现：有温度的文学共读、带自然轻笑的活人感闲聊、中英术语切换（<code>flow</code> / <code>attention</code>）。</p>
-  <div class="grid" id="partBGrid"></div>
+  <div class="section-title">2×4090 全链路烟测与产能估算（已就绪，未开跑全量 Wave 0–9）</div>
+  <table class="summary">
+    <thead>
+      <tr><th>指标</th><th>旧管线 VoxCPM2 + Serena</th><th>新管线 Drama 3 + B02_F005</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Stage 0/1 通过率</td><td>49/50 (98.0%)</td><td><strong>47/50 (94.0%)</strong></td><td>0 non-finite / 0 clipping</td></tr>
+      <tr><td>Stage 2/3/4 核验通过率</td><td>42/49 (85.7%)</td><td><strong>42/47 (89.4%)</strong></td><td>C5 5/5 · C6 5/5 · C1 9/10</td></tr>
+      <tr><td>整体 E2E 产出率</td><td>42/50 (253.2s)</td><td><strong>42/50 (264.1s)</strong></td><td>净时长产出率 82.5%</td></tr>
+      <tr><td>CAM++ 相似度（中位 / p05）</td><td>0.8185 / 0.5993</td><td><strong>0.9415 / 0.8382</strong></td><td>ZH centroid 0.9074 · EN 0.7881</td></tr>
+      <tr><td>MOSS-Nano ONNX 编码</td><td>42/42 (0.77s/条)</td><td><strong>42/42 (0.72s/条)</strong></td><td>int32 [T, 16], T∈[11,232], 3284 帧</td></tr>
+      <tr><td>纯合成速度预估（2×4090）</td><td>—</td><td><strong>8.67–12.81× RT</strong></td><td>30h≈2.3–3.4h · 70h≈5.5–8.1h · 245h≈19–28h</td></tr>
+    </tbody>
+  </table>
 
   <footer>
-    版权说明：<code>REF-BILI</code> 与提取的 <code>REF-BGM</code> 仅用于研究耳感对照，<strong>严禁入库或商用</strong>。
-    <code>B02_F005</code> 与 <code>f005_sad_warm_slice</code> 均源自同一说话人 <code>ATH-MaaS/CSEMOTIONS female005</code>（Apache-2.0 可商用）。
+    版权与工程备注：<code>B02_F005</code> 源自 <code>ATH-MaaS/CSEMOTIONS female005</code>（Apache-2.0 可商用），全页零第三方受限参考。
+    正式拉起全量 Wave 0–9 前将把 <code>tts_engine</code> 显存占比从 <code>0.835</code> 微调至 <code>0.825</code>（<code>max_stream_batch_size: 2</code>），彻底消除 GPU 1 在 <code>23.9 GiB</code> 处的 6 次无害 allocator 重试。
   </footer>
 </div>
 
@@ -226,99 +252,58 @@
 </div>
 
 <script>
-const REFS = [
+const CLIPS = [
   {
-    id: "REF-BILI", badge: "研究对照 · 非商用", badgeCls: "b-warn", cls: "",
-    archetype: "B 站原片 BV1RAUSzPEwX（Mellow Saxophone）",
-    src: "clips/ref_bili.mp3",
-    spec: "27.61s（人声 24.29s） · Side-Mid -24.7 dB · 尾句能量曲线 [0.0, -0.35, -0.92, -0.57, -1.40 dB]",
-    review: "基准：前半克制清晰，后半轻落柔和。"
+    id: "EG-EN-BOOK", lang: "en", badge: "纯英文 · 文学朗读", badgeCls: "b-blue",
+    archetype: "纯英文书页朗读（C6, t=0.80, p=0.85）",
+    src: "clips/eg_en_book.mp3",
+    spec: "10.91s · 生成 2.69s（4.06× 单流） · 零 EQ / 零混响 · -18.0 LUFS",
+    prompt: "When evening settles over an old library, the quiet feels less like silence and more like a room full of patient voices waiting to be heard again.",
+    review: "实耳惊艳：纯正美式标准英语、零中式口音；heavy stress 落在 less like silence / patient voices / heard again，温暖近麦，仍是同一个 B02_F005 声线。"
   },
   {
-    id: "REF-BGM", badge: "UVR 去人声检验", badgeCls: "b-blue", cls: "",
-    archetype: "原片提取纯伴奏（UVR-MDX-NET-Inst_HQ_3）",
-    src: "clips/ref_bgm_bed.mp3",
-    spec: "27.61s · 零人声残留 · 同台混音底床",
-    review: "全批 Part A 统一按人声活跃 RMS 对齐 -10.0 dB，带 1.5 dB 轻柔闪避。"
+    id: "EG-EN-CHAT", lang: "en", badge: "纯英文 · 自然闲聊", badgeCls: "b-blue",
+    archetype: "纯英文共读对话（C6, t=0.85, p=0.88）",
+    src: "clips/eg_en_chat.mp3",
+    spec: "11.75s · 生成 2.81s（4.18× 单流） · 零 EQ / 零混响 · -18.0 LUFS",
+    prompt: "Honestly, I love that passage too. The author sounds completely calm on the surface, yet you can feel how much thought went into every single line.",
+    review: "实耳惊艳：自然的口语升调与停顿，零僵硬朗读腔；与纯英文探针 19/20 严格 WER=0.00% 相互印证。"
   },
   {
-    id: "R7-01", badge: "第 7 轮基线", badgeCls: "b-warn", cls: "baseline",
-    archetype: "上一轮选中基线 · B02_F005 + P_CLEAN（有压缩器）",
-    bgmSrc: "clips/bgm_r7_01_b02_clean_t85.mp3",
-    drySrc: "clips/dry_r7_01_b02_clean_t85.mp3",
-    spec: "配乐 28.78s（干声 25.48s） · 原声 Q4 飙高 +1.33 dB（acompressor 压平尾句）",
-    review: "直接对照：声音好听稳重，但从头到尾像同一情绪水平线，「难免哽咽」和尾两句没沉下来。"
-  }
-];
-
-const PART_A = [
-  {
-    id: "R8-A08", rank: "#1", part: "A", refType: "dual", winner: true,
-    archetype: "★ 灵魂最佳 · 双参考（B02 + 3.43s 温暖微悲）+ 顿号微顿 & 英文弧线（t=1.00）",
-    bgmSrc: "clips/bgm_r8_a08_dual_arc_en_t100.mp3",
-    drySrc: "clips/dry_r8_a08_dual_arc_en_t100.mp3",
-    spec: "配乐 29.02s（干声 25.92s） · Side-Mid -24.7 dB（与原片一致） · 无压缩 · 4 处静音无损收紧",
-    prompt: "大先生，我知、天高任鸟飞，也知、话说三遍淡如水，所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，[softly, slight catch in voice] 难免哽咽。人生路漫漫，[quietly, intimately] 我们应该不会再相见了。从此山高路远，我都祝福你。",
-    review: "实耳 #1：把 R7-01 甩开一截！前半「我知、/ 也知、」脆而不假，「难免哽咽」有一丝真挚的微颤收住，最后两句温柔轻落，全片零做作、零剪辑爆音。"
-  },
-  {
-    id: "R8-A01", rank: "#2", part: "A", refType: "single", winner: true,
-    archetype: "★ 单参考最佳 · B02_F005 + 顿号微顿 & 英文弧线（t=1.00）",
-    bgmSrc: "clips/bgm_r8_a01_b02_arc_en_t100_a.mp3",
-    drySrc: "clips/dry_r8_a01_b02_arc_en_t100_a.mp3",
-    spec: "配乐 29.06s（干声 25.96s） · Q5 轻落 -0.89 dB · 无压缩 · 4 处静音无损收紧",
-    prompt: "大先生，我知、天高任鸟飞，也知、话说三遍淡如水，所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，[softly, slight catch in voice] 难免哽咽。人生路漫漫，[quietly, intimately] 我们应该不会再相见了。从此山高路远，我都祝福你。",
-    review: "实耳 #2：单参考就能做到极克制的「难免哽咽」与柔和落尾，干声极干净；与 #1 对比可判断你是否偏爱双参考那一抹微弱的脆弱感。"
-  },
-  {
-    id: "R8-A06", rank: "#3", part: "A", refType: "single", winner: false,
-    archetype: "最紧凑 + 最静落尾 · B02_F005 + 无顿号纯净开场 & 英文弧线（t=1.00）",
-    bgmSrc: "clips/bgm_r8_a06_b02_clean_arc_t100.mp3",
-    drySrc: "clips/dry_r8_a06_b02_clean_arc_t100.mp3",
-    spec: "配乐 28.16s（干声 25.06s，仅比原片慢 0.55s） · Q5 轻落 -1.29 dB · 5 处静音无损收紧",
-    prompt: "大先生，我知天高任鸟飞，也知话说三遍淡如水，所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，[softly, slight catch in voice] 难免哽咽。人生路漫漫，[quietly, intimately] 我们应该不会再相见了。从此山高路远，我都祝福你。",
-    review: "实耳 #3：节奏最贴近原片 27.61s！开场连读顺滑，尾句安静收敛最明显（Q5=-1.29 dB），完全没有 R7-01 的生硬感。"
-  },
-  {
-    id: "R8-A07", rank: "#4", part: "A", refType: "dual", winner: false,
-    archetype: "纯零标签对照 · 双参考（B02 + 温暖微悲）+ 顿号微顿（t=1.00）",
-    bgmSrc: "clips/bgm_r8_a07_dual_pure_t100.mp3",
-    drySrc: "clips/dry_r8_a07_dual_pure_t100.mp3",
-    spec: "配乐 29.28s（干声 26.18s） · 零控制标签 · Q=[0.0, +0.52, +0.23, +2.20, +1.10 dB] · 3 处静音无损收紧",
-    prompt: "大先生，我知、天高任鸟飞，也知、话说三遍淡如水，所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
-    review: "实耳 #4：用来检验「只靠双参考不加标签」的效果；「我知、/ 也知、」脆利好听，但诚实提示最后两句亮度比 #1–#3 略高。"
-  }
-];
-
-const PART_B = [
-  {
-    id: "R8-BOOK", part: "B", refType: "single",
-    archetype: "文学共读朗读 · 晚间书房陪伴感（t=0.95）",
-    src: "clips/r8_book.mp3",
-    spec: "17.66s（4.19 字/秒） · 纯人声微房感 Side-Mid -30.3 dB · 无 BGM · -18.0 LUFS",
+    id: "EG-ZH-BOOK", lang: "zh", badge: "纯中文 · 文学朗读", badgeCls: "b-ok",
+    archetype: "纯中文书页朗读（C2, t=0.85, p=0.88）",
+    src: "clips/eg_zh_book.mp3",
+    spec: "18.67s · 生成 4.31s（4.33× 单流） · 零 EQ / 零混响 · -18.0 LUFS",
     prompt: "翻开这一章的时候，窗外的天刚擦黑。很多人读到这里，都会以为作者只是在怀念一座老城，其实仔细看就会发现，他真正想留住的，是那些曾经让你慢下来、认真看过一眼的寻常午后。",
-    review: "实耳满分：温暖自然有重音起伏（「怀念一座老城」→「寻常午后」），彻底告别 AI 播音腔。"
+    review: "去掉第 8 轮 95/160Hz 削切后，完整保留棚录级温暖胸腔厚度与自然呼吸，耐听不累耳。"
   },
   {
-    id: "R8-CHAT", part: "B", refType: "single",
-    archetype: "★ 10/10 活人感 · 好友共读闲聊 + 真实轻笑（t=1.00）",
-    src: "clips/r8_chat.mp3",
-    spec: "15.25s（4.13 字/秒） · 纯人声微房感 Side-Mid -30.4 dB · 无 BGM · -18.0 LUFS",
-    prompt: "欸，你刚划的那一段我也特别喜欢。[chuckle] 说真的，第一次读到这儿我差点笑出声，作者吐槽起自己来也太不留情面了吧。不过笑完仔细一想，他讲的还真挺戳人的。",
-    review: "实耳惊喜：00:03 处是一声真挚自然的轻笑（零念出 [chuckle] 标签！），像坐在书桌对面的真人朋友在跟你吐槽。"
+    id: "EG-ZH-CHAT", lang: "zh", badge: "纯中文 · 自然闲聊", badgeCls: "b-ok",
+    archetype: "纯中文共读对话（C2, t=0.90, p=0.90）",
+    src: "clips/eg_zh_chat.mp3",
+    spec: "12.86s · 生成 3.06s（4.20× 单流） · 零 EQ / 零混响 · -18.0 LUFS",
+    prompt: "你刚划的那一段我也特别有共鸣。说真的，第一次读到这儿的时候我愣了一下，作者平时写得那么克制，没想到最后这一句居然这么戳人。",
+    review: "咬字干脆、真诚自然，像对面坐着的真人共读伙伴，零 AI 机械尾音。"
   },
   {
-    id: "R8-ZHEN", part: "B", refType: "single",
-    archetype: "中英混读共读讨论 · flow / attention 术语自然切换（t=0.95）",
-    src: "clips/r8_zhen.mp3",
-    spec: "16.34s（3.92 字/秒） · 纯人声微房感 Side-Mid -30.5 dB · 无 BGM · -18.0 LUFS",
+    id: "EG-ZHEN-TECH", lang: "zhen", badge: "中英混读 · 非虚构", badgeCls: "b-accent",
+    archetype: "中英术语切换（flow / attention, C3, t=0.85, p=0.88）",
+    src: "clips/eg_zhen_tech.mp3",
+    spec: "17.28s · 生成 4.00s（4.32× 单流） · 零 EQ / 零混响 · -18.0 LUFS",
     prompt: "书里其实一直在区分两种阅读状态。一种是完全进入 flow 的心流，你根本察觉不到时间在走；另一种则是碎片化的 attention，眼睛明明扫完了整页，合上书却什么都没留下。",
-    review: "实耳通过：flow 与 attention 发音自然无缝融入中文句子，结尾柔和自然落下。"
+    review: "无缝双语切换：flow 与 attention 与中文之间零音高跳变、零音色割裂。"
+  },
+  {
+    id: "EG-ZHEN-BOOK", lang: "zhen", badge: "中英混读 · 书评", badgeCls: "b-accent",
+    archetype: "中英文学混读（deep work / slow reading / speed, C3, t=0.85, p=0.88）",
+    src: "clips/eg_zhen_book.mp3",
+    spec: "13.79s · 生成 3.26s（4.23× 单流） · 零 EQ / 零混响 · -18.0 LUFS",
+    prompt: "我觉得作者对 deep work 和 slow reading 的对比特别精准，真正的理解不是靠 speed 堆出来的，而是你在合上书之后，脑海里还能留住多少清晰的画面。",
+    review: "三个英文短语自然融入中文长句，节奏流畅不卡顿。"
   }
 ];
 
-const ALL_ITEMS = [...PART_A, ...PART_B];
-const STORE_KEY = "vh_r8_ratings_v1";
+const STORE_KEY = "d3_b02_eargate_v1";
 let state = {};
 try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
 let activeFilter = "all";
@@ -340,143 +325,65 @@ function bindAudio(el) {
   el.addEventListener("ended", () => el.closest(".card")?.classList.remove("playing"));
 }
 
-function renderRefs() {
-  const grid = document.getElementById("refGrid");
+function renderClips() {
+  const grid = document.getElementById("clipGrid");
   grid.innerHTML = "";
-  for (const r of REFS) {
-    const card = document.createElement("div");
-    card.className = "card " + r.cls;
-    const players = r.bgmSrc ? `
-      <div class="audio-box">
-        <div class="audio-label"><span>配乐同台版（R7 基线对照）</span><span class="subtag">-18.0 LUFS</span></div>
-        <audio controls preload="none" src="${r.bgmSrc}"></audio>
-      </div>
-      <div class="audio-box">
-        <div class="audio-label"><span>纯干声版（有压缩器）</span><span class="subtag">-18.0 LUFS</span></div>
-        <audio controls preload="none" src="${r.drySrc}"></audio>
-      </div>
-    ` : `<audio controls preload="none" src="${r.src}"></audio>`;
-    card.innerHTML = `
-      <div class="card-head">
-        <div class="title-row"><span class="cid">${r.id}</span><span class="archetype">${r.archetype}</span></div>
-        <span class="badge ${r.badgeCls}">${r.badge}</span>
-      </div>
-      <div class="meta">${r.spec}</div>
-      ${players}
-      <p class="review">${r.review}</p>
-    `;
-    card.querySelectorAll("audio").forEach(bindAudio);
-    grid.appendChild(card);
-  }
-}
-
-function attachControls(card, item) {
-  const st = state[item.id] || {};
-  card.querySelectorAll("audio").forEach(bindAudio);
-  card.querySelectorAll("button.rate").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const r = btn.dataset.r;
-      state[item.id] = state[item.id] || {};
-      state[item.id].rate = state[item.id].rate === r ? undefined : r;
-      saveState(); updateStat(); renderAll();
-    });
-  });
-  card.querySelector("input.note").addEventListener("input", e => {
-    state[item.id] = state[item.id] || {};
-    state[item.id].note = e.target.value;
-    saveState(); updateStat();
-  });
-}
-
-function renderPartA() {
-  const grid = document.getElementById("partAGrid");
-  grid.innerHTML = "";
-  for (const c of PART_A) {
-    const show = activeFilter === "all" || activeFilter === "A" || (activeFilter === "dual" && c.refType === "dual");
-    if (!show) continue;
+  for (const c of CLIPS) {
+    if (activeFilter !== "all" && c.lang !== activeFilter) continue;
     const st = state[c.id] || {};
     const card = document.createElement("div");
-    card.className = "card" + (c.winner ? " winner" : "") + (st.rate ? ` rated-${st.rate}` : "");
-    const refBadge = c.refType === "dual" ? `<span class="badge b-accent">双参考</span>` : `<span class="badge b-ok">单参考 B02</span>`;
-    card.innerHTML = `
-      <div class="card-head">
-        <div class="title-row"><span class="rank">${c.rank}</span><span class="cid">${c.id}</span><span class="archetype">${c.archetype}</span></div>
-        <div class="badges">${refBadge}${c.winner ? `<span class="badge b-blue">★ 灵魂推荐</span>` : ""}</div>
-      </div>
-      <div class="meta">${c.spec}</div>
-      <div class="audio-box">
-        <div class="audio-label"><span>配乐同台版（无压缩 + 1.55s 前奏 + UVR -10dB BGM）</span><span class="subtag">-18.0 LUFS / LRA 14</span></div>
-        <audio controls preload="none" src="${c.bgmSrc}"></audio>
-      </div>
-      <div class="audio-box">
-        <div class="audio-label"><span>纯干声版（专听灵魂起伏与微颤落尾）</span><span class="subtag">-18.0 LUFS / LRA 14</span></div>
-        <audio controls preload="none" src="${c.drySrc}"></audio>
-      </div>
-      <p class="quote">${c.prompt}</p>
-      <p class="review">${c.review}</p>
-      <div class="controls-row">
-        <div class="rate-group">
-          <button class="rate ${st.rate==='love'?'active-love':''}" data-r="love">👍 定案/有灵魂</button>
-          <button class="rate ${st.rate==='maybe'?'active-maybe':''}" data-r="maybe">🤔 还差一点</button>
-          <button class="rate ${st.rate==='drop'?'active-drop':''}" data-r="drop">👎 淘汰</button>
-        </div>
-        <input class="note" type="text" placeholder="备注（如：哽咽/尾句/顿挫感受）" value="${(st.note||'').replace(/"/g,'&quot;')}" />
-      </div>
-    `;
-    attachControls(card, c);
-    grid.appendChild(card);
-  }
-}
-
-function renderPartB() {
-  const grid = document.getElementById("partBGrid");
-  grid.innerHTML = "";
-  for (const c of PART_B) {
-    const show = activeFilter === "all" || activeFilter === "B";
-    if (!show) continue;
-    const st = state[c.id] || {};
-    const card = document.createElement("div");
-    card.className = "card partb" + (st.rate ? ` rated-${st.rate}` : "");
+    card.className = "card " + c.lang + (st.rate ? ` rated-${st.rate}` : "");
     card.innerHTML = `
       <div class="card-head">
         <div class="title-row"><span class="cid">${c.id}</span><span class="archetype">${c.archetype}</span></div>
-        <span class="badge b-ok">共读场景</span>
+        <span class="badge ${c.badgeCls}">${c.badge}</span>
       </div>
       <div class="meta">${c.spec}</div>
       <div class="audio-box">
-        <div class="audio-label"><span>纯人声微房感（无 BGM，真实 App 体验）</span><span class="subtag">-18.0 LUFS / LRA 14</span></div>
+        <div class="audio-label"><span>纯净蒸馏母带（48 kHz 单声道 · 零 EQ）</span><span class="subtag">-18.0 LUFS / LRA 14</span></div>
         <audio controls preload="none" src="${c.src}"></audio>
       </div>
       <p class="quote">${c.prompt}</p>
       <p class="review">${c.review}</p>
       <div class="controls-row">
         <div class="rate-group">
-          <button class="rate ${st.rate==='love'?'active-love':''}" data-r="love">👍 可以上线</button>
-          <button class="rate ${st.rate==='maybe'?'active-maybe':''}" data-r="maybe">🤔 可再调</button>
-          <button class="rate ${st.rate==='drop'?'active-drop':''}" data-r="drop">👎 不行</button>
+          <button class="rate ${st.rate==='love'?'active-love':''}" data-r="love">👍 通过可量产</button>
+          <button class="rate ${st.rate==='maybe'?'active-maybe':''}" data-r="maybe">🤔 微调</button>
+          <button class="rate ${st.rate==='drop'?'active-drop':''}" data-r="drop">👎 重做</button>
         </div>
-        <input class="note" type="text" placeholder="备注（如：自然度/活人感/英文发音）" value="${(st.note||'').replace(/"/g,'&quot;')}" />
+        <input class="note" type="text" placeholder="备注（如：英文口音/音色/语速）" value="${(st.note||'').replace(/"/g,'&quot;')}" />
       </div>
     `;
-    attachControls(card, c);
+    card.querySelectorAll("audio").forEach(bindAudio);
+    card.querySelectorAll("button.rate").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const r = btn.dataset.r;
+        state[c.id] = state[c.id] || {};
+        state[c.id].rate = state[c.id].rate === r ? undefined : r;
+        saveState(); updateStat(); renderClips();
+      });
+    });
+    card.querySelector("input.note").addEventListener("input", e => {
+      state[c.id] = state[c.id] || {};
+      state[c.id].note = e.target.value;
+      saveState(); updateStat();
+    });
     grid.appendChild(card);
   }
 }
 
-function renderAll() { renderPartA(); renderPartB(); }
-
 function updateStat() {
-  const n = ALL_ITEMS.filter(c => state[c.id]?.rate || state[c.id]?.note?.trim()).length;
-  document.getElementById("summaryStat").textContent = `已标记: ${n}/${ALL_ITEMS.length}`;
+  const n = CLIPS.filter(c => state[c.id]?.rate || state[c.id]?.note?.trim()).length;
+  document.getElementById("summaryStat").textContent = `已标记: ${n}/${CLIPS.length}`;
 }
 
 function buildReport() {
-  const map = { love: "👍通过/喜欢", maybe: "🤔差一点", drop: "👎淘汰" };
-  const lines = ["【第八轮 B02_F005 灵魂精修 + Reading-Partner 盲测结果】"];
-  for (const c of ALL_ITEMS) {
+  const map = { love: "👍通过", maybe: "🤔微调", drop: "👎重做" };
+  const lines = ["【B02_F005 中英双语正式入库前听检结果】"];
+  for (const c of CLIPS) {
     const st = state[c.id];
     if (!st || (!st.rate && !st.note?.trim())) continue;
-    lines.push(`- ${c.id} (Part ${c.part}): ${st.rate ? map[st.rate] : "仅备注"}${st.note?.trim() ? " | " + st.note.trim() : ""}`);
+    lines.push(`- ${c.id}: ${st.rate ? map[st.rate] : "仅备注"}${st.note?.trim() ? " | " + st.note.trim() : ""}`);
   }
   if (lines.length === 1) lines.push("（尚未标记）");
   return lines.join("\n");
@@ -487,7 +394,7 @@ document.querySelectorAll(".chip").forEach(ch => {
     document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
     ch.classList.add("active");
     activeFilter = ch.dataset.filter;
-    renderAll();
+    renderClips();
   });
 });
 
@@ -500,12 +407,12 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
   }
 });
 document.getElementById("resetBtn").addEventListener("click", () => {
-  state = {}; saveState(); updateStat(); renderAll(); showToast("已清空");
+  state = {}; saveState(); updateStat(); renderClips(); showToast("已清空");
 });
 document.getElementById("modalSelectBtn").addEventListener("click", () => document.getElementById("modalText").select());
 document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
 
-renderRefs(); renderAll(); updateStat();
+renderClips(); updateStat();
 </script>
 </body>
 </html>
