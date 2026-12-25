@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第六轮 · Drama 3 同文案配乐同台盲测（纯顿挫精修）</title>
+<title>第七轮 · Drama 3 自然语速精修盲测（大先生 · 26–29s）</title>
 <style>
   :root {
     --bg: #0e1015;
@@ -109,6 +109,10 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12px;
     padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
   }
+  .rank {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 11px;
+    padding: 2px 6px; border-radius: 6px; background: rgba(192, 132, 252, 0.16); color: var(--accent);
+  }
   .archetype { font-weight: 700; font-size: 13.8px; }
   .badges { display: flex; flex-wrap: wrap; gap: 4px; }
   .badge { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
@@ -164,43 +168,46 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>第六轮 · Drama 3 同文案配乐同台盲测（纯顿挫精修）</h1>
+    <h1>第七轮 · Drama 3 自然语速精修盲测（大先生 · 26–29s）</h1>
     <p class="sub">
-      已彻底踢掉 <code>IndexTTS-2.5</code>。本轮<strong>只出同一段文字</strong>（<code>达先生，我知天高任鸟飞……</code>），全部 8 条 <code>Drama 3</code> 候选已配好从原片干净去人声提取的<strong>同款 BGM</strong>（1.4s 前奏 + <code>-11.5 dB</code> 配乐比例 + 统一 <code>-18.0 LUFS</code> 响度），每张卡同时保留<strong>配乐同台版</strong>和<strong>纯干声版</strong>。
+      已彻底修复第 6 轮的<strong>「做作 / 朗诵腔 / 拖到 36–40s」</strong>和<strong>错别字「达先生 → 大先生」</strong>。
+      全部换用 <code>4.3–4.5 字/秒</code> 自然语速的可商用参考音频，去掉堆叠的 <code>……</code> 与慢拍标签；混音重做 <strong>去低频浑浊 EQ + 立体声阻尼房间微混响（Side-Mid ≈ -24 dB，贴合原片 -24.7 dB）+ UVR 零残声伴奏（-10.0 dB，1.5 dB 轻柔闪避）+ 1.65s 前奏/尾奏</strong>，全部两遍 <code>-18.0 LUFS / -1.5 dBFS</code> 256k MP3。
     </p>
     <div class="callout">
-      <strong>实耳复核重点：</strong>
-      ① 8/8 条零念出标签、零漏词、零卡顿；伴奏用 <code>UVR-MDX-NET-Inst_HQ_3</code> 提取，零原片人声残留。<br/>
-      ② 重点盲听 <strong><code>R6-07</code>（真人 F005 母带 + 标点微顿）</strong>、<strong><code>R6-08</code>（真人 F005 母带 + 中文微顿）</strong> 与 <strong><code>R6-04</code>（V04 午夜丝绒 + 诗意慢拍）</strong> 的「<strong>我知…… / 也知……</strong>」顿挫感。
+      <strong>独立实耳复核已通过（12 进 7，淘汰全部 &gt;30s 或拖沓版本）：</strong>
+      ① 7/7 条准确发音<strong>「大先生」</strong>、零念出标签、零漏词卡顿、零 BGM 人声重影；<br/>
+      ② 重点盲听 <strong><code>#1 R7-08</code>（自然顿挫冠军 · 29.2s）</strong>、<strong><code>#2 R7-05</code>（原片节奏双胞胎 · 27.56s vs 27.61s）</strong> 与 <strong><code>#3 R7-01</code>（真人 F005 沉稳女中低音 · 28.8s）</strong>。
     </div>
   </header>
 
   <div class="toolbar">
     <div class="filters">
-      <button class="chip active" data-filter="all">全部候选 (8)</button>
-      <button class="chip" data-filter="winner">重点推荐 (3)</button>
-      <button class="chip" data-filter="F005_SAD">真人母带 F005 (2)</button>
-      <button class="chip" data-filter="V04">V04 午夜丝绒 (4)</button>
-      <button class="chip" data-filter="V02">V02 易碎微沙 (2)</button>
+      <button class="chip active" data-filter="all">全部入选 (7)</button>
+      <button class="chip" data-filter="winner">Top 3 推荐 (3)</button>
+      <button class="chip" data-filter="V03_TW">V03 温润微台 (3)</button>
+      <button class="chip" data-filter="B02_F005">B02 真人 F005 (1)</button>
+      <button class="chip" data-filter="V05_ACHE">V05 清澈真挚 (2)</button>
+      <button class="chip" data-filter="V01_VELVET">V01 丝绒微沙 (1)</button>
     </div>
     <div class="actions">
-      <span class="stat" id="summaryStat">已标记: 0/8</span>
+      <span class="stat" id="summaryStat">已标记: 0/7</span>
       <button class="copy-btn" id="copyBtn">复制评价</button>
       <button class="reset-btn" id="resetBtn">清空</button>
     </div>
   </div>
 
   <div class="section-title">1. 原片对照（研究参照 · 非商用）</div>
-  <p class="section-desc">原片已拉齐 <code>-18.0 LUFS</code>；下方纯伴奏供核验零人声残留。</p>
+  <p class="section-desc">原片 <code>27.61s</code>（纯人声 <code>24.29s</code> + <code>1.68s</code> 前奏 + <code>1.64s</code> 尾奏），已拉齐 <code>-18.0 LUFS</code>。</p>
   <div class="grid" id="refGrid"></div>
 
-  <div class="section-title">2. Drama 3 第 6 轮 · 8 条同文案配乐同台对比</div>
-  <p class="section-desc">主播放器 = <strong>配乐同台版</strong>（与原片同款 BGM + 1.4s 前奏）；副播放器 = <strong>纯干声版</strong>（只听咬字、呼吸与顿挫）。</p>
+  <div class="section-title">2. Drama 3 第 7 轮 · 7 条实耳精选（按综合排名 #1 → #7）</div>
+  <p class="section-desc">主播放器 = <strong>配乐同台版</strong>（声场融合 + UVR 同款 BGM + 1.65s 前奏）；副播放器 = <strong>纯干声版</strong>（无混响，专听咬字、微顿与呼吸）。</p>
   <div class="grid" id="candGrid"></div>
 
   <footer>
     版权说明：<code>REF-BILI</code> 与提取的 <code>REF-BGM</code> 仅用于本轮研究耳感同台对照，<strong>严禁入库或商用</strong>。
-    <code>V02/V04</code>（VoxCPM2 原创，Apache-2.0）与 <code>F005_SAD</code>（CSEMOTIONS 真人棚录，Apache-2.0）均为可商用参考音色。
+    <code>V01/V03/V05</code>（VoxCPM2 Voice Design，Apache-2.0）与 <code>B02_F005</code>（VoxCPM2 + ATH-MaaS/CSEMOTIONS female005，Apache-2.0）均为可商用参考音色。
+    已淘汰第 7 轮中 &gt;30s 偏慢及被支配的 5 条废片（<code>r7_02/03/04/06/07</code>），保留最干净的 7 条供盲听拍板。
   </footer>
 </div>
 
@@ -222,94 +229,85 @@ const REFS = [
     id: "REF-BILI", badge: "研究对照 · 非商用", badgeCls: "b-warn",
     archetype: "B 站原片 BV1RAUSzPEwX（Mellow Saxophone）",
     src: "clips/ref_bili.mp3",
-    spec: "27.6s · -18.0 LUFS · 含原配乐与混响",
-    review: "重点听开头「我知—天高任鸟飞，也知—话说三遍淡如水」的顿挫拖腔。"
+    spec: "27.61s（人声 24.29s） · -18.0 LUFS · Side-Mid -24.7 dB",
+    review: "基准：自然克制的「大先生」→「我知—天高任鸟飞，也知—话说三遍淡如水」，无装腔朗诵感。"
   },
   {
     id: "REF-BGM", badge: "UVR 去人声检验", badgeCls: "b-blue",
     archetype: "原片提取纯伴奏（UVR-MDX-NET-Inst_HQ_3）",
     src: "clips/ref_bgm_bed.mp3",
-    spec: "27.6s · 零人声残留 · 供同台混音",
-    review: "已替代上一版有残声的 HDemucs，实耳复核零人声重影。"
+    spec: "27.61s · 零人声残留 · 供第 7 轮同台混音",
+    review: "本轮混音按人声活跃 RMS 动态对齐 -10.0 dB，并加 1.5 dB 轻柔闪避让弦乐在停顿处呼吸。"
   }
 ];
 
 const CANDIDATES = [
   {
-    id: "R6-07", ref: "F005_SAD", winner: true,
-    archetype: "★ 重点推荐 · 真人母带 F005 + 纯标点顿挫",
-    bgmSrc: "clips/bgm_r6_07_f005_punct.mp3",
-    drySrc: "clips/dry_r6_07_f005_punct.mp3",
-    spec: "39.8s（干声 36.6s） · RTF 2.86x",
-    prompt: "达先生……我知，天高任鸟飞；也知，话说三遍，淡如水。所以从此，便是人生南北多歧路，君向潇湘，我向秦。只是这一生冗长……一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该，不会再相见了。从此山高路远……我都祝福你。",
-    review: "换上 48kHz 真人棚录悲伤母带后，「我知 / 也知 / 淡如水」的微顿与语气起伏明显更像真人。"
+    id: "R7-08", rank: "#1", ref: "V03_TW", winner: true,
+    archetype: "★ 综合最佳 · V03 温润微台 + 顿号微顿（take 2, t=0.95）",
+    bgmSrc: "clips/bgm_r7_08_v03_duncuob_t95_b.mp3",
+    drySrc: "clips/dry_r7_08_v03_duncuob_t95_b.mp3",
+    spec: "配乐 29.17s（干声 25.87s · 3.32 字/秒） · Side-Mid -24.6 dB · RTF 2.77x",
+    prompt: "大先生，我知、天高任鸟飞，也知、话说三遍淡如水。所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
+    review: "实耳 #1：最自然灵动的微顿——「我知（微顿）～天高任鸟飞，也知（微顿）～话说三遍淡如水」，「君向潇湘我向秦」一气呵成；「难免哽咽」克制真诚，干声极干净，与伴奏融为一体。"
   },
   {
-    id: "R6-08", ref: "F005_SAD", winner: true,
-    archetype: "★ 重点推荐 · 真人母带 F005 + 中文微顿标签",
-    bgmSrc: "clips/bgm_r6_08_f005_zh.mp3",
-    drySrc: "clips/dry_r6_08_f005_zh.mp3",
-    spec: "40.6s（干声 37.4s） · RTF 2.89x",
-    prompt: "[轻声慢读，克制深情] 达先生…… [微顿] 我知，天高任鸟飞；也知，话说三遍淡如水。[轻缓气口] 所以从此，便是人生南北多歧路，君向潇湘，我向秦。[短暂停顿] 只是这一生冗长，一想到我再难与你逢见，[微微哽咽] 难免哽咽。[轻柔放缓] 人生路漫漫，我们应该不会再相见了。从此山高路远，[温柔祝福] 我都祝福你。",
-    review: "真人母带叠加中文气口提示，克制细腻，全程零念出标签。"
+    id: "R7-05", rank: "#2", ref: "V03_TW", winner: true,
+    archetype: "★ 节奏双胞胎 · V03 温润微台 + 纯净直读（t=0.85）",
+    bgmSrc: "clips/bgm_r7_05_v03_clean_t85.mp3",
+    drySrc: "clips/dry_r7_05_v03_clean_t85.mp3",
+    spec: "配乐 27.56s（干声 24.26s · 3.55 字/秒） · Side-Mid -24.0 dB · RTF 3.10x",
+    prompt: "大先生，我知天高任鸟飞，也知话说三遍淡如水，所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
+    review: "实耳 #2：总长 27.56s 与原片 27.61s 仅差 0.05 秒！像熟人轻声倾诉一样松弛自然、干声零瑕疵；「我知/也知」走顺畅连读，顿挫比 #1 柔和。"
   },
   {
-    id: "R6-04", ref: "V04", winner: true,
-    archetype: "★ 重点推荐 · V04 午夜丝绒 + 诗意慢拍",
-    bgmSrc: "clips/bgm_r6_04_v04_poetic.mp3",
-    drySrc: "clips/dry_r6_04_v04_poetic.mp3",
-    spec: "40.0s（干声 36.7s） · RTF 3.13x",
-    prompt: "[intimate, melancholic, slow deliberate pacing] 达先生。[short pause] 我知……天高任鸟飞；也知……话说三遍，淡如水。[pause] 所以从此便是，人生南北多歧路，君向潇湘……我向秦。[short pause] 只是这一生，冗长；一想到我再难与你逢见，[choking up softly] 难免哽咽。[pause] 人生路漫漫，我们应该，不会再相见了。[softly] 从此山高路远，我都，祝福你。",
-    review: "V04 组顿挫拉得最开的一条：「达先生。」「我知……」「也知……」「君向潇湘……我向秦」节奏极有戏剧感。"
+    id: "R7-01", rank: "#3", ref: "B02_F005", winner: true,
+    archetype: "★ 沉稳女中低音 · B02 真人 F005 + 纯净直读（t=0.85）",
+    bgmSrc: "clips/bgm_r7_01_b02_clean_t85.mp3",
+    drySrc: "clips/dry_r7_01_b02_clean_t85.mp3",
+    spec: "配乐 28.78s（干声 25.48s · 3.38 字/秒） · Side-Mid -24.1 dB · RTF 3.00x",
+    prompt: "大先生，我知天高任鸟飞，也知话说三遍淡如水，所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
+    review: "实耳 #3：唯一非台腔的沉稳温厚女中低音（保留 CSEMOTIONS female005 声线），干声干净耐听、节奏舒服（28.78s）；走顺畅叙事流而非锐利顿挫。"
   },
   {
-    id: "R6-03", ref: "V04", winner: false,
-    archetype: "V04 午夜丝绒 + 中文微顿标签",
-    bgmSrc: "clips/bgm_r6_03_v04_zh.mp3",
-    drySrc: "clips/dry_r6_03_v04_zh.mp3",
-    spec: "35.9s（干声 32.7s） · RTF 2.99x",
-    prompt: "[轻声慢读，克制深情] 达先生…… [微顿] 我知，天高任鸟飞；也知，话说三遍淡如水。[轻缓气口] 所以从此，便是人生南北多歧路，君向潇湘，我向秦。[短暂停顿] 只是这一生冗长，一想到我再难与你逢见，[微微哽咽] 难免哽咽。[轻柔放缓] 人生路漫漫，我们应该不会再相见了。从此山高路远，[温柔祝福] 我都祝福你。",
-    review: "去掉了上一轮刻意的大叹气，整体干净克制、零瑕疵。"
+    id: "R7-09", rank: "#4", ref: "V03_TW", winner: false,
+    archetype: "最克制平稳 · V03 温润微台 + [calmly, naturally]（t=0.95）",
+    bgmSrc: "clips/bgm_r7_09_v03_calm_t95.mp3",
+    drySrc: "clips/dry_r7_09_v03_calm_t95.mp3",
+    spec: "配乐 29.48s（干声 26.18s · 3.28 字/秒） · Side-Mid -24.7 dB · RTF 2.82x",
+    prompt: "[calmly, naturally] 大先生，我知，天高任鸟飞，也知，话说三遍淡如水。所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
+    review: "实耳 #4：已确认零念出英文标签；情绪最内敛平稳，「我知，/ 也知，」逗号停顿比 #1 顿号略宽一点，完全无戏剧化做作感。"
   },
   {
-    id: "R6-02", ref: "V04", winner: false,
-    archetype: "V04 午夜丝绒 + 英文微顿标签",
-    bgmSrc: "clips/bgm_r6_02_v04_en.mp3",
-    drySrc: "clips/dry_r6_02_v04_en.mp3",
-    spec: "37.4s（干声 34.1s） · RTF 2.82x",
-    prompt: "[softly, slowly] 达先生…… [short pause] 我知，天高任鸟飞；也知，话说三遍淡如水。[gentle exhale] 所以从此，便是人生南北多歧路，君向潇湘，我向秦。[pause] 只是这一生冗长，一想到我再难与你逢见，[voice trembling slightly] 难免哽咽。[softly] 人生路漫漫，我们应该不会再相见了。从此山高路远，[warmly, tenderly] 我都祝福你。",
-    review: "轻柔稳当的英文微顿对照版。"
+    id: "R7-11", rank: "#5", ref: "V05_ACHE", winner: false,
+    archetype: "清澈年轻 + 锐利顿挫 · V05 清澈真挚 + 顿号微顿（t=0.95）",
+    bgmSrc: "clips/bgm_r7_11_v05_duncuob_t95.mp3",
+    drySrc: "clips/dry_r7_11_v05_duncuob_t95.mp3",
+    spec: "配乐 25.91s（干声 22.61s · 3.80 字/秒） · Side-Mid -24.2 dB · RTF 3.87x",
+    prompt: "大先生，我知、天高任鸟飞，也知、话说三遍淡如水。所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
+    review: "实耳 #5：干声极干净，「我知、/ 也知、」微顿利落，「君向潇湘我向秦」连贯；音色偏清亮年轻、比原片快约 1.7s，少一丝微醺暮色感。"
   },
   {
-    id: "R6-01", ref: "V04", winner: false,
-    archetype: "V04 午夜丝绒 + 纯标点顿挫（无标签对照）",
-    bgmSrc: "clips/bgm_r6_01_v04_punct.mp3",
-    drySrc: "clips/dry_r6_01_v04_punct.mp3",
-    spec: "35.1s（干声 31.9s） · RTF 2.96x",
-    prompt: "达先生……我知，天高任鸟飞；也知，话说三遍，淡如水。所以从此，便是人生南北多歧路，君向潇湘，我向秦。只是这一生冗长……一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该，不会再相见了。从此山高路远……我都祝福你。",
-    review: "只靠标点就能拉出「我知，/ 也知，」停顿，可与 R6-04 对比标签增益。"
+    id: "R7-10", rank: "#6", ref: "V05_ACHE", winner: false,
+    archetype: "利落紧凑 · V05 清澈真挚 + 逗号顿挫（t=0.85）",
+    bgmSrc: "clips/bgm_r7_10_v05_duncuo_t85.mp3",
+    drySrc: "clips/dry_r7_10_v05_duncuo_t85.mp3",
+    spec: "配乐 26.42s（干声 23.12s · 3.72 字/秒） · Side-Mid -23.8 dB · RTF 3.89x",
+    prompt: "大先生，我知，天高任鸟飞，也知，话说三遍淡如水。所以从此便是人生南北多歧路，君向潇湘，我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
+    review: "实耳 #6：26.42s 贴近原片时长，干声干净、逗号断句（含「君向潇湘，我向秦」）清晰；音色更明亮、断句略偏利落跳跃。"
   },
   {
-    id: "R6-06", ref: "V02", winner: false,
-    archetype: "V02 易碎微沙 + 诗意慢拍（temp=0.92）",
-    bgmSrc: "clips/bgm_r6_06_v02_poetic.mp3",
-    drySrc: "clips/dry_r6_06_v02_poetic.mp3",
-    spec: "39.1s（干声 35.9s） · RTF 2.87x",
-    prompt: "[intimate, melancholic, slow deliberate pacing] 达先生。[short pause] 我知……天高任鸟飞；也知……话说三遍，淡如水。[pause] 所以从此便是，人生南北多歧路，君向潇湘……我向秦。[short pause] 只是这一生，冗长；一想到我再难与你逢见，[choking up softly] 难免哽咽。[pause] 人生路漫漫，我们应该，不会再相见了。[softly] 从此山高路远，我都，祝福你。",
-    review: "更年轻脆弱一点的 V02 微沙底色 + 慢拍断句。"
-  },
-  {
-    id: "R6-05", ref: "V02", winner: false,
-    archetype: "V02 易碎微沙 + 英文微顿标签",
-    bgmSrc: "clips/bgm_r6_05_v02_en.mp3",
-    drySrc: "clips/dry_r6_05_v02_en.mp3",
-    spec: "38.8s（干声 35.6s） · RTF 2.86x",
-    prompt: "[softly, slowly] 达先生…… [short pause] 我知，天高任鸟飞；也知，话说三遍淡如水。[gentle exhale] 所以从此，便是人生南北多歧路，君向潇湘，我向秦。[pause] 只是这一生冗长，一想到我再难与你逢见，[voice trembling slightly] 难免哽咽。[softly] 人生路漫漫，我们应该不会再相见了。从此山高路远，[warmly, tenderly] 我都祝福你。",
-    review: "0:08–0:09 仍带一声较明显轻叹，可供对比喜好。"
+    id: "R7-12", rank: "#7", ref: "V01_VELVET", winner: false,
+    archetype: "微沙贴耳（配乐向） · V01 丝绒微沙 + 顿号微顿（t=0.85）",
+    bgmSrc: "clips/bgm_r7_12_v01_duncuob_t85.mp3",
+    drySrc: "clips/dry_r7_12_v01_duncuob_t85.mp3",
+    spec: "配乐 25.84s（干声 22.54s · 3.82 字/秒） · Side-Mid -24.4 dB · RTF 2.80x",
+    prompt: "大先生，我知、天高任鸟飞，也知、话说三遍淡如水。所以从此便是人生南北多歧路，君向潇湘我向秦。只是这一生冗长，一想到我再难与你逢见，难免哽咽。人生路漫漫，我们应该不会再相见了。从此山高路远，我都祝福你。",
+    review: "实耳 #7：配乐版温润微沙、贴耳动情；诚实提示：纯干声在 00:01 / 03 / 08 / 13 处能听到较明显的快吸气声，干听略赶。"
   }
 ];
 
-const STORE_KEY = "vh_r6_ratings_v1";
+const STORE_KEY = "vh_r7_ratings_v1";
 let state = {};
 try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
 let activeFilter = "all";
@@ -351,6 +349,13 @@ function renderRefs() {
   }
 }
 
+function refBadgeHtml(ref) {
+  if (ref === "B02_F005") return `<span class="badge b-ok">真人 F005</span>`;
+  if (ref === "V03_TW") return `<span class="badge b-blue">V03 微台</span>`;
+  if (ref === "V05_ACHE") return `<span class="badge b-accent">V05 清澈</span>`;
+  return `<span class="badge b-warn">${ref}</span>`;
+}
+
 function renderCands() {
   const grid = document.getElementById("candGrid");
   grid.innerHTML = "";
@@ -360,30 +365,29 @@ function renderCands() {
     const st = state[c.id] || {};
     const card = document.createElement("div");
     card.className = "card" + (c.winner ? " winner" : "") + (st.rate ? ` rated-${st.rate}` : "");
-    const refBadge = c.ref === "F005_SAD" ? `<span class="badge b-ok">真人 F005</span>` : `<span class="badge b-accent">${c.ref}</span>`;
     card.innerHTML = `
       <div class="card-head">
-        <div class="title-row"><span class="cid">${c.id}</span><span class="archetype">${c.archetype}</span></div>
-        <div class="badges">${refBadge}${c.winner ? `<span class="badge b-accent">★ 推荐</span>` : ""}</div>
+        <div class="title-row"><span class="rank">${c.rank}</span><span class="cid">${c.id}</span><span class="archetype">${c.archetype}</span></div>
+        <div class="badges">${refBadgeHtml(c.ref)}${c.winner ? `<span class="badge b-accent">★ Top 3</span>` : ""}</div>
       </div>
       <div class="meta">${c.spec}</div>
       <div class="audio-box">
-        <div class="audio-label"><span>配乐同台版（+1.4s 前奏 / 同款 BGM）</span><span class="subtag">-18.0 LUFS</span></div>
+        <div class="audio-label"><span>配乐同台版（+1.65s 前奏 / 微混响融入 / -10dB BGM）</span><span class="subtag">-18.0 LUFS</span></div>
         <audio controls preload="none" src="${c.bgmSrc}"></audio>
       </div>
       <div class="audio-box">
-        <div class="audio-label"><span>纯干声版（只听顿挫与呼吸）</span><span class="subtag">-18.0 LUFS</span></div>
+        <div class="audio-label"><span>纯干声版（无混响，专听咬字与顿挫）</span><span class="subtag">-18.0 LUFS</span></div>
         <audio controls preload="none" src="${c.drySrc}"></audio>
       </div>
       <p class="quote">${c.prompt}</p>
       <p class="review">${c.review}</p>
       <div class="controls-row">
         <div class="rate-group">
-          <button class="rate ${st.rate==='love'?'active-love':''}" data-r="love">👍 最接近/喜欢</button>
+          <button class="rate ${st.rate==='love'?'active-love':''}" data-r="love">👍 定案/最喜欢</button>
           <button class="rate ${st.rate==='maybe'?'active-maybe':''}" data-r="maybe">🤔 还差一点</button>
           <button class="rate ${st.rate==='drop'?'active-drop':''}" data-r="drop">👎 淘汰</button>
         </div>
-        <input class="note" type="text" placeholder="备注（比如哪个字顿挫还不够）" value="${(st.note||'').replace(/"/g,'&quot;')}" />
+        <input class="note" type="text" placeholder="备注（如：语气/顿挫/音色感受）" value="${(st.note||'').replace(/"/g,'&quot;')}" />
       </div>
     `;
     card.querySelectorAll("audio").forEach(bindAudio);
@@ -410,12 +414,12 @@ function updateStat() {
 }
 
 function buildReport() {
-  const map = { love: "👍喜欢", maybe: "🤔差一点", drop: "👎淘汰" };
-  const lines = ["【第六轮 Drama 3 同文案配乐同台盲测结果】"];
+  const map = { love: "👍定案/喜欢", maybe: "🤔差一点", drop: "👎淘汰" };
+  const lines = ["【第七轮 Drama 3 自然语速精修盲测结果】"];
   for (const c of CANDIDATES) {
     const st = state[c.id];
     if (!st || (!st.rate && !st.note?.trim())) continue;
-    lines.push(`- ${c.id} (${c.ref}): ${st.rate ? map[st.rate] : "仅备注"}${st.note?.trim() ? " | " + st.note.trim() : ""}`);
+    lines.push(`- ${c.rank} ${c.id} (${c.ref}): ${st.rate ? map[st.rate] : "仅备注"}${st.note?.trim() ? " | " + st.note.trim() : ""}`);
   }
   if (lines.length === 1) lines.push("（尚未标记）");
   return lines.join("\n");
