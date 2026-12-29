@@ -3,435 +3,553 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>B02_F005 英文 1.06× 四路同台听检（纯中文已定 M1 纯 1.02×）</title>
+<title>NeuTTS Mini 1 本地评测听检（C1–C6 内置 + b02_f005 克隆）</title>
 <style>
   :root {
-    --bg: #0e1015;
-    --surface: #161922;
-    --surface-2: #1f2431;
-    --border: #2c3344;
-    --text: #eef1f6;
-    --muted: #98a2b3;
-    --accent: #c084fc;
-    --ok: #22c55e;
-    --ok-bg: rgba(34, 197, 94, 0.14);
-    --pink: #fb7185;
-    --pink-bg: rgba(251, 113, 133, 0.16);
-    --warn: #f59e0b;
-    --warn-bg: rgba(245, 158, 11, 0.14);
-    --blue: #38bdf8;
-    --blue-bg: rgba(56, 189, 248, 0.14);
+    --bg: #0e1015; --surface: #161922; --surface-2: #1f2431; --border: #2c3344;
+    --text: #eef1f6; --muted: #98a2b3; --accent: #c084fc;
+    --ok: #22c55e; --ok-bg: rgba(34,197,94,.14);
+    --bad: #fb7185; --bad-bg: rgba(251,113,133,.16);
+    --warn: #f59e0b; --warn-bg: rgba(245,158,11,.14);
+    --blue: #38bdf8; --blue-bg: rgba(56,189,248,.14);
   }
   @media (prefers-color-scheme: light) {
     :root {
-      --bg: #f8f5f2;
-      --surface: #ffffff;
-      --surface-2: #f3eee9;
-      --border: #e1d8cf;
-      --text: #1f1a17;
-      --muted: #6c6159;
-      --accent: #7e22ce;
-      --ok: #15803d;
-      --ok-bg: rgba(22, 163, 74, 0.10);
-      --pink: #be123c;
-      --pink-bg: rgba(244, 63, 94, 0.12);
-      --warn: #b45309;
-      --warn-bg: rgba(245, 158, 11, 0.12);
-      --blue: #0369a1;
-      --blue-bg: rgba(3, 105, 161, 0.10);
+      --bg: #f8f5f2; --surface: #ffffff; --surface-2: #f3eee9; --border: #e1d8cf;
+      --text: #1f1a17; --muted: #6c6159; --accent: #7e22ce;
+      --ok: #15803d; --ok-bg: rgba(22,163,74,.10);
+      --bad: #be123c; --bad-bg: rgba(244,63,94,.12);
+      --warn: #b45309; --warn-bg: rgba(245,158,11,.12);
+      --blue: #0369a1; --blue-bg: rgba(3,105,161,.10);
     }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
   }
-  .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 14px 64px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 14px 64px; }
   header {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 18px;
   }
-  h1 { margin: 0 0 6px; font-size: 19px; font-weight: 700; }
+  h1 { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
   .sub { margin: 0; color: var(--muted); font-size: 13px; }
   .sub strong { color: var(--text); }
-  .kpi-row {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 9px;
-    margin-top: 12px;
-  }
+  .kpi-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .kpi {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 9px 11px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--muted);
   }
-  .kpi .k { font-size: 11px; color: var(--muted); }
-  .kpi .v { font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 2px; }
-  .kpi .s { font-size: 10.8px; color: var(--ok); margin-top: 1px; }
-  .callout {
-    margin-top: 10px; padding: 9px 12px; border-radius: 10px;
-    background: var(--surface-2); border-left: 3px solid var(--ok);
-    font-size: 12.2px; color: var(--muted);
-  }
-  .callout strong { color: var(--text); }
-  .toolbar {
-    position: sticky; top: 8px; z-index: 20;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 10px 12px; margin-bottom: 16px;
-    display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-  }
-  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
-  button.chip {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
-    padding: 5px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
-  }
-  button.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
-  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .stat { font-size: 12px; color: var(--muted); }
-  button.copy-btn {
-    border: 1px solid var(--accent); background: var(--accent); color: #fff;
-    padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
-  }
-  button.reset-btn {
-    border: 1px solid var(--border); background: transparent; color: var(--muted);
-    padding: 5px 9px; border-radius: 8px; font-size: 11.5px; cursor: pointer;
-  }
-  .section-title { margin: 22px 0 6px; font-size: 16px; font-weight: 700; }
-  .section-desc { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
-  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .kpi b { color: var(--text); }
+  section { margin-bottom: 22px; }
+  h2 { font-size: 15px; margin: 0 0 10px; padding-left: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 780px) { .grid { grid-template-columns: 1fr 1fr; } }
   .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-    padding: 14px; display: flex; flex-direction: column; gap: 9px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 8px;
   }
-  .card.en { border-color: rgba(56, 189, 248, 0.5); }
-  .card.zhen { border-color: rgba(192, 132, 252, 0.45); }
-  .card.zh { border-color: rgba(34, 197, 94, 0.5); }
-  .card.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .cid {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 12px;
-    padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cat { font-weight: 700; font-size: 13px; margin-right: 6px; }
+  .voice { font-size: 12px; color: var(--muted); }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .badge.ok { color: var(--ok); background: var(--ok-bg); }
+  .badge.warn { color: var(--warn); background: var(--warn-bg); }
+  .badge.bad { color: var(--bad); background: var(--bad-bg); }
+  .badge.blue { color: var(--blue); background: var(--blue-bg); }
+  .text { font-size: 13.5px; color: var(--text); }
+  audio { width: 100%; height: 36px; }
+  .card-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+  .metrics { white-space: nowrap; }
+  .metrics b { color: var(--text); }
+  details {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 15px; margin-top: 10px;
   }
-  .archetype { font-weight: 700; font-size: 14px; }
-  .badge { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
-  .b-ok { background: var(--ok-bg); color: var(--ok); }
-  .b-blue { background: var(--blue-bg); color: var(--blue); }
-  .b-accent { background: rgba(192, 132, 252, 0.16); color: var(--accent); }
-  .quote {
-    margin: 0; font-size: 12px; color: var(--muted);
-    background: var(--surface-2); border-radius: 8px; padding: 7px 10px;
+  summary { cursor: pointer; font-weight: 600; font-size: 13.5px; }
+  pre {
+    background: var(--surface-2); padding: 12px; border-radius: 8px;
+    overflow-x: auto; font-size: 12px; line-height: 1.45; margin: 10px 0 0;
   }
-  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-  .grid1 { display: grid; grid-template-columns: 1fr; gap: 9px; }
-  @media (max-width: 1020px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .grid4 { grid-template-columns: 1fr; } }
-  .arm-box {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 8px 9px; display: flex; flex-direction: column; gap: 5px;
-  }
-  .arm-box.rec { border-color: var(--ok); box-shadow: 0 0 0 1px rgba(34,197,94,0.32) inset; }
-  .arm-box.locked { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.06); }
-  .arm-box.arm-playing { border-color: var(--accent); background: rgba(192, 132, 252, 0.08); }
-  .arm-head { font-size: 11.8px; font-weight: 700; }
-  .arm-meta { font-size: 10.7px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  audio { width: 100%; height: 34px; border-radius: 8px; }
-  .review { font-size: 12px; color: var(--text); margin: 0; }
-  .pick-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  button.pick {
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
-    padding: 4px 9px; border-radius: 7px; font-size: 11.5px; cursor: pointer;
-  }
-  button.pick.active-orig, button.pick.active-m102_pure { background: var(--blue-bg); color: var(--blue); border-color: var(--blue); font-weight: 600; }
-  button.pick.active-e106_pure { background: rgba(192,132,252,0.16); color: var(--accent); border-color: var(--accent); font-weight: 600; }
-  button.pick.active-e106_soft { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); font-weight: 600; }
-  button.pick.active-t108 { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); font-weight: 600; }
-  input.note {
-    flex: 1; min-width: 140px; background: var(--surface-2); border: 1px solid var(--border);
-    color: var(--text); border-radius: 7px; padding: 5px 8px; font-size: 11.5px;
-  }
-  footer {
-    margin-top: 22px; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 14px; font-size: 11.8px; color: var(--muted);
-  }
-  .toast {
-    position: fixed; bottom: 18px; right: 18px; background: var(--text); color: var(--bg);
-    padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50;
-  }
-  .toast.show { opacity: 1; }
-  .modal-bg {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-    z-index: 60; align-items: center; justify-content: center; padding: 16px;
-  }
-  .modal-bg.open { display: flex; }
-  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; width: min(520px, 100%); }
-  .modal textarea { width: 100%; height: 160px; margin: 8px 0; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-family: ui-monospace, monospace; font-size: 11.5px; }
+  footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>B02_F005 英文 1.06× 四路同台听检 · 纯中文已锁定 <code>M1 纯 1.02×</code></h1>
-    <p class="sub">
-      全部纯参考音频驱动（<strong>零 API <code>speed</code> 变速、零 EQ、零压缩、零混响</strong>，<code>48 kHz</code> 单声道 <code>-18.0 LUFS / LRA 14.0</code>）。
-      两条 <code>1.06×</code> 新档位均实测 <strong><code>F0 +0.00%</code> 零变调</strong>：<strong><code>E1 纯 1.06×</code></strong>（不动原停顿，对应已锁定的 <code>M1</code>）与 <strong><code>E2 轻收停顿 + 1.06×</code></strong>（只收 <code>&gt;480ms → 380ms</code>）。
-    </p>
+    <h1>neuphonic/neutts-mini-1 试听评测（C1–C6 内置 + b02_f005 克隆）</h1>
+    <p class="sub">纯本地 CPU 实测（24 kHz mono）：工程与速度极强，但中文<strong>长句漏词（10）</strong>、<strong>科技混说吞尾（08）</strong>及<strong>跨语克隆幻觉+截断（12）</strong>明显；不替代 MOSS-TTS-Nano 蒸馏主线，可作为纯英/海外多语备选。</p>
     <div class="kpi-row">
-      <div class="kpi"><div class="k">纯中文已锁定（M1 m102_pure）</div><div class="v">12.26s · 4.48 c/s</div><div class="s">纯 1.02× 不动停顿 · cos 0.9975</div></div>
-      <div class="kpi"><div class="k">纯 1.06×（e106_pure）</div><div class="v">11.81s · F0 +0.00%</div><div class="s">cos(Orig)=0.9913 · EN 2.36–2.61 w/s</div></div>
-      <div class="kpi"><div class="k">★ 轻收停顿+1.06×（e106_soft）</div><div class="v">10.13s · F0 +0.00%</div><div class="s">EN 恒定 ~156 wpm (2.60–2.62 w/s) ★</div></div>
-      <div class="kpi"><div class="k">紧凑 A 1.08×（t108 对照）</div><div class="v">9.09s · EN 2.72–3.00</div><div class="s">用于直观感受 1.06× 慢多少</div></div>
-    </div>
-    <div class="callout">
-      <strong>独立实耳总评（全部 18 条零爆音 / 零卡顿 / 零变调 / 零中式口音 / CAM++ 0.921–0.962）：</strong>
-      <strong><code>E2 轻收停顿 + 1.06×</code> 是最稳的黄金中档</strong>——英文朗读 <code>2.62 w/s</code>、闲聊 <code>2.60 w/s</code> 高度统一（~156 wpm），比 <code>T1</code> 从容柔和，又比 <code>Orig</code>/<code>E1</code> 明快；<code>E1 纯 1.06×</code> 则最贴近已锁定的 <code>M1</code> 舒缓呼吸感。
+      <div class="kpi">模型 <b>78.5 MB Q8_0</b></div>
+      <div class="kpi">TTFS <b>34–92 ms</b></div>
+      <div class="kpi">RTF <b>0.050–0.072</b></div>
+      <div class="kpi">输出 <b>24 kHz mono</b></div>
+      <div class="kpi">b02_zh.mtv <b>305 KB</b></div>
+      <div class="kpi">协议 <b>NeuTTS Open 1.1 (&lt;$1M/yr)</b></div>
+      <div class="kpi">峰值 RSS <b>471.9 MB</b></div>
     </div>
   </header>
-
-  <div class="toolbar">
-    <div class="filters">
-      <button class="chip active" data-filter="all">全部 (6 组)</button>
-      <button class="chip" data-filter="en">纯英文 4 路 (2)</button>
-      <button class="chip" data-filter="zhen">中英混读 4 路 (2)</button>
-      <button class="chip" data-filter="zh">纯中文已定 (2)</button>
+  <section><h2>参考原音（对照组）</h2><div class='grid'>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">参考原音</span>
+          <span class="voice">b02_f005_ref_m102_pure (24 kHz mono)</span>
+        </div>
+        <span class="badge blue">原音基准</span>
+      </div>
+      <div class="text">嗯，你刚才停在那一页的时候我也在想这件事，其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/00_ref_b02_f005_m102_24k.wav"></audio>
+      <div class="card-foot">
+        <span class="note">用于克隆 b02_zh.mtv（305 KB）的温暖自然女声原音</span>
+        <span class="metrics">时长 <b>12.26 s</b></span>
+      </div>
+    </div></div></section><section><h2>一、内置中文默认音色（language=&quot;zh&quot;）</h2><div class='grid'>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C1 短句</span>
+          <span class="voice">builtin(zh default)</span>
+        </div>
+        <span class="badge ok">清晰自然</span>
+      </div>
+      <div class="text">好，我们继续往下看。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/01_builtin_zh_c1.wav"></audio>
+      <div class="card-foot">
+        <span class="note">咬字清楚、反应极快（TTFS 48.6 ms）</span>
+        <span class="metrics">TTFS <b>48.6 ms</b> · 时长 <b>1.5 s</b> · RTF <b>0.0724</b></span>
+      </div>
     </div>
-    <div class="actions">
-      <span class="stat" id="summaryStat">已投票: 0/4</span>
-      <button class="copy-btn" id="copyBtn">复制结论</button>
-      <button class="reset-btn" id="resetBtn">清空</button>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C2 日常中文</span>
+          <span class="voice">builtin(zh default)</span>
+        </div>
+        <span class="badge ok">良好</span>
+      </div>
+      <div class="text">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/02_builtin_zh_c2.wav"></audio>
+      <div class="card-foot">
+        <span class="note">完整无漏字、无明显电音</span>
+        <span class="metrics">TTFS <b>45.0 ms</b> · 时长 <b>8.02 s</b> · RTF <b>0.0575</b></span>
+      </div>
     </div>
-  </div>
-
-  <div class="section-title">1. 纯英文 4 路同台（置顶重点听：原版 → 纯 1.06× → 轻收停顿+1.06× → 紧凑 A 1.08×）</div>
-  <p class="section-desc">绿框 = 独立实耳推荐甜点；点击任意播放器自动暂停其他。</p>
-  <div class="stack" id="enStack"></div>
-
-  <div class="section-title">2. 中英混读 4 路同台（M1 纯 1.02× → 纯 1.06× → 轻收停顿+1.06× → 紧凑 A 1.08×）</div>
-  <p class="section-desc">直接对比 <code>C3</code> 是跟随纯中文用 <code>M1</code>，还是用 <code>E1/E2</code> 稍微提一点英文顺滑度。</p>
-  <div class="stack" id="zhenStack"></div>
-
-  <div class="section-title">3. 纯中文基准（已锁定 <code>M1 纯 1.02× 不动停顿</code>）</div>
-  <p class="section-desc">供你顺耳核对中英文整体语速与音色统一感。</p>
-  <div class="stack" id="zhStack"></div>
-
-  <footer>
-    工程备注：本轮 `en106` 出现 1 次 GPU 1 无害 allocator 重试（0 失败），正式开跑全量 Wave 0–9 前将把 <code>tts_engine</code> 显存占比从 <code>0.825</code> 微调至 <code>0.815</code> 确保全夜 0 重试。拍板后即可立即开跑！
-  </footer>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C3 中英混说</span>
+          <span class="voice">builtin(zh default)</span>
+        </div>
+        <span class="badge ok">良好</span>
+      </div>
+      <div class="text">我们今天来拆解 Transformer 里的 Attention 机制，以及它在 Reading Partner 里的具体落地方式。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/03_builtin_zh_c3_cs.wav"></audio>
+      <div class="card-foot">
+        <span class="note">Transformer / Attention / Reading Partner 均读出且语流不断</span>
+        <span class="metrics">TTFS <b>34.2 ms</b> · 时长 <b>5.7 s</b> · RTF <b>0.0504</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C4 数字日期</span>
+          <span class="voice">builtin(zh default)</span>
+        </div>
+        <span class="badge ok">很强</span>
+      </div>
+      <div class="text">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/04_builtin_zh_c4_num.wav"></audio>
+      <div class="card-foot">
+        <span class="note">日期、时间、美元、百分比、千位数全部正确</span>
+        <span class="metrics">TTFS <b>48.9 ms</b> · 时长 <b>11.5 s</b> · RTF <b>0.0576</b></span>
+      </div>
+    </div></div></section><section><h2>二、克隆 b02_zh 音色（b02_zh.mtv，language=&quot;zh&quot;）</h2><div class='grid'>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C1 短句</span>
+          <span class="voice">b02_zh (cloned)</span>
+        </div>
+        <span class="badge ok">不错</span>
+      </div>
+      <div class="text">嗯，这个问题问得很准，我们慢慢说。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/05_b02zh_c1.wav"></audio>
+      <div class="card-foot">
+        <span class="note">咬字清楚；音色相似度中等偏上，响度略低</span>
+        <span class="metrics">TTFS <b>81.2 ms</b> · 时长 <b>3.48 s</b> · RTF <b>0.071</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C2 日常中文</span>
+          <span class="voice">b02_zh (cloned)</span>
+        </div>
+        <span class="badge ok">良好</span>
+      </div>
+      <div class="text">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/06_b02zh_c2.wav"></audio>
+      <div class="card-foot">
+        <span class="note">完整无漏字、停顿自然，略带朗读腔</span>
+        <span class="metrics">TTFS <b>74.7 ms</b> · 时长 <b>8.68 s</b> · RTF <b>0.0659</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C3 中英混说</span>
+          <span class="voice">b02_zh (cloned)</span>
+        </div>
+        <span class="badge ok">意外不错</span>
+      </div>
+      <div class="text">我们今天来拆解 Transformer 里的 Attention 机制，以及它在 Reading Partner 里的具体落地方式。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/07_b02zh_c3_cs1.wav"></audio>
+      <div class="card-foot">
+        <span class="note">中英切换流畅，专有名词读得准</span>
+        <span class="metrics">TTFS <b>62.7 ms</b> · 时长 <b>6.04 s</b> · RTF <b>0.061</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C3 中英混说(科技)</span>
+          <span class="voice">b02_zh (cloned)</span>
+        </div>
+        <span class="badge warn">吞尾翻车</span>
+      </div>
+      <div class="text">把模型权重用 Q8_0 量化塞进 80 MB 以后，iPhone 上的 TTFS 直接压到了 19 毫秒，完全不需要连云端 API。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/08_b02zh_c3_cs2.wav"></audio>
+      <div class="card-foot">
+        <span class="note">Q8_0→Q80、MB→兆字节；句尾 API 被吞成 AP</span>
+        <span class="metrics">TTFS <b>81.4 ms</b> · 时长 <b>10.92 s</b> · RTF <b>0.0628</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C4 数字日期</span>
+          <span class="voice">b02_zh (cloned)</span>
+        </div>
+        <span class="badge ok">很强</span>
+      </div>
+      <div class="text">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/09_b02zh_c4_num.wav"></audio>
+      <div class="card-foot">
+        <span class="note">2026年12月29日 / $19.99 / 35.6% / 1024 全对</span>
+        <span class="metrics">TTFS <b>81.6 ms</b> · 时长 <b>12.84 s</b> · RTF <b>0.066</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C5 长段讲书</span>
+          <span class="voice">b02_zh (cloned)</span>
+        </div>
+        <span class="badge bad">严重漏词</span>
+      </div>
+      <div class="text">在读一本厚重的非虚构作品时，很多人容易陷入一种焦虑：总觉得自己必须记住每一个年份、每一个人名，否则就算白读了。但真正的深度阅读恰恰相反，它更像是在和作者进行一场漫长的散步。你不需要背下路边的每一棵树，只要在某个转角突然停下来，意识到原来世界还可以这样理解，这一章就已经值回票价了。</div>
+      <audio controls preload="none" src="clips/neutts_mini1/10_b02zh_c5_long.wav"></audio>
+      <div class="card-foot">
+        <span class="note">中段整句丢掉「作者进行一场漫长的散步」并停顿跳句</span>
+        <span class="metrics">TTFS <b>91.5 ms</b> · 时长 <b>25.2 s</b> · RTF <b>0.0682</b></span>
+      </div>
+    </div></div></section><section><h2>三、纯英文 A/B（内置 amelia vs 跨语克隆 b02_en）</h2><div class='grid'>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C6 纯英文</span>
+          <span class="voice">amelia (builtin)</span>
+        </div>
+        <span class="badge ok">优秀</span>
+      </div>
+      <div class="text">The most striking thing about this chapter is how quietly it reframes the entire argument, turning a dry historical footnote into a sharp lens on modern decision-making.</div>
+      <audio controls preload="none" src="clips/neutts_mini1/11_builtin_en_c6.wav"></audio>
+      <div class="card-foot">
+        <span class="note">内置英文 amelia 自然清晰，达可上线水准</span>
+        <span class="metrics">TTFS <b>104.8 ms</b> · 时长 <b>10.44 s</b> · RTF <b>0.0502</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <span class="cat">C6 纯英文</span>
+          <span class="voice">b02_en (cloned)</span>
+        </div>
+        <span class="badge bad">幻觉+截断</span>
+      </div>
+      <div class="text">The most striking thing about this chapter is how quietly it reframes the entire argument, turning a dry historical footnote into a sharp lens on modern decision-making.</div>
+      <audio controls preload="none" src="clips/neutts_mini1/12_b02en_c6.wav"></audio>
+      <div class="card-foot">
+        <span class="note">开头冒出「first take」且句尾被截断（参考音为中文）</span>
+        <span class="metrics">TTFS <b>86.4 ms</b> · 时长 <b>8.06 s</b> · RTF <b>0.0598</b></span>
+      </div>
+    </div></div></section>
+  <details>
+    <summary>展开词级时间戳样例（infer_with_words）</summary>
+    <pre>{
+  &quot;zh&quot;: [
+    {
+      &quot;text&quot;: &quot;zhe4&quot;,
+      &quot;start&quot;: 0.0,
+      &quot;end&quot;: 0.16
+    },
+    {
+      &quot;text&quot;: &quot;ben3&quot;,
+      &quot;start&quot;: 0.16,
+      &quot;end&quot;: 0.34
+    },
+    {
+      &quot;text&quot;: &quot;shu1&quot;,
+      &quot;start&quot;: 0.34,
+      &quot;end&quot;: 0.52
+    },
+    {
+      &quot;text&quot;: &quot;zui4&quot;,
+      &quot;start&quot;: 0.52,
+      &quot;end&quot;: 0.74
+    },
+    {
+      &quot;text&quot;: &quot;da3&quot;,
+      &quot;start&quot;: 0.74,
+      &quot;end&quot;: 0.88
+    },
+    {
+      &quot;text&quot;: &quot;dong4&quot;,
+      &quot;start&quot;: 0.88,
+      &quot;end&quot;: 1.06
+    },
+    {
+      &quot;text&quot;: &quot;ren2&quot;,
+      &quot;start&quot;: 1.06,
+      &quot;end&quot;: 1.2
+    },
+    {
+      &quot;text&quot;: &quot;de&quot;,
+      &quot;start&quot;: 1.2,
+      &quot;end&quot;: 1.3
+    },
+    {
+      &quot;text&quot;: &quot;di4&quot;,
+      &quot;start&quot;: 1.3,
+      &quot;end&quot;: 1.46
+    },
+    {
+      &quot;text&quot;: &quot;fang1,&quot;,
+      &quot;start&quot;: 1.46,
+      &quot;end&quot;: 1.76
+    },
+    {
+      &quot;text&quot;: &quot;zai4&quot;,
+      &quot;start&quot;: 1.98,
+      &quot;end&quot;: 2.16
+    },
+    {
+      &quot;text&quot;: &quot;yu2&quot;,
+      &quot;start&quot;: 2.16,
+      &quot;end&quot;: 2.3
+    },
+    {
+      &quot;text&quot;: &quot;zuo4&quot;,
+      &quot;start&quot;: 2.3,
+      &quot;end&quot;: 2.52
+    },
+    {
+      &quot;text&quot;: &quot;zhe3&quot;,
+      &quot;start&quot;: 2.52,
+      &quot;end&quot;: 2.76
+    },
+    {
+      &quot;text&quot;: &quot;bing4&quot;,
+      &quot;start&quot;: 2.76,
+      &quot;end&quot;: 3.0
+    },
+    {
+      &quot;text&quot;: &quot;mei2&quot;,
+      &quot;start&quot;: 3.0,
+      &quot;end&quot;: 3.12
+    },
+    {
+      &quot;text&quot;: &quot;you3&quot;,
+      &quot;start&quot;: 3.12,
+      &quot;end&quot;: 3.28
+    },
+    {
+      &quot;text&quot;: &quot;ji2&quot;,
+      &quot;start&quot;: 3.28,
+      &quot;end&quot;: 3.46
+    },
+    {
+      &quot;text&quot;: &quot;zhe&quot;,
+      &quot;start&quot;: 3.46,
+      &quot;end&quot;: 3.6
+    },
+    {
+      &quot;text&quot;: &quot;gei3&quot;,
+      &quot;start&quot;: 3.6,
+      &quot;end&quot;: 3.76
+    }
+  ],
+  &quot;zh_en&quot;: [
+    {
+      &quot;text&quot;: &quot;wo3&quot;,
+      &quot;start&quot;: 0.0,
+      &quot;end&quot;: 0.16
+    },
+    {
+      &quot;text&quot;: &quot;men&quot;,
+      &quot;start&quot;: 0.16,
+      &quot;end&quot;: 0.34
+    },
+    {
+      &quot;text&quot;: &quot;jin1&quot;,
+      &quot;start&quot;: 0.34,
+      &quot;end&quot;: 0.52
+    },
+    {
+      &quot;text&quot;: &quot;tian1&quot;,
+      &quot;start&quot;: 0.52,
+      &quot;end&quot;: 0.74
+    },
+    {
+      &quot;text&quot;: &quot;lai2&quot;,
+      &quot;start&quot;: 0.74,
+      &quot;end&quot;: 0.92
+    },
+    {
+      &quot;text&quot;: &quot;chai1&quot;,
+      &quot;start&quot;: 0.92,
+      &quot;end&quot;: 1.12
+    },
+    {
+      &quot;text&quot;: &quot;jie3&quot;,
+      &quot;start&quot;: 1.12,
+      &quot;end&quot;: 1.24
+    },
+    {
+      &quot;text&quot;: &quot;Transformer&quot;,
+      &quot;start&quot;: 1.24,
+      &quot;end&quot;: 1.86
+    },
+    {
+      &quot;text&quot;: &quot;li3&quot;,
+      &quot;start&quot;: 1.86,
+      &quot;end&quot;: 2.0
+    },
+    {
+      &quot;text&quot;: &quot;de&quot;,
+      &quot;start&quot;: 2.0,
+      &quot;end&quot;: 2.12
+    },
+    {
+      &quot;text&quot;: &quot;Attention&quot;,
+      &quot;start&quot;: 2.12,
+      &quot;end&quot;: 2.6
+    },
+    {
+      &quot;text&quot;: &quot;ji1&quot;,
+      &quot;start&quot;: 2.6,
+      &quot;end&quot;: 2.8
+    },
+    {
+      &quot;text&quot;: &quot;zhi4.&quot;,
+      &quot;start&quot;: 2.8,
+      &quot;end&quot;: 3.1
+    }
+  ],
+  &quot;en&quot;: [
+    {
+      &quot;text&quot;: &quot;It&quot;,
+      &quot;start&quot;: 0.0,
+      &quot;end&quot;: 0.16
+    },
+    {
+      &quot;text&quot;: &quot;costs&quot;,
+      &quot;start&quot;: 0.18,
+      &quot;end&quot;: 0.68
+    },
+    {
+      &quot;text&quot;: &quot;nineteen&quot;,
+      &quot;start&quot;: 0.68,
+      &quot;end&quot;: 1.24
+    },
+    {
+      &quot;text&quot;: &quot;dollars,&quot;,
+      &quot;start&quot;: 1.24,
+      &quot;end&quot;: 1.84
+    },
+    {
+      &quot;text&quot;: &quot;and&quot;,
+      &quot;start&quot;: 2.04,
+      &quot;end&quot;: 2.22
+    },
+    {
+      &quot;text&quot;: &quot;ninety&quot;,
+      &quot;start&quot;: 2.22,
+      &quot;end&quot;: 2.64
+    },
+    {
+      &quot;text&quot;: &quot;nine&quot;,
+      &quot;start&quot;: 2.64,
+      &quot;end&quot;: 2.96
+    },
+    {
+      &quot;text&quot;: &quot;cents&quot;,
+      &quot;start&quot;: 2.96,
+      &quot;end&quot;: 3.3
+    },
+    {
+      &quot;text&quot;: &quot;on&quot;,
+      &quot;start&quot;: 3.32,
+      &quot;end&quot;: 3.5
+    },
+    {
+      &quot;text&quot;: &quot;twenty&quot;,
+      &quot;start&quot;: 3.5,
+      &quot;end&quot;: 3.86
+    },
+    {
+      &quot;text&quot;: &quot;ninth&quot;,
+      &quot;start&quot;: 3.86,
+      &quot;end&quot;: 4.16
+    },
+    {
+      &quot;text&quot;: &quot;of&quot;,
+      &quot;start&quot;: 4.16,
+      &quot;end&quot;: 4.26
+    },
+    {
+      &quot;text&quot;: &quot;December,&quot;,
+      &quot;start&quot;: 4.3,
+      &quot;end&quot;: 4.88
+    },
+    {
+      &quot;text&quot;: &quot;twenty&quot;,
+      &quot;start&quot;: 5.1,
+      &quot;end&quot;: 5.44
+    },
+    {
+      &quot;text&quot;: &quot;twenty&quot;,
+      &quot;start&quot;: 5.46,
+      &quot;end&quot;: 5.82
+    },
+    {
+      &quot;text&quot;: &quot;six.&quot;,
+      &quot;start&quot;: 5.82,
+      &quot;end&quot;: 6.28
+    }
+  ]
+}</pre>
+  </details>
+  <footer>注：同一时间仅播放一条音频，点播新条会自动暂停上一条。历史听检版本仍保留在仓库 clips/ 目录中。</footer>
 </div>
-
-<div class="toast" id="toast">已复制到剪贴板</div>
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <strong style="font-size:13.5px;">复制下面结果发回对话：</strong>
-    <textarea id="modalText" readonly></textarea>
-    <div style="display:flex;justify-content:flex-end;gap:8px;">
-      <button class="copy-btn" id="modalSelectBtn">全选</button>
-      <button class="reset-btn" id="modalCloseBtn">关闭</button>
-    </div>
-  </div>
-</div>
-
 <script>
-const GROUPS = [
-  {
-    id: "eg_en_book", lang: "en", cols: 4, votable: true, badge: "纯英文 · 文学朗读", badgeCls: "b-blue",
-    title: "纯英文书页朗读（C6, t=0.80, p=0.85）",
-    text: "When evening settles over an old library, the quiet feels less like silence and more like a room full of patient voices waiting to be heard again.",
-    review: "E2 轻收+1.06×（10.31s, 2.62 w/s, cos 0.948）与 E1 纯 1.06×（10.36s, 2.61 w/s, cos 0.953）都很温润耐听，明显比 T1（9.01s, 3.00 w/s）从容舒服。",
-    arms: [
-      { key: "orig", label: "原版 1.00×", src: "clips/eg_en_book.mp3", meta: "10.91s · 2.47 w/s · 1.00× · cos 0.964", rec: false },
-      { key: "e106_pure", label: "纯 1.06× (E1)", src: "clips/eg_en_book_e106_pure.mp3", meta: "10.36s · 2.61 w/s · 1.05× · cos 0.953", rec: false },
-      { key: "e106_soft", label: "★ 轻收+1.06× (E2)", src: "clips/eg_en_book_e106_soft.mp3", meta: "10.31s · 2.62 w/s · 1.06× · cos 0.948", rec: true },
-      { key: "t108", label: "紧凑 A 1.08×", src: "clips/eg_en_book_t108.mp3", meta: "9.01s · 3.00 w/s · 1.21× · cos 0.936", rec: false }
-    ]
-  },
-  {
-    id: "eg_en_chat", lang: "en", cols: 4, votable: true, badge: "纯英文 · 自然闲聊", badgeCls: "b-blue",
-    title: "纯英文共读对话（C6, t=0.85, p=0.88）",
-    text: "Honestly, I love that passage too. The author sounds completely calm on the surface, yet you can feel how much thought went into every single line.",
-    review: "实耳推荐 E2 轻收+1.06×（9.98s, 2.60 w/s）：与朗读 2.62 w/s 保持一致黄金速度 ~156 wpm，既不拖也不赶！E1 纯 1.06×（2.36 w/s）更悠闲。",
-    arms: [
-      { key: "orig", label: "原版 1.00×", src: "clips/eg_en_chat.mp3", meta: "11.75s · 2.21 w/s · 1.00× · cos 0.941", rec: false },
-      { key: "e106_pure", label: "纯 1.06× (E1)", src: "clips/eg_en_chat_e106_pure.mp3", meta: "11.01s · 2.36 w/s · 1.07× · cos 0.945", rec: false },
-      { key: "e106_soft", label: "★ 轻收+1.06× (E2)", src: "clips/eg_en_chat_e106_soft.mp3", meta: "9.98s · 2.60 w/s · 1.18× · cos 0.940", rec: true },
-      { key: "t108", label: "紧凑 A 1.08×", src: "clips/eg_en_chat_t108.mp3", meta: "9.57s · 2.72 w/s · 1.23× · cos 0.921", rec: false }
-    ]
-  },
-  {
-    id: "eg_zhen_tech", lang: "zhen", cols: 4, votable: true, badge: "中英混读 · 非虚构", badgeCls: "b-accent",
-    title: "中英术语切换（flow / attention, C3, t=0.85, p=0.88）",
-    text: "书里其实一直在区分两种阅读状态。一种是完全进入 flow 的心流，你根本察觉不到时间在走；另一种则是碎片化的 attention，眼睛明明扫完了整页，合上书却什么都没留下。",
-    review: "E2（4.48 c/s, cos 0.961）干脆顺畅；E1（4.05 c/s, cos 0.962）与已锁定 M1（3.97 c/s）体感几乎无缝。",
-    arms: [
-      { key: "m102_pure", label: "纯 1.02× (M1)", src: "clips/eg_zhen_tech_m102_pure.mp3", meta: "16.63s · 3.97 c/s · 1.04× · cos 0.961", rec: false },
-      { key: "e106_pure", label: "纯 1.06× (E1)", src: "clips/eg_zhen_tech_e106_pure.mp3", meta: "16.30s · 4.05 c/s · 1.06× · cos 0.962", rec: false },
-      { key: "e106_soft", label: "★ 轻收+1.06× (E2)", src: "clips/eg_zhen_tech_e106_soft.mp3", meta: "14.72s · 4.48 c/s · 1.17× · cos 0.961", rec: true },
-      { key: "t108", label: "紧凑 A 1.08×", src: "clips/eg_zhen_tech_t108.mp3", meta: "13.47s · 4.90 c/s · 1.28× · cos 0.945", rec: false }
-    ]
-  },
-  {
-    id: "eg_zhen_book", lang: "zhen", cols: 4, votable: true, badge: "中英混读 · 书评", badgeCls: "b-accent",
-    title: "中英文学混读（deep work / slow reading / speed, C3, t=0.85, p=0.88）",
-    text: "我觉得作者对 deep work 和 slow reading 的对比特别精准，真正的理解不是靠 speed 堆出来的，而是你在合上书之后，脑海里还能留住多少清晰的画面。",
-    review: "E1（4.17 c/s, cos 0.951）温润舒展，E2（4.44 c/s）略轻快，均位于 M1 与 T1 之间的舒服区间。",
-    arms: [
-      { key: "m102_pure", label: "纯 1.02× (M1)", src: "clips/eg_zhen_book_m102_pure.mp3", meta: "12.77s · 4.23 c/s · 1.08× · cos 0.944", rec: false },
-      { key: "e106_pure", label: "纯 1.06× (E1)", src: "clips/eg_zhen_book_e106_pure.mp3", meta: "12.96s · 4.17 c/s · 1.06× · cos 0.951", rec: false },
-      { key: "e106_soft", label: "★ 轻收+1.06× (E2)", src: "clips/eg_zhen_book_e106_soft.mp3", meta: "12.17s · 4.44 c/s · 1.13× · cos 0.929", rec: true },
-      { key: "t108", label: "紧凑 A 1.08×", src: "clips/eg_zhen_book_t108.mp3", meta: "11.38s · 4.75 c/s · 1.21× · cos 0.945", rec: false }
-    ]
-  },
-  {
-    id: "eg_zh_book", lang: "zh", cols: 1, votable: false, badge: "已锁定 · M1 纯 1.02×", badgeCls: "b-ok",
-    title: "纯中文书页朗读（基准参考）",
-    text: "翻开这一章的时候，窗外的天刚擦黑。很多人读到这里，都会以为作者只是在怀念一座老城，其实仔细看就会发现，他真正想留住的，是那些曾经让你慢下来、认真看过一眼的寻常午后。",
-    review: "已锁定用于纯中文 C1/C2/C4/C5，保留原始呼吸与温度。",
-    arms: [
-      { key: "m102_pure", label: "✓ 已锁定 · 纯 1.02× (M1)", src: "clips/eg_zh_book_m102_pure.mp3", meta: "17.88s · 4.14 c/s · 1.04× · cos 0.973", locked: true }
-    ]
-  },
-  {
-    id: "eg_zh_chat", lang: "zh", cols: 1, votable: false, badge: "已锁定 · M1 纯 1.02×", badgeCls: "b-ok",
-    title: "纯中文共读对话（基准参考）",
-    text: "你刚划的那一段我也特别有共鸣。说真的，第一次读到这儿的时候我愣了一下，作者平时写得那么克制，没想到最后这一句居然这么戳人。",
-    review: "已锁定用于纯中文 C1/C2/C4/C5，自然松弛像对面朋友。",
-    arms: [
-      { key: "m102_pure", label: "✓ 已锁定 · 纯 1.02× (M1)", src: "clips/eg_zh_chat_m102_pure.mp3", meta: "12.17s · 4.60 c/s · 1.06× · cos 0.958", locked: true }
-    ]
-  }
-];
-
-const STORE_KEY = "d3_b02_en106_v1";
-let state = {};
-try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch {}
-let activeFilter = "all";
-
-function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
-}
-function stopOthers(cur) {
-  document.querySelectorAll("audio").forEach(a => { if (a !== cur) a.pause(); });
-  document.querySelectorAll(".card").forEach(c => c.classList.remove("playing"));
-  document.querySelectorAll(".arm-box").forEach(b => b.classList.remove("arm-playing"));
-  if (cur) {
-    cur.closest(".card")?.classList.add("playing");
-    cur.closest(".arm-box")?.classList.add("arm-playing");
-  }
-}
-function bindAudio(el) {
-  el.addEventListener("play", () => stopOthers(el));
-  el.addEventListener("pause", () => {
-    el.closest(".card")?.classList.remove("playing");
-    el.closest(".arm-box")?.classList.remove("arm-playing");
-  });
-  el.addEventListener("ended", () => {
-    el.closest(".card")?.classList.remove("playing");
-    el.closest(".arm-box")?.classList.remove("arm-playing");
-  });
-}
-
-function renderGroup(g) {
-  const st = state[g.id] || {};
-  const card = document.createElement("div");
-  card.className = "card " + g.lang;
-  const armsHtml = g.arms.map(a => `
-    <div class="arm-box ${a.rec ? 'rec' : ''} ${a.locked ? 'locked' : ''}">
-      <div class="arm-head"><span>${a.label}</span></div>
-      <div class="arm-meta">${a.meta}</div>
-      <audio controls preload="none" src="${a.src}"></audio>
-    </div>
-  `).join("");
-  const picksHtml = g.votable ? `
-    <div class="pick-row">
-      ${g.arms.map(a => `<button class="pick ${st.pick===a.key?'active-'+a.key:''}" data-p="${a.key}">选 ${a.label.replace('★ ','')}</button>`).join("")}
-      <input class="note" type="text" placeholder="备注（如：语速/呼吸感受）" value="${(st.note||'').replace(/"/g,'&quot;')}" />
-    </div>
-  ` : "";
-  card.innerHTML = `
-    <div class="card-head">
-      <div class="title-row"><span class="cid">${g.id}</span><span class="archetype">${g.title}</span></div>
-      <span class="badge ${g.badgeCls}">${g.badge}</span>
-    </div>
-    <p class="quote">${g.text}</p>
-    <div class="${g.cols === 4 ? 'grid4' : 'grid1'}">${armsHtml}</div>
-    <p class="review">${g.review}</p>
-    ${picksHtml}
-  `;
-  card.querySelectorAll("audio").forEach(bindAudio);
-  if (g.votable) {
-    card.querySelectorAll("button.pick").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const p = btn.dataset.p;
-        state[g.id] = state[g.id] || {};
-        state[g.id].pick = state[g.id].pick === p ? undefined : p;
-        saveState(); updateStat(); render();
-      });
+  document.addEventListener('play', function(e) {
+    document.querySelectorAll('audio').forEach(function(a) {
+      if (a !== e.target) a.pause();
     });
-    card.querySelector("input.note").addEventListener("input", e => {
-      state[g.id] = state[g.id] || {};
-      state[g.id].note = e.target.value;
-      saveState(); updateStat();
-    });
-  }
-  return card;
-}
-
-function render() {
-  const map = { en: "enStack", zhen: "zhenStack", zh: "zhStack" };
-  Object.values(map).forEach(id => document.getElementById(id).innerHTML = "");
-  for (const g of GROUPS) {
-    if (activeFilter !== "all" && g.lang !== activeFilter) continue;
-    document.getElementById(map[g.lang]).appendChild(renderGroup(g));
-  }
-}
-
-function updateStat() {
-  const v = GROUPS.filter(g => g.votable);
-  const n = v.filter(g => state[g.id]?.pick || state[g.id]?.note?.trim()).length;
-  document.getElementById("summaryStat").textContent = `已投票: ${n}/${v.length}`;
-}
-
-function buildReport() {
-  const names = { orig: "原版 1.00×", m102_pure: "纯 1.02× (M1)", e106_pure: "纯 1.06× (E1)", e106_soft: "轻收+1.06× (E2)", t108: "紧凑 A 1.08× (T1)" };
-  const lines = ["【B02_F005 英文 1.06× 四路同台听检结论（纯中文已定 M1 纯 1.02×）】"];
-  for (const g of GROUPS.filter(x => x.votable)) {
-    const st = state[g.id];
-    if (!st || (!st.pick && !st.note?.trim())) continue;
-    lines.push(`- ${g.id} (${g.lang}): ${st.pick ? names[st.pick] : "仅备注"}${st.note?.trim() ? " | " + st.note.trim() : ""}`);
-  }
-  if (lines.length === 1) lines.push("（尚未投票）");
-  return lines.join("\n");
-}
-
-document.querySelectorAll(".chip").forEach(ch => {
-  ch.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
-    ch.classList.add("active");
-    activeFilter = ch.dataset.filter;
-    render();
-  });
-});
-
-document.getElementById("copyBtn").addEventListener("click", async () => {
-  const text = buildReport();
-  try { await navigator.clipboard.writeText(text); showToast("已复制到剪贴板"); }
-  catch {
-    document.getElementById("modalText").value = text;
-    document.getElementById("modalBg").classList.add("open");
-  }
-});
-document.getElementById("resetBtn").addEventListener("click", () => {
-  state = {}; saveState(); updateStat(); render(); showToast("已清空");
-});
-document.getElementById("modalSelectBtn").addEventListener("click", () => document.getElementById("modalText").select());
-document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
-
-render(); updateStat();
+  }, true);
 </script>
 </body>
 </html>
