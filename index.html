@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NeuTTS Mini 1 本地评测听检（C1–C6 内置 + b02_f005 克隆）</title>
+<title>NeuTTS Mini 1 工程修复版 — 完整长讲书试听 &amp; A/B 对比</title>
 <style>
   :root {
     --bg: #0e1015; --surface: #161922; --surface-2: #1f2431; --border: #2c3344;
@@ -26,7 +26,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.5;
+    background: var(--bg); color: var(--text); line-height: 1.55;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 14px 64px; }
   header {
@@ -42,507 +42,202 @@
     border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--muted);
   }
   .kpi b { color: var(--text); }
-  section { margin-bottom: 22px; }
-  h2 { font-size: 15px; margin: 0 0 10px; padding-left: 2px; }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 780px) { .grid { grid-template-columns: 1fr 1fr; } }
+  section { margin-bottom: 24px; }
+  h2 { font-size: 15.5px; margin: 0 0 10px; padding-left: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 780px) { .grid.two { grid-template-columns: 1fr 1fr; } }
   .card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 8px;
+    border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
   }
+  .card.featured { border-color: rgba(56,189,248,.45); }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .cat { font-weight: 700; font-size: 13px; margin-right: 6px; }
-  .voice { font-size: 12px; color: var(--muted); }
+  .title { font-weight: 700; font-size: 14px; }
+  .submeta { font-size: 12px; color: var(--muted); }
   .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .badge.ok { color: var(--ok); background: var(--ok-bg); }
   .badge.warn { color: var(--warn); background: var(--warn-bg); }
   .badge.bad { color: var(--bad); background: var(--bad-bg); }
   .badge.blue { color: var(--blue); background: var(--blue-bg); }
-  .text { font-size: 13.5px; color: var(--text); }
-  audio { width: 100%; height: 36px; }
-  .card-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
-  .metrics { white-space: nowrap; }
-  .metrics b { color: var(--text); }
+  .text { font-size: 13.5px; color: var(--text); white-space: pre-line; }
+  audio { width: 100%; height: 38px; }
+  .foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+  .foot b { color: var(--text); }
+  .ab-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .ab-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .ab-cols { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+  @media (min-width: 780px) { .ab-cols { grid-template-columns: 1fr 1fr; } }
+  .ab-side {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .ab-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; }
   details {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 15px; margin-top: 10px;
+    border-radius: 12px; padding: 12px 16px;
   }
   summary { cursor: pointer; font-weight: 600; font-size: 13.5px; }
-  pre {
-    background: var(--surface-2); padding: 12px; border-radius: 8px;
-    overflow-x: auto; font-size: 12px; line-height: 1.45; margin: 10px 0 0;
-  }
+  .mini-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  @media (min-width: 780px) { .mini-list { grid-template-columns: 1fr 1fr; } }
   footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>neuphonic/neutts-mini-1 试听评测（C1–C6 内置 + b02_f005 克隆）</h1>
-    <p class="sub">纯本地 CPU 实测（24 kHz mono）：工程与速度极强，但中文<strong>长句漏词（10）</strong>、<strong>科技混说吞尾（08）</strong>及<strong>跨语克隆幻觉+截断（12）</strong>明显；不替代 MOSS-TTS-Nano 蒸馏主线，可作为纯英/海外多语备选。</p>
+    <h1>NeuTTS Mini 1 工程修复版：完整长讲书试听 &amp; A/B 对比</h1>
+    <p class="sub">修复项：① <strong>参考音精剪至 6.5–7.5s</strong>（并换用真正纯英文 b02_f005 做英文克隆）；② <strong>逐句切分 + 静音裁边 + 句间/段间停顿</strong>；③ <strong>科技词前端规范化</strong>；④ <strong>infer_with_words 完整性重试护栏</strong>。MOSS-TTS-Nano 蒸馏线（DAG v6）仍在并行运行未受影响。</p>
     <div class="kpi-row">
-      <div class="kpi">模型 <b>78.5 MB Q8_0</b></div>
-      <div class="kpi">TTFS <b>34–92 ms</b></div>
-      <div class="kpi">RTF <b>0.050–0.072</b></div>
-      <div class="kpi">输出 <b>24 kHz mono</b></div>
-      <div class="kpi">b02_zh.mtv <b>305 KB</b></div>
+      <div class="kpi">冷加载 <b>0.175 s</b></div>
+      <div class="kpi">流式 TTFS <b>中 47.1 ms / 英 37.6 ms</b></div>
+      <div class="kpi">RTF <b>0.040–0.056</b> (18–25× 实时)</div>
+      <div class="kpi">b02_zh_6s.mtv <b>185 KB</b></div>
+      <div class="kpi">b02_en_6s.mtv <b>163 KB</b></div>
+      <div class="kpi">本轮重试 <b>0 次</b></div>
       <div class="kpi">协议 <b>NeuTTS Open 1.1 (&lt;$1M/yr)</b></div>
-      <div class="kpi">峰值 RSS <b>471.9 MB</b></div>
     </div>
   </header>
-  <section><h2>参考原音（对照组）</h2><div class='grid'>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">参考原音</span>
-          <span class="voice">b02_f005_ref_m102_pure (24 kHz mono)</span>
+
+  <section>
+    <h2>一、完整日常长讲书试听（工程修复版主力测试）</h2>
+    <div class="grid">
+      <div class="card featured">
+        <div class="card-top">
+          <div><span class="title">中文长讲书：《思考，快与慢》深度解读</span> &nbsp;<span class="submeta">b02_zh_6s.mtv · 17 句拼接 · 80.7 秒</span></div>
+          <span class="badge ok">零漏词 · 需留意夹英词</span>
         </div>
-        <span class="badge blue">原音基准</span>
-      </div>
-      <div class="text">嗯，你刚才停在那一页的时候我也在想这件事，其实作者前面埋了个特别小的伏笔，你要不要听我帮你串一下？不着急，我们慢慢聊就好。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/00_ref_b02_f005_m102_24k.wav"></audio>
-      <div class="card-foot">
-        <span class="note">用于克隆 b02_zh.mtv（305 KB）的温暖自然女声原音</span>
-        <span class="metrics">时长 <b>12.26 s</b></span>
-      </div>
-    </div></div></section><section><h2>一、内置中文默认音色（language=&quot;zh&quot;）</h2><div class='grid'>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C1 短句</span>
-          <span class="voice">builtin(zh default)</span>
+        <audio controls preload="metadata" src="clips/neutts_mini1_v2/v2_04_long_book_lecture_zh.wav"></audio>
+        <div class="foot">
+          <span><b>听感实评</b>：全篇 0:00–1:20 音色稳定、零漏句、停顿自然，所有年份数字（2011年/0.5秒/80%/3999元/899元/15秒）全部准确。仅夹杂的 3 个英文原词（System 1/System 2/anchoring）在 <code>lang=&quot;zh&quot;</code> 下略糊，需走双语切段或等自研 MOSS-TTS-Nano。</span>
+          <span>生成 <b>4.119 s</b> · RTF <b>0.051</b> · 重试 <b>0</b></span>
         </div>
-        <span class="badge ok">清晰自然</span>
+        <details style="padding:8px 12px;margin-top:4px;background:var(--surface-2)">
+          <summary style="font-size:12px">展开讲稿原文</summary>
+          <div class="text" style="margin-top:8px;font-size:13px">今天我们聊一本特别经典的书，丹尼尔卡尼曼在2011年出版的《思考，快与慢》。很多人第一次翻开它，都会被书里密密麻麻的心理学实验吓到，但其实作者整本书想告诉你的，只有一件非常贴近日常的事：我们脑子里住着两个性格完全不同的“自己”。
+
+第一个叫 System 1，也就是快思考。它像一个经验丰富的老司机，不用动脑子就能在0.5秒内做出判断：看到红灯踩刹车，听到朋友语气冷淡就知道对方不开心。生活中大概有80%以上的决定，都是它悄悄替你拍板的。第二个叫 System 2，也就是慢思考，它逻辑严密、擅长算账，但有个致命缺点——特别懒。
+
+有意思的地方来了。卡尼曼举了一个 anchoring，也就是“锚定效应”的例子：哪怕你在商场里只是先扫了一眼一件标价3999元的外套，哪怕你根本不会买，它也会悄悄改变你对旁边那件899元衬衫的价格感觉。所以真正的深度阅读，不是让你背下每一个实验编号，而是下次准备冲动下单或者急着下结论的时候，能停下来15秒，问自己一句：刚刚跳出来的答案，是快思考给的直觉，还是慢思考真的想清楚了？</div>
+        </details>
       </div>
-      <div class="text">好，我们继续往下看。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/01_builtin_zh_c1.wav"></audio>
-      <div class="card-foot">
-        <span class="note">咬字清楚、反应极快（TTFS 48.6 ms）</span>
-        <span class="metrics">TTFS <b>48.6 ms</b> · 时长 <b>1.5 s</b> · RTF <b>0.0724</b></span>
+
+      <div class="card featured">
+        <div class="card-top">
+          <div><span class="title">英文长讲书：Reading Deeply</span> &nbsp;<span class="submeta">b02_en_6s.mtv（纯英参考克隆）· 4 句 · 31.0 秒</span></div>
+          <span class="badge ok">优秀 · 可直接上线</span>
+        </div>
+        <audio controls preload="metadata" src="clips/neutts_mini1_v2/v2_05_long_book_lecture_en.wav"></audio>
+        <div class="foot">
+          <span><b>听感实评</b>：换用真正的纯英 b02_f005 参考音后，英文克隆质感惊艳，自然温暖、无漏词、无电音、停顿舒适。</span>
+          <span>生成 <b>1.251 s</b> · RTF <b>0.0403</b> · 重试 <b>0</b></span>
+        </div>
+        <details style="padding:8px 12px;margin-top:4px;background:var(--surface-2)">
+          <summary style="font-size:12px">展开讲稿原文</summary>
+          <div class="text" style="margin-top:8px;font-size:13px">One of the quietest pleasures of reading deeply is realizing that a book written decades ago is actually describing a feeling you had yesterday morning. You do not need to highlight every paragraph or memorize every date to get real value from a chapter. Think of a good lecture less like an exam review and more like walking alongside the author for fifteen minutes. Notice where they slow down, notice which question refuses to go away, and let one sharp idea travel with you into the rest of your day.</div>
+        </details>
       </div>
     </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C2 日常中文</span>
-          <span class="voice">builtin(zh default)</span>
-        </div>
-        <span class="badge ok">良好</span>
+  </section>
+
+  <section>
+    <h2>二、修复前后 1-to-1 同台 A/B 对比（上轮 3 个翻车案例）</h2>
+
+    <div class="ab-box">
+      <div class="ab-head">
+        <span class="title">案例 A（原 10）：中段长讲书（150 字）</span>
+        <span class="badge ok">彻底修好 · 零漏词</span>
       </div>
-      <div class="text">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/02_builtin_zh_c2.wav"></audio>
-      <div class="card-foot">
-        <span class="note">完整无漏字、无明显电音</span>
-        <span class="metrics">TTFS <b>45.0 ms</b> · 时长 <b>8.02 s</b> · RTF <b>0.0575</b></span>
+      <div class="text" style="font-size:12.5px;color:var(--muted)">在读一本厚重的非虚构作品时，很多人容易陷入一种焦虑：总觉得自己必须记住每一个年份、每一个人名，否则就算白读了。但真正的深度阅读恰恰相反，它更像是在和作者进行一场漫长的散步。你不需要背下路边的每一棵树，只要在某个转角突然停下来，意识到原来世界还可以这样理解，这一章就已经值回票价了。</div>
+      <div class="ab-cols">
+        <div class="ab-side">
+          <div class="ab-label"><span>修复前（12s 参考 + 整段直出）</span><span class="badge bad">丢整半句</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1/10_b02zh_c5_long.wav"></audio>
+          <div class="foot"><span>中段丢掉「作者进行一场漫长的散步」并停顿跳句</span><span>25.2 s</span></div>
+        </div>
+        <div class="ab-side">
+          <div class="ab-label"><span>修复后（7.5s 参考 + 5 句切分 + 停顿）</span><span class="badge ok">完整流畅</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_02_fix_10_c5_medium.wav"></audio>
+          <div class="foot"><span>一字不漏，包括「作者进行一场漫长的散步」</span><span>25.7 s · RTF 0.0517</span></div>
+        </div>
       </div>
     </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C3 中英混说</span>
-          <span class="voice">builtin(zh default)</span>
-        </div>
-        <span class="badge ok">良好</span>
+
+    <div class="ab-box">
+      <div class="ab-head">
+        <span class="title">案例 B（原 12）：纯英文克隆 b02_f005</span>
+        <span class="badge ok">彻底修好 · 零幻觉</span>
       </div>
-      <div class="text">我们今天来拆解 Transformer 里的 Attention 机制，以及它在 Reading Partner 里的具体落地方式。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/03_builtin_zh_c3_cs.wav"></audio>
-      <div class="card-foot">
-        <span class="note">Transformer / Attention / Reading Partner 均读出且语流不断</span>
-        <span class="metrics">TTFS <b>34.2 ms</b> · 时长 <b>5.7 s</b> · RTF <b>0.0504</b></span>
+      <div class="text" style="font-size:12.5px;color:var(--muted)">The most striking thing about this chapter is how quietly it reframes the entire argument, turning a dry historical footnote into a sharp lens on modern decision-making.</div>
+      <div class="ab-cols">
+        <div class="ab-side">
+          <div class="ab-label"><span>修复前（误用中文参考音）</span><span class="badge bad">幻觉+截断</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1/12_b02en_c6.wav"></audio>
+          <div class="foot"><span>开头冒出「first take」，句尾被整个截断</span><span>8.06 s</span></div>
+        </div>
+        <div class="ab-side">
+          <div class="ab-label"><span>修复后（纯英 6.5s b02_f005 参考）</span><span class="badge ok">清晰完整</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_03_fix_12_en_cloned.wav"></audio>
+          <div class="foot"><span>无幻觉前缀，句尾 modern decision-making 完整</span><span>10.71 s · RTF 0.0408</span></div>
+        </div>
       </div>
     </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C4 数字日期</span>
-          <span class="voice">builtin(zh default)</span>
+
+    <div class="ab-box">
+      <div class="ab-head">
+        <span class="title">案例 C（原 08）：重度科技中英混说</span>
+        <span class="badge warn">吞尾已修复 · 缩写略生硬</span>
+      </div>
+      <div class="text" style="font-size:12.5px;color:var(--muted)">把模型权重用 Q8_0 量化塞进 80 MB 以后，iPhone 上的 TTFS 直接压到了 19 毫秒，完全不需要连云端 API。</div>
+      <div class="ab-cols">
+        <div class="ab-side">
+          <div class="ab-label"><span>修复前（裸文本直出）</span><span class="badge bad">API 吞成 AP</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1/08_b02zh_c3_cs2.wav"></audio>
+          <div class="foot"><span>Q8_0→Q80、MB→兆字节、API 被吞尾截断</span><span>10.92 s</span></div>
         </div>
-        <span class="badge ok">很强</span>
-      </div>
-      <div class="text">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/04_builtin_zh_c4_num.wav"></audio>
-      <div class="card-foot">
-        <span class="note">日期、时间、美元、百分比、千位数全部正确</span>
-        <span class="metrics">TTFS <b>48.9 ms</b> · 时长 <b>11.5 s</b> · RTF <b>0.0576</b></span>
-      </div>
-    </div></div></section><section><h2>二、克隆 b02_zh 音色（b02_zh.mtv，language=&quot;zh&quot;）</h2><div class='grid'>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C1 短句</span>
-          <span class="voice">b02_zh (cloned)</span>
+        <div class="ab-side">
+          <div class="ab-label"><span>修复后（前端规范化 + 3 句切分）</span><span class="badge ok">完整不吞尾</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_01_fix_08_tech_cs.wav"></audio>
+          <div class="foot"><span>Q8点零 / 80兆 / API 均完整读出（TTFS 仍偏硬）</span><span>8.86 s · RTF 0.056</span></div>
         </div>
-        <span class="badge ok">不错</span>
-      </div>
-      <div class="text">嗯，这个问题问得很准，我们慢慢说。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/05_b02zh_c1.wav"></audio>
-      <div class="card-foot">
-        <span class="note">咬字清楚；音色相似度中等偏上，响度略低</span>
-        <span class="metrics">TTFS <b>81.2 ms</b> · 时长 <b>3.48 s</b> · RTF <b>0.071</b></span>
       </div>
     </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C2 日常中文</span>
-          <span class="voice">b02_zh (cloned)</span>
-        </div>
-        <span class="badge ok">良好</span>
+  </section>
+
+  <section>
+    <h2>三、精剪参考原音（6.5–7.5s 黄金区间）</h2>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-top"><span class="title">中文参考原音（7.47 s）</span><span class="badge blue">b02_zh_6s.mtv</span></div>
+        <audio controls preload="none" src="clips/neutts_mini1_v2/b02_f005_zh_6s_24k.wav"></audio>
+        <div class="foot"><span>嗯，你刚才停在那一页的时候我也在想这件事，其实作者前面埋了个特别小的伏笔。</span></div>
       </div>
-      <div class="text">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/06_b02zh_c2.wav"></audio>
-      <div class="card-foot">
-        <span class="note">完整无漏字、停顿自然，略带朗读腔</span>
-        <span class="metrics">TTFS <b>74.7 ms</b> · 时长 <b>8.68 s</b> · RTF <b>0.0659</b></span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C3 中英混说</span>
-          <span class="voice">b02_zh (cloned)</span>
-        </div>
-        <span class="badge ok">意外不错</span>
-      </div>
-      <div class="text">我们今天来拆解 Transformer 里的 Attention 机制，以及它在 Reading Partner 里的具体落地方式。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/07_b02zh_c3_cs1.wav"></audio>
-      <div class="card-foot">
-        <span class="note">中英切换流畅，专有名词读得准</span>
-        <span class="metrics">TTFS <b>62.7 ms</b> · 时长 <b>6.04 s</b> · RTF <b>0.061</b></span>
+      <div class="card">
+        <div class="card-top"><span class="title">纯英文参考原音（6.54 s）</span><span class="badge blue">b02_en_6s.mtv</span></div>
+        <audio controls preload="none" src="clips/neutts_mini1_v2/b02_f005_en_6s_24k.wav"></audio>
+        <div class="foot"><span>The curvature of light near black holes shows how space itself can bend like water under pressure. (来自 w00 净音频 c6_s1_005913)</span></div>
       </div>
     </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C3 中英混说(科技)</span>
-          <span class="voice">b02_zh (cloned)</span>
-        </div>
-        <span class="badge warn">吞尾翻车</span>
-      </div>
-      <div class="text">把模型权重用 Q8_0 量化塞进 80 MB 以后，iPhone 上的 TTFS 直接压到了 19 毫秒，完全不需要连云端 API。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/08_b02zh_c3_cs2.wav"></audio>
-      <div class="card-foot">
-        <span class="note">Q8_0→Q80、MB→兆字节；句尾 API 被吞成 AP</span>
-        <span class="metrics">TTFS <b>81.4 ms</b> · 时长 <b>10.92 s</b> · RTF <b>0.0628</b></span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C4 数字日期</span>
-          <span class="voice">b02_zh (cloned)</span>
-        </div>
-        <span class="badge ok">很强</span>
-      </div>
-      <div class="text">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/09_b02zh_c4_num.wav"></audio>
-      <div class="card-foot">
-        <span class="note">2026年12月29日 / $19.99 / 35.6% / 1024 全对</span>
-        <span class="metrics">TTFS <b>81.6 ms</b> · 时长 <b>12.84 s</b> · RTF <b>0.066</b></span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C5 长段讲书</span>
-          <span class="voice">b02_zh (cloned)</span>
-        </div>
-        <span class="badge bad">严重漏词</span>
-      </div>
-      <div class="text">在读一本厚重的非虚构作品时，很多人容易陷入一种焦虑：总觉得自己必须记住每一个年份、每一个人名，否则就算白读了。但真正的深度阅读恰恰相反，它更像是在和作者进行一场漫长的散步。你不需要背下路边的每一棵树，只要在某个转角突然停下来，意识到原来世界还可以这样理解，这一章就已经值回票价了。</div>
-      <audio controls preload="none" src="clips/neutts_mini1/10_b02zh_c5_long.wav"></audio>
-      <div class="card-foot">
-        <span class="note">中段整句丢掉「作者进行一场漫长的散步」并停顿跳句</span>
-        <span class="metrics">TTFS <b>91.5 ms</b> · 时长 <b>25.2 s</b> · RTF <b>0.0682</b></span>
-      </div>
-    </div></div></section><section><h2>三、纯英文 A/B（内置 amelia vs 跨语克隆 b02_en）</h2><div class='grid'>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C6 纯英文</span>
-          <span class="voice">amelia (builtin)</span>
-        </div>
-        <span class="badge ok">优秀</span>
-      </div>
-      <div class="text">The most striking thing about this chapter is how quietly it reframes the entire argument, turning a dry historical footnote into a sharp lens on modern decision-making.</div>
-      <audio controls preload="none" src="clips/neutts_mini1/11_builtin_en_c6.wav"></audio>
-      <div class="card-foot">
-        <span class="note">内置英文 amelia 自然清晰，达可上线水准</span>
-        <span class="metrics">TTFS <b>104.8 ms</b> · 时长 <b>10.44 s</b> · RTF <b>0.0502</b></span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <div>
-          <span class="cat">C6 纯英文</span>
-          <span class="voice">b02_en (cloned)</span>
-        </div>
-        <span class="badge bad">幻觉+截断</span>
-      </div>
-      <div class="text">The most striking thing about this chapter is how quietly it reframes the entire argument, turning a dry historical footnote into a sharp lens on modern decision-making.</div>
-      <audio controls preload="none" src="clips/neutts_mini1/12_b02en_c6.wav"></audio>
-      <div class="card-foot">
-        <span class="note">开头冒出「first take」且句尾被截断（参考音为中文）</span>
-        <span class="metrics">TTFS <b>86.4 ms</b> · 时长 <b>8.06 s</b> · RTF <b>0.0598</b></span>
-      </div>
-    </div></div></section>
+  </section>
+
   <details>
-    <summary>展开词级时间戳样例（infer_with_words）</summary>
-    <pre>{
-  &quot;zh&quot;: [
-    {
-      &quot;text&quot;: &quot;zhe4&quot;,
-      &quot;start&quot;: 0.0,
-      &quot;end&quot;: 0.16
-    },
-    {
-      &quot;text&quot;: &quot;ben3&quot;,
-      &quot;start&quot;: 0.16,
-      &quot;end&quot;: 0.34
-    },
-    {
-      &quot;text&quot;: &quot;shu1&quot;,
-      &quot;start&quot;: 0.34,
-      &quot;end&quot;: 0.52
-    },
-    {
-      &quot;text&quot;: &quot;zui4&quot;,
-      &quot;start&quot;: 0.52,
-      &quot;end&quot;: 0.74
-    },
-    {
-      &quot;text&quot;: &quot;da3&quot;,
-      &quot;start&quot;: 0.74,
-      &quot;end&quot;: 0.88
-    },
-    {
-      &quot;text&quot;: &quot;dong4&quot;,
-      &quot;start&quot;: 0.88,
-      &quot;end&quot;: 1.06
-    },
-    {
-      &quot;text&quot;: &quot;ren2&quot;,
-      &quot;start&quot;: 1.06,
-      &quot;end&quot;: 1.2
-    },
-    {
-      &quot;text&quot;: &quot;de&quot;,
-      &quot;start&quot;: 1.2,
-      &quot;end&quot;: 1.3
-    },
-    {
-      &quot;text&quot;: &quot;di4&quot;,
-      &quot;start&quot;: 1.3,
-      &quot;end&quot;: 1.46
-    },
-    {
-      &quot;text&quot;: &quot;fang1,&quot;,
-      &quot;start&quot;: 1.46,
-      &quot;end&quot;: 1.76
-    },
-    {
-      &quot;text&quot;: &quot;zai4&quot;,
-      &quot;start&quot;: 1.98,
-      &quot;end&quot;: 2.16
-    },
-    {
-      &quot;text&quot;: &quot;yu2&quot;,
-      &quot;start&quot;: 2.16,
-      &quot;end&quot;: 2.3
-    },
-    {
-      &quot;text&quot;: &quot;zuo4&quot;,
-      &quot;start&quot;: 2.3,
-      &quot;end&quot;: 2.52
-    },
-    {
-      &quot;text&quot;: &quot;zhe3&quot;,
-      &quot;start&quot;: 2.52,
-      &quot;end&quot;: 2.76
-    },
-    {
-      &quot;text&quot;: &quot;bing4&quot;,
-      &quot;start&quot;: 2.76,
-      &quot;end&quot;: 3.0
-    },
-    {
-      &quot;text&quot;: &quot;mei2&quot;,
-      &quot;start&quot;: 3.0,
-      &quot;end&quot;: 3.12
-    },
-    {
-      &quot;text&quot;: &quot;you3&quot;,
-      &quot;start&quot;: 3.12,
-      &quot;end&quot;: 3.28
-    },
-    {
-      &quot;text&quot;: &quot;ji2&quot;,
-      &quot;start&quot;: 3.28,
-      &quot;end&quot;: 3.46
-    },
-    {
-      &quot;text&quot;: &quot;zhe&quot;,
-      &quot;start&quot;: 3.46,
-      &quot;end&quot;: 3.6
-    },
-    {
-      &quot;text&quot;: &quot;gei3&quot;,
-      &quot;start&quot;: 3.6,
-      &quot;end&quot;: 3.76
-    }
-  ],
-  &quot;zh_en&quot;: [
-    {
-      &quot;text&quot;: &quot;wo3&quot;,
-      &quot;start&quot;: 0.0,
-      &quot;end&quot;: 0.16
-    },
-    {
-      &quot;text&quot;: &quot;men&quot;,
-      &quot;start&quot;: 0.16,
-      &quot;end&quot;: 0.34
-    },
-    {
-      &quot;text&quot;: &quot;jin1&quot;,
-      &quot;start&quot;: 0.34,
-      &quot;end&quot;: 0.52
-    },
-    {
-      &quot;text&quot;: &quot;tian1&quot;,
-      &quot;start&quot;: 0.52,
-      &quot;end&quot;: 0.74
-    },
-    {
-      &quot;text&quot;: &quot;lai2&quot;,
-      &quot;start&quot;: 0.74,
-      &quot;end&quot;: 0.92
-    },
-    {
-      &quot;text&quot;: &quot;chai1&quot;,
-      &quot;start&quot;: 0.92,
-      &quot;end&quot;: 1.12
-    },
-    {
-      &quot;text&quot;: &quot;jie3&quot;,
-      &quot;start&quot;: 1.12,
-      &quot;end&quot;: 1.24
-    },
-    {
-      &quot;text&quot;: &quot;Transformer&quot;,
-      &quot;start&quot;: 1.24,
-      &quot;end&quot;: 1.86
-    },
-    {
-      &quot;text&quot;: &quot;li3&quot;,
-      &quot;start&quot;: 1.86,
-      &quot;end&quot;: 2.0
-    },
-    {
-      &quot;text&quot;: &quot;de&quot;,
-      &quot;start&quot;: 2.0,
-      &quot;end&quot;: 2.12
-    },
-    {
-      &quot;text&quot;: &quot;Attention&quot;,
-      &quot;start&quot;: 2.12,
-      &quot;end&quot;: 2.6
-    },
-    {
-      &quot;text&quot;: &quot;ji1&quot;,
-      &quot;start&quot;: 2.6,
-      &quot;end&quot;: 2.8
-    },
-    {
-      &quot;text&quot;: &quot;zhi4.&quot;,
-      &quot;start&quot;: 2.8,
-      &quot;end&quot;: 3.1
-    }
-  ],
-  &quot;en&quot;: [
-    {
-      &quot;text&quot;: &quot;It&quot;,
-      &quot;start&quot;: 0.0,
-      &quot;end&quot;: 0.16
-    },
-    {
-      &quot;text&quot;: &quot;costs&quot;,
-      &quot;start&quot;: 0.18,
-      &quot;end&quot;: 0.68
-    },
-    {
-      &quot;text&quot;: &quot;nineteen&quot;,
-      &quot;start&quot;: 0.68,
-      &quot;end&quot;: 1.24
-    },
-    {
-      &quot;text&quot;: &quot;dollars,&quot;,
-      &quot;start&quot;: 1.24,
-      &quot;end&quot;: 1.84
-    },
-    {
-      &quot;text&quot;: &quot;and&quot;,
-      &quot;start&quot;: 2.04,
-      &quot;end&quot;: 2.22
-    },
-    {
-      &quot;text&quot;: &quot;ninety&quot;,
-      &quot;start&quot;: 2.22,
-      &quot;end&quot;: 2.64
-    },
-    {
-      &quot;text&quot;: &quot;nine&quot;,
-      &quot;start&quot;: 2.64,
-      &quot;end&quot;: 2.96
-    },
-    {
-      &quot;text&quot;: &quot;cents&quot;,
-      &quot;start&quot;: 2.96,
-      &quot;end&quot;: 3.3
-    },
-    {
-      &quot;text&quot;: &quot;on&quot;,
-      &quot;start&quot;: 3.32,
-      &quot;end&quot;: 3.5
-    },
-    {
-      &quot;text&quot;: &quot;twenty&quot;,
-      &quot;start&quot;: 3.5,
-      &quot;end&quot;: 3.86
-    },
-    {
-      &quot;text&quot;: &quot;ninth&quot;,
-      &quot;start&quot;: 3.86,
-      &quot;end&quot;: 4.16
-    },
-    {
-      &quot;text&quot;: &quot;of&quot;,
-      &quot;start&quot;: 4.16,
-      &quot;end&quot;: 4.26
-    },
-    {
-      &quot;text&quot;: &quot;December,&quot;,
-      &quot;start&quot;: 4.3,
-      &quot;end&quot;: 4.88
-    },
-    {
-      &quot;text&quot;: &quot;twenty&quot;,
-      &quot;start&quot;: 5.1,
-      &quot;end&quot;: 5.44
-    },
-    {
-      &quot;text&quot;: &quot;twenty&quot;,
-      &quot;start&quot;: 5.46,
-      &quot;end&quot;: 5.82
-    },
-    {
-      &quot;text&quot;: &quot;six.&quot;,
-      &quot;start&quot;: 5.82,
-      &quot;end&quot;: 6.28
-    }
-  ]
-}</pre>
+    <summary>展开第一轮原始评测音频（01–12 完整保留）</summary>
+    <div class="mini-list">
+      <div class="ab-side"><div class="ab-label"><span>01 内置中文 C1</span></div><audio controls preload="none" src="clips/neutts_mini1/01_builtin_zh_c1.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>02 内置中文 C2</span></div><audio controls preload="none" src="clips/neutts_mini1/02_builtin_zh_c2.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>03 内置中文混说 C3</span></div><audio controls preload="none" src="clips/neutts_mini1/03_builtin_zh_c3_cs.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>04 内置中文数字 C4</span></div><audio controls preload="none" src="clips/neutts_mini1/04_builtin_zh_c4_num.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>05 克隆 b02_zh C1</span></div><audio controls preload="none" src="clips/neutts_mini1/05_b02zh_c1.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>06 克隆 b02_zh C2</span></div><audio controls preload="none" src="clips/neutts_mini1/06_b02zh_c2.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>07 克隆 b02_zh 混说 C3</span></div><audio controls preload="none" src="clips/neutts_mini1/07_b02zh_c3_cs1.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>09 克隆 b02_zh 数字 C4</span></div><audio controls preload="none" src="clips/neutts_mini1/09_b02zh_c4_num.wav"></audio></div>
+      <div class="ab-side"><div class="ab-label"><span>11 内置英文 amelia C6</span></div><audio controls preload="none" src="clips/neutts_mini1/11_builtin_en_c6.wav"></audio></div>
+    </div>
   </details>
-  <footer>注：同一时间仅播放一条音频，点播新条会自动暂停上一条。历史听检版本仍保留在仓库 clips/ 目录中。</footer>
+
+  <footer>注：同一时间仅播放一条音频，点播新条会自动暂停上一条。</footer>
 </div>
 <script>
   document.addEventListener('play', function(e) {
