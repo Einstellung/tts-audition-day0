@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NeuTTS Mini 1 工程修复版 — 完整长讲书试听 &amp; A/B 对比</title>
+<title>TTS 试听评测 — NeuTTS Mini 1（YouTube 691 克隆 + b02_f005 长讲书）</title>
 <style>
   :root {
     --bg: #0e1015; --surface: #161922; --surface-2: #1f2431; --border: #2c3344;
-    --text: #eef1f6; --muted: #98a2b3; --accent: #c084fc;
+    --text: #eef1f6; --muted: #98a2b3;
     --ok: #22c55e; --ok-bg: rgba(34,197,94,.14);
     --bad: #fb7185; --bad-bg: rgba(251,113,133,.16);
     --warn: #f59e0b; --warn-bg: rgba(245,158,11,.14);
@@ -16,7 +16,7 @@
   @media (prefers-color-scheme: light) {
     :root {
       --bg: #f8f5f2; --surface: #ffffff; --surface-2: #f3eee9; --border: #e1d8cf;
-      --text: #1f1a17; --muted: #6c6159; --accent: #7e22ce;
+      --text: #1f1a17; --muted: #6c6159;
       --ok: #15803d; --ok-bg: rgba(22,163,74,.10);
       --bad: #be123c; --bad-bg: rgba(244,63,94,.12);
       --warn: #b45309; --warn-bg: rgba(245,158,11,.12);
@@ -50,7 +50,7 @@
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
   }
-  .card.featured { border-color: rgba(56,189,248,.45); }
+  .card.featured { border-color: rgba(34,197,94,.5); }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .title { font-weight: 700; font-size: 14px; }
   .submeta { font-size: 12px; color: var(--muted); }
@@ -77,167 +77,106 @@
   .ab-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; }
   details {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 16px;
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 10px;
   }
   summary { cursor: pointer; font-weight: 600; font-size: 13.5px; }
-  .mini-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-  @media (min-width: 780px) { .mini-list { grid-template-columns: 1fr 1fr; } }
   footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>NeuTTS Mini 1 工程修复版：完整长讲书试听 &amp; A/B 对比</h1>
-    <p class="sub">修复项：① <strong>参考音精剪至 6.5–7.5s</strong>（并换用真正纯英文 b02_f005 做英文克隆）；② <strong>逐句切分 + 静音裁边 + 句间/段间停顿</strong>；③ <strong>科技词前端规范化</strong>；④ <strong>infer_with_words 完整性重试护栏</strong>。MOSS-TTS-Nano 蒸馏线（DAG v6）仍在并行运行未受影响。</p>
+    <h1>最新：YouTube t5EzowYxYAg 克隆试听（NeuTTS Mini 1）</h1>
+    <p class="sub">音源：<strong>《参考信息第691期》（无 BGM 演播室干声，精剪 7.36s）</strong> · 引擎：<strong>neuphonic/neutts-mini-1（78.5 MB Q8_0 纯 CPU）</strong> · 工程管线：逐句切分 + 静音裁边 + 停顿拼接 + 完整性重试护栏。</p>
     <div class="kpi-row">
-      <div class="kpi">冷加载 <b>0.175 s</b></div>
-      <div class="kpi">流式 TTFS <b>中 47.1 ms / 英 37.6 ms</b></div>
-      <div class="kpi">RTF <b>0.040–0.056</b> (18–25× 实时)</div>
-      <div class="kpi">b02_zh_6s.mtv <b>185 KB</b></div>
-      <div class="kpi">b02_en_6s.mtv <b>163 KB</b></div>
+      <div class="kpi">克隆 .mtv <b>181 KB</b> (1.134 s)</div>
+      <div class="kpi">流式 TTFS <b>51.4 ms</b></div>
+      <div class="kpi">长讲书 <b>83.26 s / 生成 4.547 s</b></div>
+      <div class="kpi">RTF <b>0.0546</b> (18× 实时)</div>
       <div class="kpi">本轮重试 <b>0 次</b></div>
       <div class="kpi">协议 <b>NeuTTS Open 1.1 (&lt;$1M/yr)</b></div>
     </div>
   </header>
 
   <section>
-    <h2>一、完整日常长讲书试听（工程修复版主力测试）</h2>
+    <h2>一、YouTube 691 克隆试听（主力）</h2>
     <div class="grid">
       <div class="card featured">
         <div class="card-top">
-          <div><span class="title">中文长讲书：《思考，快与慢》深度解读</span> &nbsp;<span class="submeta">b02_zh_6s.mtv · 17 句拼接 · 80.7 秒</span></div>
-          <span class="badge ok">零漏词 · 需留意夹英词</span>
+          <div><span class="title">完整中文长讲书：《思考，快与慢》深度解读</span> &nbsp;<span class="submeta">yt_691.mtv · 17 句 · 83.26 秒</span></div>
+          <span class="badge ok">相似度很高 · 零漏词</span>
         </div>
-        <audio controls preload="metadata" src="clips/neutts_mini1_v2/v2_04_long_book_lecture_zh.wav"></audio>
+        <audio controls preload="metadata" src="clips/neutts_yt691/yt_03_long_lecture_zh.wav"></audio>
         <div class="foot">
-          <span><b>听感实评</b>：全篇 0:00–1:20 音色稳定、零漏句、停顿自然，所有年份数字（2011年/0.5秒/80%/3999元/899元/15秒）全部准确。仅夹杂的 3 个英文原词（System 1/System 2/anchoring）在 <code>lang=&quot;zh&quot;</code> 下略糊，需走双语切段或等自研 MOSS-TTS-Nano。</span>
-          <span>生成 <b>4.119 s</b> · RTF <b>0.051</b> · 重试 <b>0</b></span>
+          <span><b>听感实评</b>：声音神似原主播，从头到尾 1:23 音色非常稳定、零漏句、无电音、所有年份数字准确。纯中文讲书听感极舒适。</span>
+          <span>生成 <b>4.547 s</b> · RTF <b>0.0546</b> · 重试 <b>0</b></span>
         </div>
-        <details style="padding:8px 12px;margin-top:4px;background:var(--surface-2)">
+        <details style="padding:8px 12px;margin:4px 0 0;background:var(--surface-2)">
           <summary style="font-size:12px">展开讲稿原文</summary>
           <div class="text" style="margin-top:8px;font-size:13px">今天我们聊一本特别经典的书，丹尼尔卡尼曼在2011年出版的《思考，快与慢》。很多人第一次翻开它，都会被书里密密麻麻的心理学实验吓到，但其实作者整本书想告诉你的，只有一件非常贴近日常的事：我们脑子里住着两个性格完全不同的“自己”。
 
-第一个叫 System 1，也就是快思考。它像一个经验丰富的老司机，不用动脑子就能在0.5秒内做出判断：看到红灯踩刹车，听到朋友语气冷淡就知道对方不开心。生活中大概有80%以上的决定，都是它悄悄替你拍板的。第二个叫 System 2，也就是慢思考，它逻辑严密、擅长算账，但有个致命缺点——特别懒。
+第一个叫系统一，也就是快思考。它像一个经验丰富的老司机，不用动脑子就能在0.5秒内做出判断：看到红灯踩刹车，听到朋友语气冷淡就知道对方不开心。生活中大概有80%以上的决定，都是它悄悄替你拍板的。第二个叫系统二，也就是慢思考，它逻辑严密、擅长算账，但有个致命缺点——特别懒。
 
-有意思的地方来了。卡尼曼举了一个 anchoring，也就是“锚定效应”的例子：哪怕你在商场里只是先扫了一眼一件标价3999元的外套，哪怕你根本不会买，它也会悄悄改变你对旁边那件899元衬衫的价格感觉。所以真正的深度阅读，不是让你背下每一个实验编号，而是下次准备冲动下单或者急着下结论的时候，能停下来15秒，问自己一句：刚刚跳出来的答案，是快思考给的直觉，还是慢思考真的想清楚了？</div>
-        </details>
-      </div>
-
-      <div class="card featured">
-        <div class="card-top">
-          <div><span class="title">英文长讲书：Reading Deeply</span> &nbsp;<span class="submeta">b02_en_6s.mtv（纯英参考克隆）· 4 句 · 31.0 秒</span></div>
-          <span class="badge ok">优秀 · 可直接上线</span>
-        </div>
-        <audio controls preload="metadata" src="clips/neutts_mini1_v2/v2_05_long_book_lecture_en.wav"></audio>
-        <div class="foot">
-          <span><b>听感实评</b>：换用真正的纯英 b02_f005 参考音后，英文克隆质感惊艳，自然温暖、无漏词、无电音、停顿舒适。</span>
-          <span>生成 <b>1.251 s</b> · RTF <b>0.0403</b> · 重试 <b>0</b></span>
-        </div>
-        <details style="padding:8px 12px;margin-top:4px;background:var(--surface-2)">
-          <summary style="font-size:12px">展开讲稿原文</summary>
-          <div class="text" style="margin-top:8px;font-size:13px">One of the quietest pleasures of reading deeply is realizing that a book written decades ago is actually describing a feeling you had yesterday morning. You do not need to highlight every paragraph or memorize every date to get real value from a chapter. Think of a good lecture less like an exam review and more like walking alongside the author for fifteen minutes. Notice where they slow down, notice which question refuses to go away, and let one sharp idea travel with you into the rest of your day.</div>
+有意思的地方来了。卡尼曼举了一个锚定效应的例子：哪怕你在商场里只是先扫了一眼一件标价3999元的外套，哪怕你根本不会买，它也会悄悄改变你对旁边那件899元衬衫的价格感觉。所以真正的深度阅读，不是让你背下每一个实验编号，而是下次准备冲动下单或者急着下结论的时候，能停下来15秒，问自己一句：刚刚跳出来的答案，是快思考给的直觉，还是慢思考真的想清楚了？</div>
         </details>
       </div>
     </div>
-  </section>
 
-  <section>
-    <h2>二、修复前后 1-to-1 同台 A/B 对比（上轮 3 个翻车案例）</h2>
-
-    <div class="ab-box">
-      <div class="ab-head">
-        <span class="title">案例 A（原 10）：中段长讲书（150 字）</span>
-        <span class="badge ok">彻底修好 · 零漏词</span>
-      </div>
-      <div class="text" style="font-size:12.5px;color:var(--muted)">在读一本厚重的非虚构作品时，很多人容易陷入一种焦虑：总觉得自己必须记住每一个年份、每一个人名，否则就算白读了。但真正的深度阅读恰恰相反，它更像是在和作者进行一场漫长的散步。你不需要背下路边的每一棵树，只要在某个转角突然停下来，意识到原来世界还可以这样理解，这一章就已经值回票价了。</div>
-      <div class="ab-cols">
-        <div class="ab-side">
-          <div class="ab-label"><span>修复前（12s 参考 + 整段直出）</span><span class="badge bad">丢整半句</span></div>
-          <audio controls preload="none" src="clips/neutts_mini1/10_b02zh_c5_long.wav"></audio>
-          <div class="foot"><span>中段丢掉「作者进行一场漫长的散步」并停顿跳句</span><span>25.2 s</span></div>
-        </div>
-        <div class="ab-side">
-          <div class="ab-label"><span>修复后（7.5s 参考 + 5 句切分 + 停顿）</span><span class="badge ok">完整流畅</span></div>
-          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_02_fix_10_c5_medium.wav"></audio>
-          <div class="foot"><span>一字不漏，包括「作者进行一场漫长的散步」</span><span>25.7 s · RTF 0.0517</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head">
-        <span class="title">案例 B（原 12）：纯英文克隆 b02_f005</span>
-        <span class="badge ok">彻底修好 · 零幻觉</span>
-      </div>
-      <div class="text" style="font-size:12.5px;color:var(--muted)">The most striking thing about this chapter is how quietly it reframes the entire argument, turning a dry historical footnote into a sharp lens on modern decision-making.</div>
-      <div class="ab-cols">
-        <div class="ab-side">
-          <div class="ab-label"><span>修复前（误用中文参考音）</span><span class="badge bad">幻觉+截断</span></div>
-          <audio controls preload="none" src="clips/neutts_mini1/12_b02en_c6.wav"></audio>
-          <div class="foot"><span>开头冒出「first take」，句尾被整个截断</span><span>8.06 s</span></div>
-        </div>
-        <div class="ab-side">
-          <div class="ab-label"><span>修复后（纯英 6.5s b02_f005 参考）</span><span class="badge ok">清晰完整</span></div>
-          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_03_fix_12_en_cloned.wav"></audio>
-          <div class="foot"><span>无幻觉前缀，句尾 modern decision-making 完整</span><span>10.71 s · RTF 0.0408</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head">
-        <span class="title">案例 C（原 08）：重度科技中英混说</span>
-        <span class="badge warn">吞尾已修复 · 缩写略生硬</span>
-      </div>
-      <div class="text" style="font-size:12.5px;color:var(--muted)">把模型权重用 Q8_0 量化塞进 80 MB 以后，iPhone 上的 TTFS 直接压到了 19 毫秒，完全不需要连云端 API。</div>
-      <div class="ab-cols">
-        <div class="ab-side">
-          <div class="ab-label"><span>修复前（裸文本直出）</span><span class="badge bad">API 吞成 AP</span></div>
-          <audio controls preload="none" src="clips/neutts_mini1/08_b02zh_c3_cs2.wav"></audio>
-          <div class="foot"><span>Q8_0→Q80、MB→兆字节、API 被吞尾截断</span><span>10.92 s</span></div>
-        </div>
-        <div class="ab-side">
-          <div class="ab-label"><span>修复后（前端规范化 + 3 句切分）</span><span class="badge ok">完整不吞尾</span></div>
-          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_01_fix_08_tech_cs.wav"></audio>
-          <div class="foot"><span>Q8点零 / 80兆 / API 均完整读出（TTFS 仍偏硬）</span><span>8.86 s · RTF 0.056</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>三、精剪参考原音（6.5–7.5s 黄金区间）</h2>
-    <div class="grid two">
+    <div class="grid two" style="margin-top:12px">
       <div class="card">
-        <div class="card-top"><span class="title">中文参考原音（7.47 s）</span><span class="badge blue">b02_zh_6s.mtv</span></div>
-        <audio controls preload="none" src="clips/neutts_mini1_v2/b02_f005_zh_6s_24k.wav"></audio>
-        <div class="foot"><span>嗯，你刚才停在那一页的时候我也在想这件事，其实作者前面埋了个特别小的伏笔。</span></div>
+        <div class="card-top"><span class="title">原声参考片段（7.36 s）</span><span class="badge blue">克隆源</span></div>
+        <audio controls preload="none" src="clips/neutts_yt691/yt_ref_6s_24k.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">当原地起跳迟迟无法突破高度，市场似乎不得不选择下蹲蓄力，即所谓向下取量了。</div>
       </div>
       <div class="card">
-        <div class="card-top"><span class="title">纯英文参考原音（6.54 s）</span><span class="badge blue">b02_en_6s.mtv</span></div>
-        <audio controls preload="none" src="clips/neutts_mini1_v2/b02_f005_en_6s_24k.wav"></audio>
-        <div class="foot"><span>The curvature of light near black holes shows how space itself can bend like water under pressure. (来自 w00 净音频 c6_s1_005913)</span></div>
+        <div class="card-top"><span class="title">日常书评（C2）</span><span class="badge ok">9.23 s · RTF 0.0582</span></div>
+        <audio controls preload="none" src="clips/neutts_yt691/yt_01_c2_book.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
+      </div>
+      <div class="card" style="grid-column:1 / -1">
+        <div class="card-top"><span class="title">数字 / 日期 / 货币（C4）</span><span class="badge ok">全对 · 12.61 s · RTF 0.0552</span></div>
+        <audio controls preload="none" src="clips/neutts_yt691/yt_02_c4_num.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
       </div>
     </div>
   </section>
 
   <details>
-    <summary>展开第一轮原始评测音频（01–12 完整保留）</summary>
-    <div class="mini-list">
-      <div class="ab-side"><div class="ab-label"><span>01 内置中文 C1</span></div><audio controls preload="none" src="clips/neutts_mini1/01_builtin_zh_c1.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>02 内置中文 C2</span></div><audio controls preload="none" src="clips/neutts_mini1/02_builtin_zh_c2.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>03 内置中文混说 C3</span></div><audio controls preload="none" src="clips/neutts_mini1/03_builtin_zh_c3_cs.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>04 内置中文数字 C4</span></div><audio controls preload="none" src="clips/neutts_mini1/04_builtin_zh_c4_num.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>05 克隆 b02_zh C1</span></div><audio controls preload="none" src="clips/neutts_mini1/05_b02zh_c1.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>06 克隆 b02_zh C2</span></div><audio controls preload="none" src="clips/neutts_mini1/06_b02zh_c2.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>07 克隆 b02_zh 混说 C3</span></div><audio controls preload="none" src="clips/neutts_mini1/07_b02zh_c3_cs1.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>09 克隆 b02_zh 数字 C4</span></div><audio controls preload="none" src="clips/neutts_mini1/09_b02zh_c4_num.wav"></audio></div>
-      <div class="ab-side"><div class="ab-label"><span>11 内置英文 amelia C6</span></div><audio controls preload="none" src="clips/neutts_mini1/11_builtin_en_c6.wav"></audio></div>
+    <summary>展开上一轮：b02_f005 长讲书（中/英）及工程修复 A/B 对比</summary>
+    <div style="margin-top:12px">
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">b02_f005 中文长讲书（80.7 s）</span><span class="badge ok">零漏词 · 夹英词略糊</span></div>
+        <audio controls preload="none" src="clips/neutts_mini1_v2/v2_04_long_book_lecture_zh.wav"></audio>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">b02_f005 英文长讲书（31.0 s，纯英参考音克隆）</span><span class="badge ok">优秀</span></div>
+        <audio controls preload="none" src="clips/neutts_mini1_v2/v2_05_long_book_lecture_en.wav"></audio>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">A/B 案例 A（原 10）：中段长讲书修复前后</span><span class="badge ok">彻底修好</span></div>
+        <div class="ab-cols">
+          <div class="ab-side"><div class="ab-label"><span>修复前（整段直出）</span><span class="badge bad">丢整半句</span></div><audio controls preload="none" src="clips/neutts_mini1/10_b02zh_c5_long.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>修复后（7.5s 参考 + 切句）</span><span class="badge ok">完整</span></div><audio controls preload="none" src="clips/neutts_mini1_v2/v2_02_fix_10_c5_medium.wav"></audio></div>
+        </div>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">A/B 案例 B（原 12）：纯英文克隆修复前后</span><span class="badge ok">彻底修好</span></div>
+        <div class="ab-cols">
+          <div class="ab-side"><div class="ab-label"><span>修复前（误用中文参考）</span><span class="badge bad">幻觉+截断</span></div><audio controls preload="none" src="clips/neutts_mini1/12_b02en_c6.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>修复后（纯英 6.5s 参考）</span><span class="badge ok">清晰完整</span></div><audio controls preload="none" src="clips/neutts_mini1_v2/v2_03_fix_12_en_cloned.wav"></audio></div>
+        </div>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">A/B 案例 C（原 08）：重度科技混说修复前后</span><span class="badge warn">吞尾已修</span></div>
+        <div class="ab-cols">
+          <div class="ab-side"><div class="ab-label"><span>修复前</span><span class="badge bad">API→AP</span></div><audio controls preload="none" src="clips/neutts_mini1/08_b02zh_c3_cs2.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>修复后</span><span class="badge ok">完整</span></div><audio controls preload="none" src="clips/neutts_mini1_v2/v2_01_fix_08_tech_cs.wav"></audio></div>
+        </div>
+      </div>
     </div>
   </details>
 
-  <footer>注：同一时间仅播放一条音频，点播新条会自动暂停上一条。</footer>
+  <footer>注：同一时间仅播放一条音频，点播新条会自动暂停上一条。克隆仅作内部技术效果评测。</footer>
 </div>
 <script>
   document.addEventListener('play', function(e) {
