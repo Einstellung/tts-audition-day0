@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TTS 试听评测 — NeuTTS Mini 1（YouTube 691 克隆 + b02_f005 长讲书）</title>
+<title>TTS 试听评测 — MOSS-TTS-Nano v1 蒸馏（223h Drama-3）vs NeuTTS Mini 1</title>
 <style>
   :root {
     --bg: #0e1015; --surface: #161922; --surface-2: #1f2431; --border: #2c3344;
@@ -67,6 +67,7 @@
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
   }
+  .ab-box.featured { border-color: rgba(34,197,94,.5); }
   .ab-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
   .ab-cols { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
   @media (min-width: 780px) { .ab-cols { grid-template-columns: 1fr 1fr; } }
@@ -86,97 +87,136 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>最新：YouTube t5EzowYxYAg 克隆试听（NeuTTS Mini 1）</h1>
-    <p class="sub">音源：<strong>《参考信息第691期》（无 BGM 演播室干声，精剪 7.36s）</strong> · 引擎：<strong>neuphonic/neutts-mini-1（78.5 MB Q8_0 纯 CPU）</strong> · 工程管线：逐句切分 + 静音裁边 + 停顿拼接 + 完整性重试护栏。</p>
+    <h1>最新：自研蒸馏 MOSS-TTS-Nano v1（223h Drama-3）vs 线上 NeuTTS Mini 1</h1>
+    <p class="sub">学生底座：<strong>MOSS-TTS-Nano 0.1B（zero-reference 免参考音频，单音色中英双语）</strong> · 蒸馏教材：<strong>Fish Audio Drama-3 10 波（w00–w09，144,605 条 / 223.0h 严洗）</strong> · 训练：<strong>双卡 RTX 4090 全参微调 5 epoch（38 分钟）</strong>。</p>
     <div class="kpi-row">
-      <div class="kpi">克隆 .mtv <b>181 KB</b> (1.134 s)</div>
-      <div class="kpi">流式 TTFS <b>51.4 ms</b></div>
-      <div class="kpi">长讲书 <b>83.26 s / 生成 4.547 s</b></div>
-      <div class="kpi">RTF <b>0.0546</b> (18× 实时)</div>
-      <div class="kpi">本轮重试 <b>0 次</b></div>
-      <div class="kpi">协议 <b>NeuTTS Open 1.1 (&lt;$1M/yr)</b></div>
+      <div class="kpi">val_loss <b>4.588 → 3.509</b></div>
+      <div class="kpi">val_vq0（语义断句）<b>2.395 → 1.310</b></div>
+      <div class="kpi">val_eos_acc <b>95.9%</b></div>
+      <div class="kpi">试听收尾率 <b>60/60 (100%)</b></div>
+      <div class="kpi">音频格式 <b>48 kHz 原生 codec</b></div>
+      <div class="kpi">推理模式 <b>免参考音频（单音色锁死）</b></div>
     </div>
   </header>
 
   <section>
-    <h2>一、YouTube 691 克隆试听（主力）</h2>
-    <div class="grid">
-      <div class="card featured">
-        <div class="card-top">
-          <div><span class="title">完整中文长讲书：《思考，快与慢》深度解读</span> &nbsp;<span class="submeta">yt_691.mtv · 17 句 · 83.26 秒</span></div>
-          <span class="badge ok">相似度很高 · 零漏词</span>
+    <h2>一、核心 A/B 对比：完整长讲书《思考，快与慢》（同篇讲稿）</h2>
+    <div class="ab-box featured">
+      <div class="ab-head">
+        <div><span class="title">《思考，快与慢》完整 1 分半长讲书（3 段 / 全文直出）</span></div>
+        <span class="badge ok">重点听断句自然度、呼吸感、中段长句稳定性</span>
+      </div>
+      <div class="ab-cols">
+        <div class="ab-side">
+          <div class="ab-label"><span>新模型：MOSS-TTS-Nano v1（epoch_05 / best）</span><span class="badge ok">86.3 s · 零词中乱停</span></div>
+          <audio controls preload="metadata" src="clips/moss_v1_best/00_long_lecture_zh.wav"></audio>
+          <div class="submeta">原生汉字分词 + 223h Drama-3 蒸馏，9 句逐句直出（未切子句），48 kHz。</div>
         </div>
-        <audio controls preload="metadata" src="clips/neutts_yt691/yt_03_long_lecture_zh.wav"></audio>
-        <div class="foot">
-          <span><b>听感实评</b>：声音神似原主播，从头到尾 1:23 音色非常稳定、零漏句、无电音、所有年份数字准确。纯中文讲书听感极舒适。</span>
-          <span>生成 <b>4.547 s</b> · RTF <b>0.0546</b> · 重试 <b>0</b></span>
+        <div class="ab-side">
+          <div class="ab-label"><span>当前线上：NeuTTS Mini 1（YouTube 691 克隆）</span><span class="badge warn">83.3 s · 拼音前端</span></div>
+          <audio controls preload="metadata" src="clips/neutts_yt691/yt_03_long_lecture_zh.wav"></audio>
+          <div class="submeta">neuphonic/neutts-mini-1（Q8_0，24 kHz，离线切句拼接版）。</div>
         </div>
-        <details style="padding:8px 12px;margin:4px 0 0;background:var(--surface-2)">
-          <summary style="font-size:12px">展开讲稿原文</summary>
-          <div class="text" style="margin-top:8px;font-size:13px">今天我们聊一本特别经典的书，丹尼尔卡尼曼在2011年出版的《思考，快与慢》。很多人第一次翻开它，都会被书里密密麻麻的心理学实验吓到，但其实作者整本书想告诉你的，只有一件非常贴近日常的事：我们脑子里住着两个性格完全不同的“自己”。
+      </div>
+      <details style="padding:8px 12px;margin:10px 0 0;background:var(--surface-2)">
+        <summary style="font-size:12px">展开讲稿原文</summary>
+        <div class="text" style="margin-top:8px;font-size:13px">今天我们聊一本特别经典的书，丹尼尔卡尼曼在2011年出版的《思考，快与慢》。很多人第一次翻开它，都会被书里密密麻麻的心理学实验吓到，但其实作者整本书想告诉你的，只有一件非常贴近日常的事：我们脑子里住着两个性格完全不同的“自己”。
 
 第一个叫系统一，也就是快思考。它像一个经验丰富的老司机，不用动脑子就能在0.5秒内做出判断：看到红灯踩刹车，听到朋友语气冷淡就知道对方不开心。生活中大概有80%以上的决定，都是它悄悄替你拍板的。第二个叫系统二，也就是慢思考，它逻辑严密、擅长算账，但有个致命缺点——特别懒。
 
 有意思的地方来了。卡尼曼举了一个锚定效应的例子：哪怕你在商场里只是先扫了一眼一件标价3999元的外套，哪怕你根本不会买，它也会悄悄改变你对旁边那件899元衬衫的价格感觉。所以真正的深度阅读，不是让你背下每一个实验编号，而是下次准备冲动下单或者急着下结论的时候，能停下来15秒，问自己一句：刚刚跳出来的答案，是快思考给的直觉，还是慢思考真的想清楚了？</div>
-        </details>
-      </div>
+      </details>
     </div>
+  </section>
 
-    <div class="grid two" style="margin-top:12px">
-      <div class="card">
-        <div class="card-top"><span class="title">原声参考片段（7.36 s）</span><span class="badge blue">克隆源</span></div>
-        <audio controls preload="none" src="clips/neutts_yt691/yt_ref_6s_24k.wav"></audio>
-        <div class="text" style="font-size:12.5px;color:var(--muted)">当原地起跳迟迟无法突破高度，市场似乎不得不选择下蹲蓄力，即所谓向下取量了。</div>
+  <section>
+    <h2>二、MOSS-TTS-Nano v1（epoch_05 / best）10 句专项测试</h2>
+    <div class="grid two">
+      <div class="card featured">
+        <div class="card-top"><span class="title">02 · 74 字超长句（未切分直出）</span><span class="badge ok">14.96 s · 零词中停顿</span></div>
+        <audio controls preload="metadata" src="clips/moss_v1_best/02_zh_long_book.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">很多人第一次翻开它，都会被书里密密麻麻的心理学实验吓到，但其实作者整本书想告诉你的，只有一件非常贴近日常的事，我们脑子里住着两个性格完全不同的自己。</div>
+      </div>
+      <div class="card featured">
+        <div class="card-top"><span class="title">03 · 分号长句逻辑拆解</span><span class="badge ok">15.28 s · 节奏自然</span></div>
+        <audio controls preload="metadata" src="clips/moss_v1_best/03_zh_mechanism.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">系统一反应飞快，几乎不耗费精力，专门负责凭直觉做判断；而系统二虽然严谨理性，但天生非常懒惰，只要系统一给的答案听上去差不多，它就会直接放行。</div>
       </div>
       <div class="card">
-        <div class="card-top"><span class="title">日常书评（C2）</span><span class="badge ok">9.23 s · RTF 0.0582</span></div>
-        <audio controls preload="none" src="clips/neutts_yt691/yt_01_c2_book.wav"></audio>
-        <div class="text" style="font-size:12.5px;color:var(--muted)">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
+        <div class="card-top"><span class="title">05 · 中英混说（专有名词）</span><span class="badge ok">8.80 s · 同声无缝</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/05_zh_tech_mix.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">所谓锚定效应，anchoring effect，就是你看到的第一个数字，哪怕它毫无道理，也会悄悄拉偏你的判断。</div>
       </div>
-      <div class="card" style="grid-column:1 / -1">
-        <div class="card-top"><span class="title">数字 / 日期 / 货币（C4）</span><span class="badge ok">全对 · 12.61 s · RTF 0.0552</span></div>
-        <audio controls preload="none" src="clips/neutts_yt691/yt_02_c4_num.wav"></audio>
-        <div class="text" style="font-size:12.5px;color:var(--muted)">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
+      <div class="card">
+        <div class="card-top"><span class="title">04 · 中英夹杂（System 1 / 2）</span><span class="badge ok">7.28 s</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/04_zh_bilingual.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">这本书里最重要的模型叫做 System 一 和 System 二，简单说就是快思考和慢思考。</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="title">07 · 反问句语气</span><span class="badge ok">8.16 s</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/07_zh_question.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">你有没有想过，为什么我们明明知道长期复利更划算，却总是在短期波动里忍不住提前离场？</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="title">06 · 年份 / 百分比 / 小数</span><span class="badge ok">9.52 s</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/06_zh_numbers.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">研究显示，在二零二五年到二零二六年之间，有百分之三十七点五的用户把听书倍速调到了 一点二 倍以上。</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="title">09 · 纯英文讲书（同声单音色）</span><span class="badge ok">5.84 s · 免切换</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/09_en_book.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">Reading aloud slows our thinking down just enough to notice the hidden structure of an argument.</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="title">10 · 纯英文中长句</span><span class="badge ok">10.16 s</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/10_en_medium.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">Kahneman argues that our intuition is remarkably fast, yet systematically biased whenever we substitute an easy question for a hard one.</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="title">01 · 开场书名（带逗号书名）</span><span class="badge ok">7.04 s</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/01_zh_intro.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">今天我们聊一本特别经典的书，丹尼尔卡尼曼在二零一一年出版的思考，快与慢。</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="title">08 · 极短过渡句（防早停/漂移）</span><span class="badge ok">1.92 s</span></div>
+        <audio controls preload="none" src="clips/moss_v1_best/08_zh_short.wav"></audio>
+        <div class="text" style="font-size:12.5px;color:var(--muted)">好，我们接着往下讲。</div>
       </div>
     </div>
   </section>
 
   <details>
-    <summary>展开上一轮：b02_f005 长讲书（中/英）及工程修复 A/B 对比</summary>
+    <summary>展开历史：YouTube 691 克隆（NeuTTS Mini 1）及更早工程修复 A/B</summary>
     <div style="margin-top:12px">
-      <div class="ab-box">
-        <div class="ab-head"><span class="title">b02_f005 中文长讲书（80.7 s）</span><span class="badge ok">零漏词 · 夹英词略糊</span></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-top"><span class="title">NeuTTS 691 原声参考片段（7.36 s）</span><span class="badge blue">克隆源</span></div>
+          <audio controls preload="none" src="clips/neutts_yt691/yt_ref_6s_24k.wav"></audio>
+          <div class="text" style="font-size:12.5px;color:var(--muted)">当原地起跳迟迟无法突破高度，市场似乎不得不选择下蹲蓄力，即所谓向下取量了。</div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="title">NeuTTS 691 日常书评（C2）</span><span class="badge ok">9.23 s · RTF 0.0582</span></div>
+          <audio controls preload="none" src="clips/neutts_yt691/yt_01_c2_book.wav"></audio>
+          <div class="text" style="font-size:12.5px;color:var(--muted)">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
+        </div>
+        <div class="card" style="grid-column:1 / -1">
+          <div class="card-top"><span class="title">NeuTTS 691 数字 / 日期 / 货币（C4）</span><span class="badge ok">12.61 s · RTF 0.0552</span></div>
+          <audio controls preload="none" src="clips/neutts_yt691/yt_02_c4_num.wav"></audio>
+          <div class="text" style="font-size:12.5px;color:var(--muted)">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
+        </div>
+      </div>
+      <div class="ab-box" style="margin-top:12px">
+        <div class="ab-head"><span class="title">b02_f005 中文长讲书（NeuTTS 80.7 s）</span><span class="badge ok">旧版参考</span></div>
         <audio controls preload="none" src="clips/neutts_mini1_v2/v2_04_long_book_lecture_zh.wav"></audio>
       </div>
       <div class="ab-box">
-        <div class="ab-head"><span class="title">b02_f005 英文长讲书（31.0 s，纯英参考音克隆）</span><span class="badge ok">优秀</span></div>
+        <div class="ab-head"><span class="title">b02_f005 英文长讲书（NeuTTS 31.0 s）</span><span class="badge ok">旧版参考</span></div>
         <audio controls preload="none" src="clips/neutts_mini1_v2/v2_05_long_book_lecture_en.wav"></audio>
-      </div>
-      <div class="ab-box">
-        <div class="ab-head"><span class="title">A/B 案例 A（原 10）：中段长讲书修复前后</span><span class="badge ok">彻底修好</span></div>
-        <div class="ab-cols">
-          <div class="ab-side"><div class="ab-label"><span>修复前（整段直出）</span><span class="badge bad">丢整半句</span></div><audio controls preload="none" src="clips/neutts_mini1/10_b02zh_c5_long.wav"></audio></div>
-          <div class="ab-side"><div class="ab-label"><span>修复后（7.5s 参考 + 切句）</span><span class="badge ok">完整</span></div><audio controls preload="none" src="clips/neutts_mini1_v2/v2_02_fix_10_c5_medium.wav"></audio></div>
-        </div>
-      </div>
-      <div class="ab-box">
-        <div class="ab-head"><span class="title">A/B 案例 B（原 12）：纯英文克隆修复前后</span><span class="badge ok">彻底修好</span></div>
-        <div class="ab-cols">
-          <div class="ab-side"><div class="ab-label"><span>修复前（误用中文参考）</span><span class="badge bad">幻觉+截断</span></div><audio controls preload="none" src="clips/neutts_mini1/12_b02en_c6.wav"></audio></div>
-          <div class="ab-side"><div class="ab-label"><span>修复后（纯英 6.5s 参考）</span><span class="badge ok">清晰完整</span></div><audio controls preload="none" src="clips/neutts_mini1_v2/v2_03_fix_12_en_cloned.wav"></audio></div>
-        </div>
-      </div>
-      <div class="ab-box">
-        <div class="ab-head"><span class="title">A/B 案例 C（原 08）：重度科技混说修复前后</span><span class="badge warn">吞尾已修</span></div>
-        <div class="ab-cols">
-          <div class="ab-side"><div class="ab-label"><span>修复前</span><span class="badge bad">API→AP</span></div><audio controls preload="none" src="clips/neutts_mini1/08_b02zh_c3_cs2.wav"></audio></div>
-          <div class="ab-side"><div class="ab-label"><span>修复后</span><span class="badge ok">完整</span></div><audio controls preload="none" src="clips/neutts_mini1_v2/v2_01_fix_08_tech_cs.wav"></audio></div>
-        </div>
       </div>
     </div>
   </details>
 
-  <footer>注：同一时间仅播放一条音频，点播新条会自动暂停上一条。克隆仅作内部技术效果评测。</footer>
+  <footer>注：同一时间仅播放一条音频，点播新条会自动暂停上一条。</footer>
 </div>
 <script>
   document.addEventListener('play', function(e) {
