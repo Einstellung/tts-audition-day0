@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TTS 试听评测 — Drama-3 老师上限实测（睡前消息 691 期）</title>
+<title>TTS 试听评测 — 睡前消息 691 双语锚点实测（Seed-VC 英文母语 + 中文 yt691_rich）</title>
 <style>
   :root {
     --bg: #0e1015; --surface: #161922; --surface-2: #1f2431; --border: #2c3344;
@@ -87,197 +87,209 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>最新：Drama-3 老师上限实测 — 睡前消息 691 期音色（yt691_short vs yt691_rich）</h1>
-    <p class="sub">老师模型：<strong>Fish Audio Drama-3（双 4090 / sgl-omni）</strong> · 目标音色：<strong>睡前消息 691 期（t5EzowYxYAg）</strong> · 对比组：<strong>yt691_short（7.36 s）</strong> vs <strong>yt691_rich（14.67 s）</strong> vs 现行 <strong>MOSS-TTS-Nano v1（b02_f005）</strong> vs <strong>NeuTTS Mini 1（yt_691）</strong>。</p>
+    <h1>最新：英文母语播音锚点实测（彻底去掉“硬说感”）— 睡前消息 691 × LibriTTS-R 3570</h1>
+    <p class="sub">方案：从开源演播室语料 <strong>LibriTTS-R test.clean spk=3570（CC-BY-4.0，F0 176.8 Hz，SNR 61.9 dB）</strong> 经 <strong>Seed-VC v1（cfg05_s40）</strong> 换声至 <strong>yt691_rich</strong> 声线，得到同一个人说地道母语英语的参考锚点，与中文 <code>yt691_rich</code> 组成<strong>双参考老师</strong>。</p>
     <div class="kpi-row">
-      <div class="kpi">生成成功 <b>22 / 22（0 HTTP 错误）</b></div>
-      <div class="kpi">yt691_rich 长讲书 <b>77.12 s（RTF 0.36）</b></div>
-      <div class="kpi">yt691_short 长讲书 <b>82.60 s（RTF 0.31）</b></div>
-      <div class="kpi">单句 RTF <b>~0.23–0.27</b></div>
-      <div class="kpi">输出规格 <b>48 kHz 降采 24 kHz PCM16</b></div>
-      <div class="kpi">听感结论 <b>彻底去夹子音 · 知性沉稳</b></div>
+      <div class="kpi">参考锚点 CAM++ 相似度 <b>0.1579 → 0.7293</b></div>
+      <div class="kpi">英文长讲书 CAM++ <b>VC 0.624 vs 纯中 0.663</b></div>
+      <div class="kpi">英文短回复 CAM++ <b>VC 0.573 vs 纯中 0.494</b></div>
+      <div class="kpi">原声 3570 直出基线 <b>0.14–0.22（不同人）</b></div>
+      <div class="kpi">许可 <b>CC-BY-4.0（英文源）</b></div>
     </div>
   </header>
 
   <section>
-    <h2>一、核心四方对比：《思考，快与慢》完整长讲书（同篇讲稿） + 参考干声</h2>
+    <h2>一、英文母语播音锚点三方对比 + 中英同声线连听</h2>
+
     <div class="ab-box featured">
       <div class="ab-head">
-        <div><span class="title">《思考，快与慢》完整 1 分半长讲书（3 段 / 9 句直出）</span></div>
-        <span class="badge ok">重点听音色质感、是否发夹、断句呼吸与节奏</span>
+        <div><span class="title">英文长讲书《Thinking, Fast and Slow》（60 s / 5 句直出）</span></div>
+        <span class="badge ok">重点听：连读/弱读/重音节奏 vs 声线是不是同一个人</span>
       </div>
-      <div class="ab-cols two">
+      <div class="ab-cols three">
         <div class="ab-side win">
-          <div class="ab-label"><span>A · Drama-3 × yt691_rich（14.67 s 长参考）</span><span class="badge ok">77.12 s · 最贴近原声</span></div>
-          <audio controls preload="metadata" src="clips/drama3_yt691_rich/00_long_lecture_zh.wav"></audio>
-          <div class="submeta">语速干脆利落（比 short 快约 7%），中音区扎实克制，完全无夹子音，零漏词。</div>
+          <div class="ab-label"><span>A · Drama-3 × yt691 英文 VC 锚点</span><span class="badge ok">59.8 s · CAM++ 0.624</span></div>
+          <audio controls preload="metadata" src="clips/drama3_yt691_en_vc/11_en_long_lecture.wav"></audio>
+          <div class="submeta">彻底告别“硬说”：自然连读、重音计时流畅，同时保持 yt691 沉稳中低音色。</div>
         </div>
         <div class="ab-side">
-          <div class="ab-label"><span>B · Drama-3 × yt691_short（7.36 s 短参考）</span><span class="badge blue">82.60 s · 节奏略缓</span></div>
-          <audio controls preload="metadata" src="clips/drama3_yt691_short/00_long_lecture_zh.wav"></audio>
-          <div class="submeta">同样干净稳定、无夹子音，略慢更舒缓一点，声线稍薄一丝。</div>
+          <div class="ab-label"><span>B · Drama-3 × 原英文主播 3570 直出</span><span class="badge blue">60.3 s · CAM++ 0.172</span></div>
+          <audio controls preload="metadata" src="clips/drama3_en_native/11_en_long_lecture.wav"></audio>
+          <div class="submeta">母语流利度上限参考（不同说话人，仅听节奏对比）。</div>
         </div>
         <div class="ab-side">
-          <div class="ab-label"><span>C · 现行 MOSS-TTS-Nano v1（b02_f005 223h 蒸馏）</span><span class="badge warn">86.3 s · 偏年轻甜软</span></div>
-          <audio controls preload="metadata" src="clips/moss_v1_best/00_long_lecture_zh.wav"></audio>
-          <div class="submeta">旧音色底座（48 kHz 免参考单音色学生模型）。</div>
-        </div>
-        <div class="ab-side">
-          <div class="ab-label"><span>D · NeuTTS Mini 1 × yt_691（克隆版）</span><span class="badge warn">83.3 s · 拼音前端</span></div>
-          <audio controls preload="metadata" src="clips/neutts_yt691/yt_03_long_lecture_zh.wav"></audio>
-          <div class="submeta">neuphonic/neutts-mini-1（Q8_0，24 kHz，离线切句拼接）。</div>
+          <div class="ab-label"><span>C · Drama-3 × 纯中文 yt691_rich 基线</span><span class="badge warn">62.6 s · CAM++ 0.663</span></div>
+          <audio controls preload="metadata" src="clips/drama3_yt691_rich/11_en_long_lecture.wav"></audio>
+          <div class="submeta">单中文参考直出：逐词偏齐、有轻微“硬说/念课文”感。</div>
         </div>
       </div>
-      <div class="ab-cols two" style="margin-top:10px">
-        <div class="ab-side">
-          <div class="ab-label"><span>参考干声 · yt691_rich（14.67 s）</span><span class="badge blue">原片 81.69–96.36 s</span></div>
-          <audio controls preload="none" src="clips/drama3_yt691_rich/00_ref_yt691_rich_24k.wav"></audio>
-          <div class="submeta">此前经济工作会议明确提出，完善资本市场稳市机制。中财办解读时也提到，加力发挥国家队稳市作用，用好用足两项结构性货币政策工具，充分发挥中央汇金公司类平准基金的功能。</div>
+
+      <div class="ab-cols two" style="margin-top:12px">
+        <div class="ab-side win">
+          <div class="ab-label"><span>同声线对照 · 中文 yt691_rich《思考，快与慢》</span><span class="badge ok">77.12 s · 中文锚点</span></div>
+          <audio controls preload="none" src="clips/drama3_yt691_rich/00_long_lecture_zh.wav"></audio>
+          <div class="submeta">连着点播上面 A（英文 VC）和这条（中文），听双语切过去是不是同一个人。</div>
         </div>
         <div class="ab-side">
-          <div class="ab-label"><span>参考干声 · yt691_short（7.36 s）</span><span class="badge blue">原片单句干声</span></div>
-          <audio controls preload="none" src="clips/neutts_yt691/yt_ref_6s_24k.wav"></audio>
-          <div class="submeta">当原地起跳迟迟无法突破高度，市场似乎不得不选择下蹲蓄力，即所谓向下取量了。</div>
+          <div class="ab-label"><span>参考干声对比 · Seed-VC 转换后 yt691_en_anchor</span><span class="badge ok">10.8 s · CAM++ 0.729</span></div>
+          <audio controls preload="none" src="clips/drama3_yt691_en_vc/00_ref_yt691_en_vc_24k.wav"></audio>
+          <div class="submeta">原干声 3570 见下方折叠对比；转换零电音、零金属感。</div>
         </div>
       </div>
+
       <details style="padding:8px 12px;margin:10px 0 0;background:var(--surface-2)">
-        <summary style="font-size:12px">展开讲稿原文</summary>
-        <div class="text" style="margin-top:8px;font-size:13px">今天我们聊一本特别经典的书，丹尼尔卡尼曼在2011年出版的《思考，快与慢》。很多人第一次翻开它，都会被书里密密麻麻的心理学实验吓到，但其实作者整本书想告诉你的，只有一件非常贴近日常的事：我们脑子里住着两个性格完全不同的“自己”。
+        <summary style="font-size:12px">展开英文参考干声原音（LibriTTS-R 3570）&amp; 讲稿原文</summary>
+        <div style="margin-top:8px">
+          <div class="ab-label" style="margin-bottom:4px"><span>原英文参考干声 · LibriTTS-R 3570（10.8 s）</span><span class="badge blue">CAM++ vs yt691 = 0.158</span></div>
+          <audio controls preload="none" src="clips/drama3_en_native/00_ref_en_native_24k.wav"></audio>
+          <div class="text" style="margin-top:6px;font-size:12.5px;color:var(--muted)">The custom of festive gatherings probably originated in motives of conviviality and religion; these motives are also present in the later development, but they do not continue to be the sole motives.</div>
+          <div class="text" style="margin-top:10px;font-size:12.5px">Today we're looking at a classic book that changed how we think about human judgment: Daniel Kahneman's Thinking, Fast and Slow. Most readers are intimidated at first by the sheer number of psychology experiments inside, yet the core idea is surprisingly close to everyday life: two very different characters live inside our heads.
 
-第一个叫系统一，也就是快思考。它像一个经验丰富的老司机，不用动脑子就能在0.5秒内做出判断：看到红灯踩刹车，听到朋友语气冷淡就知道对方不开心。生活中大概有80%以上的决定，都是它悄悄替你拍板的。第二个叫系统二，也就是慢思考，它逻辑严密、擅长算账，但有个致命缺点——特别懒。
+System One is fast, automatic, and effortless. It's the seasoned driver who hits the brakes at a red light or picks up on a friend's irritation in half a second. System Two is slow, logical, and careful with numbers—but it has one fatal flaw: it's deeply lazy, and it gladly rubber-stamps whatever intuition hands it.
 
-有意思的地方来了。卡尼曼举了一个锚定效应的例子：哪怕你在商场里只是先扫了一眼一件标价3999元的外套，哪怕你根本不会买，它也会悄悄改变你对旁边那件899元衬衫的价格感觉。所以真正的深度阅读，不是让你背下每一个实验编号，而是下次准备冲动下单或者急着下结论的时候，能停下来15秒，问自己一句：刚刚跳出来的答案，是快思考给的直觉，还是慢思考真的想清楚了？</div>
+So the real value of slow reading isn't memorizing every cognitive bias. It's pausing for fifteen seconds before your next big decision, and asking whether that quick answer came from instinct or genuine thought.</div>
+        </div>
       </details>
+    </div>
+
+    <div class="ab-box">
+      <div class="ab-head"><span class="title">09 · 纯英文讲书句（Reading aloud...）</span><span class="badge ok">单句对比</span></div>
+      <div class="submeta" style="margin-bottom:4px">Reading aloud slows our thinking down just enough to notice the hidden structure of an argument.</div>
+      <div class="ab-cols three">
+        <div class="ab-side win"><div class="ab-label"><span>A · yt691 英文 VC</span><span class="submeta">5.85 s · 0.598</span></div><audio controls preload="none" src="clips/drama3_yt691_en_vc/09_en_book.wav"></audio></div>
+        <div class="ab-side"><div class="ab-label"><span>B · 原 3570 直出</span><span class="submeta">6.08 s · 0.219</span></div><audio controls preload="none" src="clips/drama3_en_native/09_en_book.wav"></audio></div>
+        <div class="ab-side"><div class="ab-label"><span>C · 纯中文基线</span><span class="submeta">6.18 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/09_en_book.wav"></audio></div>
+      </div>
+    </div>
+
+    <div class="ab-box">
+      <div class="ab-head"><span class="title">10 · 纯英文中长句（Kahneman argues...）</span><span class="badge ok">单句对比</span></div>
+      <div class="submeta" style="margin-bottom:4px">Kahneman argues that our intuition is remarkably fast, yet systematically biased whenever we substitute an easy question for a hard one.</div>
+      <div class="ab-cols three">
+        <div class="ab-side win"><div class="ab-label"><span>A · yt691 英文 VC</span><span class="submeta">8.78 s · 0.632</span></div><audio controls preload="none" src="clips/drama3_yt691_en_vc/10_en_medium.wav"></audio></div>
+        <div class="ab-side"><div class="ab-label"><span>B · 原 3570 直出</span><span class="submeta">8.59 s · 0.214</span></div><audio controls preload="none" src="clips/drama3_en_native/10_en_medium.wav"></audio></div>
+        <div class="ab-side"><div class="ab-label"><span>C · 纯中文基线</span><span class="submeta">9.29 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/10_en_medium.wav"></audio></div>
+      </div>
+    </div>
+
+    <div class="ab-box">
+      <div class="ab-head"><span class="title">12 · 英文短回复（Right, let's keep going.）</span><span class="badge ok">问答感</span></div>
+      <div class="submeta" style="margin-bottom:4px">Right, let's keep going.</div>
+      <div class="ab-cols three">
+        <div class="ab-side win"><div class="ab-label"><span>A · yt691 英文 VC</span><span class="submeta">1.67 s · 0.573</span></div><audio controls preload="none" src="clips/drama3_yt691_en_vc/12_en_short.wav"></audio></div>
+        <div class="ab-side"><div class="ab-label"><span>B · 原 3570 直出</span><span class="submeta">1.76 s · 0.140</span></div><audio controls preload="none" src="clips/drama3_en_native/12_en_short.wav"></audio></div>
+        <div class="ab-side"><div class="ab-label"><span>C · 纯中文基线</span><span class="submeta">1.16 s · 偏赶</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/12_en_short.wav"></audio></div>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>二、10 句专项对比（Drama-3 yt691_rich vs yt691_short vs 现行 MOSS-TTS-Nano v1）</h2>
-    <p class="sub" style="margin:-4px 0 12px">注：纯英文（09/10）仅用中文单参考干声驱动，发音清晰零乱码，带轻度中式口音；后续若正式蒸馏可用双参考（补充一条同声线英文锚点）进一步拉高英文自然度。</p>
-
+    <h2>二、上一轮：中文《思考，快与慢》四方对比（yt691_rich vs yt691_short vs 现行 MOSS v1 vs NeuTTS）</h2>
     <div class="ab-box">
-      <div class="ab-head"><span class="title">01 · 开场书名（带逗号书名）</span><span class="badge ok">中文开场</span></div>
-      <div class="submeta" style="margin-bottom:4px">今天我们聊一本特别经典的书，丹尼尔卡尼曼在二零一一年出版的思考，快与慢。</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">6.22 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/01_zh_intro.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">6.69 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/01_zh_intro.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">7.04 s</span></div><audio controls preload="none" src="clips/moss_v1_best/01_zh_intro.wav"></audio></div>
+      <div class="ab-cols two">
+        <div class="ab-side win">
+          <div class="ab-label"><span>Drama-3 × yt691_rich（14.67 s 长参考）</span><span class="badge ok">77.12 s</span></div>
+          <audio controls preload="none" src="clips/drama3_yt691_rich/00_long_lecture_zh.wav"></audio>
+        </div>
+        <div class="ab-side">
+          <div class="ab-label"><span>Drama-3 × yt691_short（7.36 s 短参考）</span><span class="badge blue">82.60 s</span></div>
+          <audio controls preload="none" src="clips/drama3_yt691_short/00_long_lecture_zh.wav"></audio>
+        </div>
+        <div class="ab-side">
+          <div class="ab-label"><span>现行 MOSS-TTS-Nano v1（b02_f005）</span><span class="badge warn">86.3 s</span></div>
+          <audio controls preload="none" src="clips/moss_v1_best/00_long_lecture_zh.wav"></audio>
+        </div>
+        <div class="ab-side">
+          <div class="ab-label"><span>NeuTTS Mini 1 × yt_691</span><span class="badge warn">83.3 s</span></div>
+          <audio controls preload="none" src="clips/neutts_yt691/yt_03_long_lecture_zh.wav"></audio>
+        </div>
       </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">02 · 74 字超长句（未切分直出）</span><span class="badge ok">长句稳定性</span></div>
-      <div class="submeta" style="margin-bottom:4px">很多人第一次翻开它，都会被书里密密麻麻的心理学实验吓到，但其实作者整本书想告诉你的，只有一件非常贴近日常的事，我们脑子里住着两个性格完全不同的自己。</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">13.61 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/02_zh_long_book.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">13.89 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/02_zh_long_book.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">14.96 s</span></div><audio controls preload="none" src="clips/moss_v1_best/02_zh_long_book.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">03 · 分号长句逻辑拆解</span><span class="badge ok">节奏层次</span></div>
-      <div class="submeta" style="margin-bottom:4px">系统一反应飞快，几乎不耗费精力，专门负责凭直觉做判断；而系统二虽然严谨理性，但天生非常懒惰，只要系统一给的答案听上去差不多，它就会直接放行。</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">13.65 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/03_zh_mechanism.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">14.12 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/03_zh_mechanism.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">15.28 s</span></div><audio controls preload="none" src="clips/moss_v1_best/03_zh_mechanism.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">04 · 中英夹杂（System 1 / 2）</span><span class="badge blue">中英混说</span></div>
-      <div class="submeta" style="margin-bottom:4px">这本书里最重要的模型叫做 System 一 和 System 二，简单说就是快思考和慢思考。</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">6.73 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/04_zh_bilingual.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">7.20 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/04_zh_bilingual.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">7.28 s</span></div><audio controls preload="none" src="clips/moss_v1_best/04_zh_bilingual.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">05 · 中英混说（专有名词 anchoring effect）</span><span class="badge blue">中英混说</span></div>
-      <div class="submeta" style="margin-bottom:4px">所谓锚定效应，anchoring effect，就是你看到的第一个数字，哪怕它毫无道理，也会悄悄拉偏你的判断。</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">8.08 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/05_zh_tech_mix.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">8.45 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/05_zh_tech_mix.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">8.80 s</span></div><audio controls preload="none" src="clips/moss_v1_best/05_zh_tech_mix.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">06 · 年份 / 百分比 / 小数</span><span class="badge ok">数字读法</span></div>
-      <div class="submeta" style="margin-bottom:4px">研究显示，在二零二五年到二零二六年之间，有百分之三十七点五的用户把听书倍速调到了 一点二 倍以上。</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">8.27 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/06_zh_numbers.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">8.92 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/06_zh_numbers.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">9.52 s</span></div><audio controls preload="none" src="clips/moss_v1_best/06_zh_numbers.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">07 · 反问句语气</span><span class="badge ok">语调自然度</span></div>
-      <div class="submeta" style="margin-bottom:4px">你有没有想过，为什么我们明明知道长期复利更划算，却总是在短期波动里忍不住提前离场？</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">7.66 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/07_zh_question.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">8.03 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/07_zh_question.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">8.16 s</span></div><audio controls preload="none" src="clips/moss_v1_best/07_zh_question.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">08 · 极短过渡句（问答感）</span><span class="badge ok">短回复</span></div>
-      <div class="submeta" style="margin-bottom:4px">好，我们接着往下讲。</div>
-      <div class="ab-cols three">
-        <div class="ab-side win"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">1.39 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/08_zh_short.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">1.58 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/08_zh_short.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">1.92 s</span></div><audio controls preload="none" src="clips/moss_v1_best/08_zh_short.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">09 · 纯英文讲书（单中文参考直出）</span><span class="badge warn">轻度中式口音</span></div>
-      <div class="submeta" style="margin-bottom:4px">Reading aloud slows our thinking down just enough to notice the hidden structure of an argument.</div>
-      <div class="ab-cols three">
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">6.18 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/09_en_book.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">6.32 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/09_en_book.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">5.84 s</span></div><audio controls preload="none" src="clips/moss_v1_best/09_en_book.wav"></audio></div>
-      </div>
-    </div>
-
-    <div class="ab-box">
-      <div class="ab-head"><span class="title">10 · 纯英文中长句（单中文参考直出）</span><span class="badge warn">轻度中式口音</span></div>
-      <div class="submeta" style="margin-bottom:4px">Kahneman argues that our intuition is remarkably fast, yet systematically biased whenever we substitute an easy question for a hard one.</div>
-      <div class="ab-cols three">
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_rich</span><span class="submeta">9.29 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/10_en_medium.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>Drama-3 · yt691_short</span><span class="submeta">9.01 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/10_en_medium.wav"></audio></div>
-        <div class="ab-side"><div class="ab-label"><span>MOSS v1 · b02_f005</span><span class="submeta">10.16 s</span></div><audio controls preload="none" src="clips/moss_v1_best/10_en_medium.wav"></audio></div>
+      <div class="ab-cols two" style="margin-top:10px">
+        <div class="ab-side">
+          <div class="ab-label"><span>中文参考干声 · yt691_rich（14.67 s）</span><span class="badge blue">原片 81.69–96.36 s</span></div>
+          <audio controls preload="none" src="clips/drama3_yt691_rich/00_ref_yt691_rich_24k.wav"></audio>
+        </div>
+        <div class="ab-side">
+          <div class="ab-label"><span>中文参考干声 · yt691_short（7.36 s）</span><span class="badge blue">原片单句干声</span></div>
+          <audio controls preload="none" src="clips/neutts_yt691/yt_ref_6s_24k.wav"></audio>
+        </div>
       </div>
     </div>
   </section>
 
   <details>
-    <summary>展开历史：YouTube 691 克隆（NeuTTS Mini 1）及更早工程修复 A/B</summary>
+    <summary>展开中文 01–08 专项对比（yt691_rich vs yt691_short vs 现行 MOSS v1）</summary>
+    <div style="margin-top:12px">
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">02 · 74 字超长句</span></div>
+        <div class="ab-cols three">
+          <div class="ab-side win"><div class="ab-label"><span>yt691_rich</span><span class="submeta">13.61 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/02_zh_long_book.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>yt691_short</span><span class="submeta">13.89 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/02_zh_long_book.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>MOSS v1</span><span class="submeta">14.96 s</span></div><audio controls preload="none" src="clips/moss_v1_best/02_zh_long_book.wav"></audio></div>
+        </div>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">03 · 分号长句逻辑拆解</span></div>
+        <div class="ab-cols three">
+          <div class="ab-side win"><div class="ab-label"><span>yt691_rich</span><span class="submeta">13.65 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/03_zh_mechanism.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>yt691_short</span><span class="submeta">14.12 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/03_zh_mechanism.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>MOSS v1</span><span class="submeta">15.28 s</span></div><audio controls preload="none" src="clips/moss_v1_best/03_zh_mechanism.wav"></audio></div>
+        </div>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">04 · 中英夹杂（System 1 / 2）</span></div>
+        <div class="ab-cols three">
+          <div class="ab-side win"><div class="ab-label"><span>yt691_rich</span><span class="submeta">6.73 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/04_zh_bilingual.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>yt691_short</span><span class="submeta">7.20 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/04_zh_bilingual.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>MOSS v1</span><span class="submeta">7.28 s</span></div><audio controls preload="none" src="clips/moss_v1_best/04_zh_bilingual.wav"></audio></div>
+        </div>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">05 · 中英混说（anchoring effect）</span></div>
+        <div class="ab-cols three">
+          <div class="ab-side win"><div class="ab-label"><span>yt691_rich</span><span class="submeta">8.08 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/05_zh_tech_mix.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>yt691_short</span><span class="submeta">8.45 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/05_zh_tech_mix.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>MOSS v1</span><span class="submeta">8.80 s</span></div><audio controls preload="none" src="clips/moss_v1_best/05_zh_tech_mix.wav"></audio></div>
+        </div>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">06 · 年份 / 百分比 / 小数</span></div>
+        <div class="ab-cols three">
+          <div class="ab-side win"><div class="ab-label"><span>yt691_rich</span><span class="submeta">8.27 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/06_zh_numbers.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>yt691_short</span><span class="submeta">8.92 s</span></div><audio controls preload="none" src="clips/drama3_yt691_short/06_zh_numbers.wav"></audio></div>
+          <div class="ab-side"><div class="ab-label"><span>MOSS v1</span><span class="submeta">9.52 s</span></div><audio controls preload="none" src="clips/moss_v1_best/06_zh_numbers.wav"></audio></div>
+        </div>
+      </div>
+      <div class="ab-box">
+        <div class="ab-head"><span class="title">07 · 反问句语气 &amp; 08 · 短回复</span></div>
+        <div class="ab-cols two">
+          <div class="ab-side win"><div class="ab-label"><span>07 · yt691_rich</span><span class="submeta">7.66 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/07_zh_question.wav"></audio></div>
+          <div class="ab-side win"><div class="ab-label"><span>08 · yt691_rich</span><span class="submeta">1.39 s</span></div><audio controls preload="none" src="clips/drama3_yt691_rich/08_zh_short.wav"></audio></div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>展开更早历史：YouTube 691 克隆（NeuTTS Mini 1）及 b02_f005 参考</summary>
     <div style="margin-top:12px">
       <div class="grid two">
         <div class="card">
-          <div class="card-top"><span class="title">NeuTTS 691 日常书评（C2）</span><span class="badge ok">9.23 s · RTF 0.0582</span></div>
+          <div class="card-top"><span class="title">NeuTTS 691 日常书评（C2）</span><span class="badge ok">9.23 s</span></div>
           <audio controls preload="none" src="clips/neutts_yt691/yt_01_c2_book.wav"></audio>
-          <div class="text" style="font-size:12.5px;color:var(--muted)">这本书最打动人的地方，在于作者并没有急着给出答案，而是把问题一层一层剥开，让你自己走到那个结论面前。</div>
         </div>
         <div class="card">
-          <div class="card-top"><span class="title">NeuTTS 691 数字 / 日期 / 货币（C4）</span><span class="badge ok">12.61 s · RTF 0.0552</span></div>
+          <div class="card-top"><span class="title">NeuTTS 691 数字/日期/货币（C4）</span><span class="badge ok">12.61 s</span></div>
           <audio controls preload="none" src="clips/neutts_yt691/yt_02_c4_num.wav"></audio>
-          <div class="text" style="font-size:12.5px;color:var(--muted)">2026年12月29日下午3:30，订阅价 $19.99，比去年同期涨了 35.6%，大概有 1024 位早期用户参与了内测。</div>
         </div>
-      </div>
-      <div class="ab-box" style="margin-top:12px">
-        <div class="ab-head"><span class="title">b02_f005 中文长讲书（NeuTTS 80.7 s）</span><span class="badge ok">旧版参考</span></div>
-        <audio controls preload="none" src="clips/neutts_mini1_v2/v2_04_long_book_lecture_zh.wav"></audio>
-      </div>
-      <div class="ab-box">
-        <div class="ab-head"><span class="title">b02_f005 英文长讲书（NeuTTS 31.0 s）</span><span class="badge ok">旧版参考</span></div>
-        <audio controls preload="none" src="clips/neutts_mini1_v2/v2_05_long_book_lecture_en.wav"></audio>
+        <div class="card">
+          <div class="card-top"><span class="title">b02_f005 中文长讲书（NeuTTS）</span><span class="badge ok">80.7 s</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_04_long_book_lecture_zh.wav"></audio>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="title">b02_f005 英文长讲书（NeuTTS）</span><span class="badge ok">31.0 s</span></div>
+          <audio controls preload="none" src="clips/neutts_mini1_v2/v2_05_long_book_lecture_en.wav"></audio>
+        </div>
       </div>
     </div>
   </details>
